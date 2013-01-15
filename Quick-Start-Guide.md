@@ -1,1 +1,1 @@
-Placeholder
+[Installation Guide](https://github.com/RethinkRobotics/sdk-docs/wiki/Installation-Guide)
