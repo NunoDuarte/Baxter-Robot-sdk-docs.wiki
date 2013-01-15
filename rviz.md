@@ -7,7 +7,7 @@ Use rviz to visualize Baxter's joints and sensor data.
 rviz is a 3D visualizer for displaying sensor data and state information from ROS.  With rviz, you can visualize Baxter's current pose on a virtual model of the robot.  You can also display live representations of sensor values coming over ROS Topics.
 
 ## Getting Started ##
-- [[Basic Use Case|rviz / UseCase - Starting rviz]]
+- [[Basic Use Case|rviz / Basic Use Case]]
 - Baxter Sensor Display Types List
 
 ## Quick-Start ##
