@@ -10,4 +10,4 @@ Debugging tools:
 - rxbag
 
 
-  [rviz]: /rviz/  "rviz Tool Documentation"
+  [rviz]: rviz  "rviz Tool Documentation"
