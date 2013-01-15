@@ -3,7 +3,7 @@ Tools Placeholder
 - [rviz][rviz]
 
 rxtools:
-- rxconsole
+- [[rxconsole]]
 
 Debugging tools:
 - rxconsole
