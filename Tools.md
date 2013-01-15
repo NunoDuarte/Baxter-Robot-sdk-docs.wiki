@@ -6,8 +6,8 @@ rxtools:
 - [[rxconsole]]
 
 Debugging tools:
-- rxconsole
-- rxbag
+- [[rxconsole]]
+- [[rxbag]]
 
 
   [rviz]: rviz  "rviz Tool Documentation"
