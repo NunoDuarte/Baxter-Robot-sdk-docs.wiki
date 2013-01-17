@@ -1,7 +1,6 @@
 Preconditions:
 
-You have followed the following steps:
-
+[[Installing RSDK]]
 
 Steps:
 
