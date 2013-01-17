@@ -4,28 +4,28 @@ Preconditions:
 
 Postconditions:
 
-* User can ping Baxter from Dev system
+* User can ping Baxter from Development Workstation
 * User can ‘rostopic echo /rosout’ connected to Baxter
 
 Steps:
 
-setup ROS environment
+Setup ROS environment
 
     source /opt/ros/electric/setup.sh
 
 ?? get ip and add to /etc/hosts
 
-we will assume hostname is baxter in the following steps
+The following steps will assume the hostname is 'baxter'
 
     ping baxter
 
-set ROS_MASTER_URI env var
+Set ROS_MASTER_URI environment variable
 
     export ROS_MASTER_URI=http://baxter:11311
 
-list rostopics
+List rostopics using the rostopic command
 
     rostopic list 
 
-show /rosout topic
+Show output on /rosout topic
     rostopic echo /rosout
