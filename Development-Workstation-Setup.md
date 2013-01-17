@@ -1,9 +1,11 @@
 Development Workstation Setup
 
 Preconditions:
+
 [[Hardware Installation Guide]]
 
 Postconditions:
+
 Development machine running stock ROS Electric
 
 ***
