@@ -1,5 +1,3 @@
-RSDK
-This use case covers the installation of the RSDK on the dev station and verifying it by running a basic joint level control sample.
 
 Preconditions:
 
