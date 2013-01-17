@@ -1,4 +1,4 @@
-[[Baxter Installation Guide]]
+[[Hardware Installation Guide]]
 
 [[Development Workstation Setup]]
 
