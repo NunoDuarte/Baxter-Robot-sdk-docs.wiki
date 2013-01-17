@@ -1,5 +1,3 @@
-Place holder for starter Use Case for rviz.
-
 '[Basic Usage]
 # Visualize Robot with RViz
 This use case covers using the visualization tool RViz to view a 3D model of Baxter and visualize sensor data.  Basic start-up and adding a display for a simple sensor will be demonstrated.
