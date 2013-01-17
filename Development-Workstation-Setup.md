@@ -1,11 +1,10 @@
 Development Workstation Setup
 
 Preconditions:
-Computer with documented [ref] minimum system requirements
+[[Hardware Installation Guide]]
 
 Postconditions:
-Dev machine running stock ROS Electric
-
+Development machine running stock ROS Electric
 
 ***
 
