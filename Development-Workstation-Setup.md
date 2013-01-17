@@ -16,9 +16,6 @@ Installation Steps:
 
 2. install ROS Electric
 
-Follow the steps from the ROS Wiki
-http://www.ros.org/wiki/electric/Installation/Ubuntu
-
 3. Configure your Ubuntu repositories
 
 Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse." You can follow the Ubuntu guide for instructions on doing this. 
@@ -48,3 +45,8 @@ It's convenient if the ROS environment variables are automatically added to your
 `$ echo "source /opt/ros/electric/setup.bash" >> ~/.bashrc . ~/.bashrc`
 
 `$ source /opt/ros/electric/setup.bash`
+
+Please consult ROS Wiki if more detailed is required on installing ROS Electric:
+
+Follow the steps from the ROS Wiki
+http://www.ros.org/wiki/electric/Installation/Ubuntu
