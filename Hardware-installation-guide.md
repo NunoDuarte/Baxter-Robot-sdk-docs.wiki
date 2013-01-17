@@ -15,3 +15,5 @@ Steps to get there:
     connect development station to switch ? (See step 3)
     boot dev station
     start baxter
+
+[[RSDK_Arch.jpg|width=600px|height=800px]]
