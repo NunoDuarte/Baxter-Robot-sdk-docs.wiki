@@ -3,10 +3,11 @@ This use case covers the installation of the RSDK on the dev station and verifyi
 
 Preconditions:
 
-    Development machine is connected properly to Baxter. (See XXX)
-    Development machine has access to internet
-    User has git installed on development workstation:
-        sudo apt-get install git-core
+[[Testing Development Workstation Setup]]
+
+User has git installed on development workstation:
+        
+sudo apt-get install git-core
 
 
 Steps:
