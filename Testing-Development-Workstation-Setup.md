@@ -1,10 +1,6 @@
 Preconditions:
 
-    Crate with RSDK Baxter in it on loading dock
-    Dev machine running stock ROS Electric (use case 1)
-    2 network cables
-    a network switch
-
+[[Development Workstation Setup]]
 
 Postconditions:
 
