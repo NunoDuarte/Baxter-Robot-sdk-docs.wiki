@@ -1,6 +1,8 @@
-[Installation Guide](https://github.com/RethinkRobotics/sdk-docs/wiki/Installation-Guide)
+[[Baxter Installation Guide]]
 
 [[Development Workstation Setup]]
 
 [[Testing Development Workstation Setup]]
+
+[[Running Sample RSDK Program]]
 
