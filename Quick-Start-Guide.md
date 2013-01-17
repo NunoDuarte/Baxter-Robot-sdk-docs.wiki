@@ -4,5 +4,7 @@
 
 [[Testing Development Workstation Setup]]
 
+[[Installing RSDK]]
+
 [[Running Sample RSDK Program]]
 
