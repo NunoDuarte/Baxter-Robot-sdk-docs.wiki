@@ -21,13 +21,13 @@
  - it would work intermittently (maybe not crash 1 out of 6 times)
  - Problem: The problem started with an error (when trying to run rviz) of:
  
-      > [ros - http://ptwo1:11311] rsdkuser@ubuntu:~/dev/sdk-examples/baxter$ [ INFO] [1357935356.117148281]: rviz revision number 1.6.7
-      > [ INFO] [1357935356.117316987]: ogre_tools revision number 1.6.3
-      > [ INFO] [1357935356.117330449]: compiled against OGRE version 1.7.3 (Cthugha)
-      > [ INFO] [1357935356.449287289]: Loading general config from [/home/rsdkuser/.rviz/config]
-      > [ INFO] [1357935356.449722678]: Loading display config from [/home/rsdkuser/.rviz/display_config]
-      > [ INFO] [1357935356.511535673]: RTT Preferred Mode is PBuffer.
-      > [ERROR] [1357935356.513657284]: Caught exception while loading: OGRE EXCEPTION(3:RenderingAPIException): Unable to create a suitable GLXContext in GLXContext::GLXContext at /tmp/buildd/ros-electric-visualization-common-1.6.3/debian/ros-electric-visualization-common/opt/ros/electric/stacks/visualization_common/ogre/build/ogre_src_v1-7-3/RenderSystems/GL/src/GLX/OgreGLXContext.cpp (line 61)
+      > [ros - http://ptwo1:11311] rsdkuser@ubuntu:~/dev/sdk-examples/baxter$ [ INFO] [1357935356.117148281]: rviz revision number 1.6.7 
+      > [ INFO] [1357935356.117316987]: ogre_tools revision number 1.6.3 
+      > [ INFO] [1357935356.117330449]: compiled against OGRE version 1.7.3 (Cthugha) 
+      > [ INFO] [1357935356.449287289]: Loading general config from [/home/rsdkuser/.rviz/config] 
+      > [ INFO] [1357935356.449722678]: Loading display config from [/home/rsdkuser/.rviz/display_config] 
+      > [ INFO] [1357935356.511535673]: RTT Preferred Mode is PBuffer. 
+      > [ERROR] [1357935356.513657284]: Caught exception while loading: OGRE EXCEPTION(3:RenderingAPIException): Unable to create a suitable GLXContext in GLXContext::GLXContext at /tmp/buildd/ros-electric-visualization-common-1.6.3/debian/ros-electric-visualization-common/opt/ros/electric/stacks/visualization_common/ogre/build/ogre_src_v1-7-3/RenderSystems/GL/src/GLX/OgreGLXContext.cpp (line 61) 
   - Solution: mesa was not installed completely
       - trying to run glxinfo failed, because it wasn’t installed; told me to install mesa-utils
       - ran: $ sudo apt-get install mesa-utils
