@@ -2,7 +2,7 @@ Preconditions:
 
 [[Installing RSDK]]
 
-# Running Example Program:
+# Running Example Programs:
 
 Build the example code:
 
