@@ -10,4 +10,6 @@ Build the example code:
 
     rosmake --pre-clean
 
-[[Joint Position Example]]
+Run example program:
+
+[[Joint Pose Example]]
