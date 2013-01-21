@@ -8,7 +8,7 @@ Build the example code:
 
 Start the example joint pose program and examine help:
 
-        rosrun joint_pose joint_pose.py -h
+    rosrun joint_pose joint_pose.py -h
 
 Usage: joint_pose.py [options]
 
