@@ -50,3 +50,7 @@ Please consult ROS Wiki if more detailed is required on installing ROS Electric:
 
 Follow the steps from the ROS Wiki
 http://www.ros.org/wiki/electric/Installation/Ubuntu
+
+Next Steps:
+
+[[Testing Development Workstation Setup]]
