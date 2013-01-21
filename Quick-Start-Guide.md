@@ -6,5 +6,5 @@
 
 [[Installing RSDK]]
 
-[[Running Sample RSDK Program]]
+[[Running Example RSDK Program]]
 
