@@ -41,4 +41,4 @@ Steps:
 
 Next Steps:
 
-[[Running Example RSDK Program]]
+[[Running Example RSDK Programs]]
