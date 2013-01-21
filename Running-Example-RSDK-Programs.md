@@ -10,6 +10,8 @@ Build the example code:
 
     rosmake --pre-clean
 
-Run example program:
+Run example programs:
 
 [[Joint Pose Example]]
+
+[[Robot Enable Example]]
