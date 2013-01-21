@@ -33,7 +33,7 @@ Options:
         hit ? for help commands
         esc to exit example and disable the robot
 
-## To use the example joint poise program using a joystick game controller to control the joints:
+## To use the example joint pose program using a joystick game controller to control the joints:
 
     rosrun joint_pose joint_pose.py -j logitech
 
@@ -46,3 +46,7 @@ From another shell:
     export ROS_IP=xxx.xxx.xxx.xxx
 
     rosrun joy joy_node
+
+## Alternatively start both joint pose example and joy_node using the following ROS launch file:
+
+    roslaunch joint_pose joint_pose_teleop.launch my_arg:="-j logitech"
