@@ -38,3 +38,7 @@ Steps:
 1. If development workstation hostname is not resolvable to an IP address from the robot, then you will have to set ROS_IP environment variable. Our example uses 192.168.1.100 but please substitute your IP address for your development workstation. Use 'ifconfig' to get this ip address.
 
     export ROS_IP=192.168.1.100
+
+Next Steps:
+
+[[Running Example RSDK Program]]
