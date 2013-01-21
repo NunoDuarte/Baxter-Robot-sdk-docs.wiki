@@ -1,6 +1,6 @@
 rviz uses Display Types to visualize different types of ROS messages.  This list shows available ROS topics and corresponding Display Types for sensors on Baxter. 
 
-For information on viewing these in rviz, see the [[Adding a Sensor Display Guide|rviz - Adding a Sensor Display]].
+For information on viewing these in rviz, see the guide on [[Adding a Sensor Display|rviz - Adding a Sensor Display]].
 
 * * *
 
