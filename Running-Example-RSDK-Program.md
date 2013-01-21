@@ -2,7 +2,7 @@ Preconditions:
 
 [[Installing RSDK]]
 
-Running Example Joint Pose Program:
+# Running Example Joint Pose Program:
 
 Build the example code:
 
@@ -30,14 +30,14 @@ Options:
 
   -r RATE, --rate=RATE  rate for playback
 
-Start the example joint pose program using the keyboard to control Baxter:
+## Start the example joint pose program using the keyboard to control Baxter:
 
         rosrun joint_pose joint_pose.py -k
 
         hit ? for help commands
         esc to exit example and disable the robot
 
-## To use the example joint poise program using a joystick game controller:
+## To use the example joint poise program using a joystick game controller to control the joints:
 
     rosrun joint_pose joint_pose.py -j logitech
 
