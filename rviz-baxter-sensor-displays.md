@@ -12,12 +12,14 @@ _**Cameras**_
   - Head: `/cameras/2`
 * Display Type: Image
 
-_**Joint States**_
+_**Joint States**_ 
+
 via Robot Model
 * Topic Name:  `/robot/joint_states`
 * Display Type: Robot Model
 * Recommended Options:
   - Robot Description: `robot_description`
+
 via TF
 * Topic Name:  `/tf`
 * Display Type:  TF
