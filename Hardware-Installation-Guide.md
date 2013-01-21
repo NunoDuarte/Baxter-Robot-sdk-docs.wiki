@@ -12,13 +12,15 @@ Steps:
 
     Connect power to baxter
 
-    connect ethernet from baxter -> switch
+    connect ethernet from baxter to ethernet switch
 
-    connect development station to switch
+    connect development workstation to ethernet switch
 
-    boot dev station
+    boot development workstation
 
     start Baxter by hitting green power button on Baxter
+
+## See hardware Block Diagram:
 
 [[RSDK_Arch.jpg|width=600px|height=800px]]
 
