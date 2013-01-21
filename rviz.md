@@ -15,7 +15,7 @@ Use a 'Fixed Frame' of `/world`, and Add a `Robot Model` Display Type.  Referenc
 
 ## Documentation
 - [[Basic Use Case|rviz - Basic Use Case]]
-- [[Baxter Sensor Display Types|rviz - Baxter Display Types]]
+- [[Baxter Sensor Display Types|rviz - Baxter Sensor Displays]]
 
 ## Troubleshooting
 For common issues specific to using rviz with Baxter, check out the [[Troubleshooting page|rviz - Troubleshooting]].
