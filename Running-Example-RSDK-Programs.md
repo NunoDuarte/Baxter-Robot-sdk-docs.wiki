@@ -14,4 +14,4 @@ Run example programs:
 
 [[Joint Pose Example]]
 
-[[Robot Enable Example]]
+[[Enable Robot Example]]
