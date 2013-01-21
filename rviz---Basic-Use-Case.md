@@ -11,7 +11,7 @@ This use case covers using the visualization tool rviz to view a 3D model of Bax
 
 ***
 
-## Steps to get there
+# Steps to get there
 1. From a fresh terminal, change into your RSDK checkout directory, and initialize your environment:
 
         $ cd ~/baxter/sdk-examples/
