@@ -21,3 +21,7 @@ Steps:
     start Baxter by hitting green power button on Baxter
 
 [[RSDK_Arch.jpg|width=600px|height=800px]]
+
+Next Steps:
+
+[[Development Workstation Setup]]
