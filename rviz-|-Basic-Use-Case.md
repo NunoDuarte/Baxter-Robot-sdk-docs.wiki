@@ -1,17 +1,17 @@
 # Visualize Robot with RViz
-This use case covers using the visualization tool RViz to view a 3D model of Baxter and visualize sensor data.  Basic start-up and adding a display for a simple sensor will be demonstrated.
-
+This use case covers using the visualization tool rviz to view a 3D model of Baxter and visualize sensor data.  Basic start-up and adding a display for a simple sensor will be demonstrated.
 
 ##### Preconditions:
 1. User has completed [Initial Setup]:  User has functioning RSDK setup, with full communication between Baxter and the development machine, and the RSDK is installed on their development machine.
-2. User has an RViz compatible environment and has setup their system so that they can run RViz independently (see: [[rviz Troubleshooting/Setting up Rviz|rviz-/-Troubleshooting]]).
+2. User has an RViz compatible environment and has setup their system so that they can run RViz independently (see: [[rviz Troubleshooting/Setting up rviz|rviz-/-Troubleshooting]]).
 
 
 ##### Postconditions:
 1. User is able to run rviz and visualize Baxter’s state, including viewing the real-time 3D robot model and display a simple sensor.
 
+***
 
-### Steps to get there
+## Steps to get there
 1. From a fresh terminal, change into your RSDK checkout directory, and initialize your environment:
 
         $ cd ~/baxter/sdk-examples/
@@ -21,7 +21,7 @@ This use case covers using the visualization tool RViz to view a 3D model of Bax
 
         $ rosrun rviz rviz
 
-## Configure rviz
+### Configure rviz
 1. Set the Fixed Frame:
   1. Set your ‘Fixed Frame’, under ‘.Global Options’ on the left, to the reference tf frame ‘/world’
   1. <Insert Images>
@@ -32,7 +32,7 @@ This use case covers using the visualization tool RViz to view a 3D model of Bax
   1. Click the ‘Add’ button, at the bottom of the Displays sidebar, to open the New Display window.
   2. Select the ‘Grid’ Display Type, under the ‘Builtin’ category, then hit ‘OK’ to add the display to our visualization.  You should now be able to distinguish our (empty) virtual world.
 
-## Adding Displays
+### Adding Displays
 1. Add a Robot Model Display:
   1. Select the ‘Add’ button under the Displays sidebar.
   2. In the Dialog that pops up, scroll to ‘Robot Model’ (under the ‘Builtin’ category), and then hit ‘OK’ to add a visual representation of the robot’s current pose.
@@ -49,7 +49,7 @@ This use case covers using the visualization tool RViz to view a 3D model of Bax
       
 1. (Optional, test movement)
 
-## Add a simple sensor
+### Add a simple sensor
 Add a Range Display for an IR sensor
 
 1. Add a new ‘Range’ display type, by clicking the ‘Add’ button and finding it under the ‘Builtin’ types.
@@ -60,7 +60,7 @@ Add a Range Display for an IR sensor
 
 ***
 
-### Setting up RViz:
+#### Setting up rviz:
 1. Make sure rviz is installed (and all dependencies)
 2. Make sure you are on a system capable of running rviz
 3. Make sure your RSDK system is setup, initialized and communicating properly
