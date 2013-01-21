@@ -1,5 +1,5 @@
 The following Baxter Example programs can be run from the development workstation.
 
-[[Enable Robot]]
+[[Enable Robot Example]]
 
-[[Joint Pose]]
+[[Joint Pose Example]]
