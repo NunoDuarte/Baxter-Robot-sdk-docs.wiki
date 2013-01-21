@@ -29,3 +29,7 @@ List rostopics using the rostopic command
 
 Show output on /rosout topic
     rostopic echo /rosout
+
+Next Steps:
+
+[[Installing RSDK]]
