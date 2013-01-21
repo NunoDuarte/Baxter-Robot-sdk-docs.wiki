@@ -11,7 +11,7 @@ Start rviz from an RSDK terminal session using:
 
     $ rosrun rviz rviz
 
-Use a `Fixed Frame` of `/world`, and Add a `Robot Model` Display Type.  Reference the list below (Baxter Display Types) for more sensors.
+Use a 'Fixed Frame' of `/world`, and Add a `Robot Model` Display Type.  Reference the list below (Baxter Display Types) for more sensors.
 
 ## Documentation
 - [[Basic Use Case|rviz - Basic Use Case]]
