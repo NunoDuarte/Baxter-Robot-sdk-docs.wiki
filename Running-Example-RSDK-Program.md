@@ -36,3 +36,17 @@ Start the example joint pose program using the keyboard to control Baxter:
 
         hit ? for help commands
         esc to exit example and disable the robot
+
+## To use the example joint poise program using a joystick game controller:
+
+    rosrun joint_pose joint_pose.py -j logitech
+
+From another shell:
+
+    cd ~/sdk-examples
+
+    ./init robot_hostname
+
+    export ROS_IP=xxx.xxx.xxx.xxx
+
+    rosrun joy joy_node
