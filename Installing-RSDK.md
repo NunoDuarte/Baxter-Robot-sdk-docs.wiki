@@ -11,9 +11,11 @@ If git is not installed on development workstation you will need to install:
 
 Steps:
 
-1. open a bash shell on the development workstation and create directory and cd to that directory.
+1. open a bash shell on the development workstation and create directory
 
     mkdir git
+
+1. cd to that directory.
 
     cd git
 
@@ -25,9 +27,9 @@ Steps:
     
     cd into sdk-examples/baxter
 
-1. run init script and give robot hostname as argument
+1. run init script and give robot hostname as argument, our example uses hostname baxter
 
-    ./init.sh <robot_hostname>
+    ./init.sh baxter
 
 1. Build the examples
 
