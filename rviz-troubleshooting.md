@@ -28,30 +28,27 @@
       > [ INFO] [1357935356.449722678]: Loading display config from [/home/rsdkuser/.rviz/display_config] 
       > [ INFO] [1357935356.511535673]: RTT Preferred Mode is PBuffer. 
       > [ERROR] [1357935356.513657284]: Caught exception while loading: OGRE EXCEPTION(3:RenderingAPIException): Unable to create a suitable GLXContext in GLXContext::GLXContext at /tmp/buildd/ros-electric-visualization-common-1.6.3/debian/ros-electric-visualization-common/opt/ros/electric/stacks/visualization_common/ogre/build/ogre_src_v1-7-3/RenderSystems/GL/src/GLX/OgreGLXContext.cpp (line 61) 
-  - Solution: mesa was not installed completely
-      - trying to run glxinfo failed, because it wasn’t installed; told me to install mesa-utils
-      - ran: $ sudo apt-get install mesa-utils
-      - now glxinfo works, can run $ glxinfo | grep version to see version info:
-     - can also run glxgears. (not sure if I may have been able to before too) 
-
-
-  -  Problem: Still getting same error on rviz start though
-    - Solution: Found out people get that error when LIBGL_ALWAYS_INDIRECT=”1” is set.
-     - Also found that that is a compviz error!  It is set when you open a terminal using Ctrl+Alt+T!!!
-     - unset it, and the red exception error went away
-
+     - Solution: mesa was not installed completely
+         - trying to run glxinfo failed, because it wasn’t installed; told me to install mesa-utils
+         - ran: $ sudo apt-get install mesa-utils
+         - now glxinfo works, can run $ glxinfo | grep version to see version info:
+         - can also run glxgears. (not sure if I may have been able to before too)
+  - Problem: Still getting same error on rviz start though
+     - Solution: Found out people get that error when LIBGL_ALWAYS_INDIRECT=”1” is set.
+         - Also found that that is a compviz error!  It is set when you open a terminal using Ctrl+Alt+T!!!
+         - unset it, and the red exception error went away
  - Problem: rviz still won’t start up but crashes intermittently with either an X Error of ‘BadDrawable (invalid Pixmap or Window parameter)’, or just Seg Faults.
-    Solution: Found out this is a known intermittent problem by looking at the rviz troubleshooting page.  By setting the OGRE_RTT_MODE environment variable from “PBuffer” to “Copy” or “FBO”, can get it to work intermittently.
-    -- Resource page:  http://www.ros.org/wiki/rviz/Troubleshooting
-    -- so, to start rviz I run:  $ OGRE_RTT_MODE=”Copy” rosrun rviz rviz &
-	.. and it will work intermittently, though the rendering is a little wonky.
+     - Solution: Found out this is a known intermittent problem by looking at the rviz troubleshooting page.  By setting the OGRE_RTT_MODE environment variable from “PBuffer” to “Copy” or “FBO”, can get it to work intermittently.
+         - Resource page:  http://www.ros.org/wiki/rviz/Troubleshooting
+         - so, to start rviz I run:  `$ OGRE_RTT_MODE=”Copy” rosrun rviz rviz &`
+         - .. and it will work intermittently, though the rendering is a little wonky.
 
 7. Flickering 3D View
-  - make sure you have unset LIBGL_ALWAYS_INDIRECT
+ - make sure you have unset LIBGL_ALWAYS_INDIRECT
 8. 3D Hardware Acceleration
-  a. Installing/uninstalling graphics drivers
-  b. VM / capability
-  c. glxinfo
+    1. Installing/uninstalling graphics drivers
+    2. VM / capability
+    3. glxinfo
 
 ***
 
