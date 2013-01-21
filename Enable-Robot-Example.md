@@ -15,3 +15,13 @@ Help screen:
     -d, --disable   Disable the robot
     -r, --reset     Reset the robot
     -S, --stop      Stop the robot
+
+To get robot state:
+
+    rosrun robot_control enable_robot.py -s
+
+    enabled: False
+    stopped: False
+    error: False
+    estop_button: 0
+    estop_source: 0
