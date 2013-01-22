@@ -3,7 +3,7 @@ This use case covers using the visualization tool rviz to view a 3D model of Bax
 
 ##### Preconditions:
 1. User has completed [Initial Setup]:  User has functioning RSDK setup, with full communication between Baxter and the development machine, and the RSDK is installed on their development machine.
-2. User has an RViz compatible environment and has setup their system so that they can run RViz independently (see: [[rviz Troubleshooting/Setting up rviz|rviz-/-Troubleshooting]]).
+2. User has an RViz compatible environment and has setup their system so that they can run RViz independently (see: [[rviz Troubleshooting/Setting up rviz|rviz---Troubleshooting]]).
 
 
 ##### Postconditions:
