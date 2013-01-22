@@ -47,6 +47,6 @@ From another shell:
 
     rosrun joy joy_node
 
-## Alternatively start both joint pose example and joy_node using the following ROS launch file:
+## Alternatively start both joint pose example and joy_node using the included ROS launch file:
 
-    roslaunch joint_pose joint_pose_teleop.launch my_arg:="-j logitech"
+    roslaunch joint_pose joint_pose_teleop.launch joystick:="logitech"
