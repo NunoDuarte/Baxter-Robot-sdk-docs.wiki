@@ -7,6 +7,10 @@ What to do when something is just not right?  Here are some starter steps you ca
     - /rosout  (/rosout_agg)
     - /diagnostics  (/diagnostics_agg)
 * ROS Logs & Bags
+* Hardware vs. Software
+    - RSDK Software & System
+    - ROS Software
+    - Hardware failures
 * Tools
     - rviz
     - Robot Monitor
