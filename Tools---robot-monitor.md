@@ -8,6 +8,7 @@ To start the Robot Monitor, first make sure that the `/diagnostics_agg` topic is
     /diagnostics_agg
 
 Then run the `robot_monitor` package.
+
     $ rosrun robot_monitor robot_monitor
 
 ## Baxter Diagnostics
