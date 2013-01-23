@@ -64,4 +64,4 @@ Add a Range Display for an IR sensor
 1. Make sure rviz is installed (and all dependencies)
 2. Make sure you are on a system capable of running rviz
 3. Make sure your RSDK system is setup, initialized and communicating properly
-4. Make sure you are receiving all necessary ros topics and data
+4. Make sure you are receiving all necessary ros topics and parameters
