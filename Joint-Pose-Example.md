@@ -43,4 +43,4 @@ From another shell:
 
 ## Alternatively start both joint pose example and joy_node using the included ROS launch file:
 
-    roslaunch joint_pose joint_pose_teleop.launch joystick:="logitech"
+    roslaunch joint_pose joint_pose.launch joystick:="logitech"
