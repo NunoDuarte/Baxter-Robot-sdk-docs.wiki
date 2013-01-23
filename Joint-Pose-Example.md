@@ -1,11 +1,5 @@
 # Running Example Joint Pose Program:
 
-Build the example code:
-
-    cd ~/git/sdk-examples/baxter
-
-    rosmake --pre-clean
-
 Start the example joint pose program and examine help:
 
     rosrun joint_pose joint_pose.py -h
