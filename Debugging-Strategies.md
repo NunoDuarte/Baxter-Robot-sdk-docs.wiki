@@ -12,8 +12,8 @@ What to do when something is just not right?  Here are some starter steps you ca
     - ROS Software
     - Hardware failures
 * Tools
-    - rviz
-    - Robot Monitor
-    - rxconsole
-    - rxbag  (rosbag)
-    - rxplot
+    - [[Robot Monitor|Tools - robot_monitor]]
+    - [[rviz]]
+    - [[rxconsole|Tools - rxconsole]]
+    - [[rxbag  (rosbag)|Tools - rxbag]]
+    - [[rxplot|Tools - rxplot]]
