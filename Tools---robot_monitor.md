@@ -28,6 +28,7 @@ To change the timeout, set the rosparam under the groups analyzer namespace.  Fo
 
     $ rosparam set /diagnostic_aggregator/analyzers/joints/timeout 40.0
 
+You will likely need to restart the diagnostic_aggregator node after changing the parameters.
 
 ### More Information
 For more information check out the ROS Wiki pages for [[robot_monitor|http://www.ros.org/wiki/robot_monitor]] and [[Diagnostics|http://www.ros.org/wiki/diagnostics]].
