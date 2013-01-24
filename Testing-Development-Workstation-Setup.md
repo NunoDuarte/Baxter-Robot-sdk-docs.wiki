@@ -1,13 +1,13 @@
-Preconditions:
+### Preconditions:
 
 [[Development Workstation Setup]]
 
-Postconditions:
+### Postconditions:
 
 * User can ping Baxter from Development Workstation
 * User can ‘rostopic echo /rosout’ connected to Baxter
 
-Steps:
+### Steps:
 
 Setup ROS environment
 
@@ -30,6 +30,6 @@ List rostopics using the rostopic command
 Show output on /rosout topic
     rostopic echo /rosout
 
-Next Steps:
+### Next Steps:
 
 [[Installing RSDK]]
