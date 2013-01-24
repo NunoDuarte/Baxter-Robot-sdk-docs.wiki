@@ -1,16 +1,13 @@
-Development Workstation Setup
 
-Preconditions:
+### Preconditions:
 
 [[Hardware Installation Guide]]
 
-Postconditions:
+### Postconditions:
 
 Development machine running stock ROS Electric
 
-***
-
-Installation Steps:
+### Installation Steps:
 
 1. install Ubuntu 10.04 LTS
 
@@ -51,6 +48,6 @@ Please consult ROS Wiki if more detailed is required on installing ROS Electric:
 Follow the steps from the ROS Wiki
 http://www.ros.org/wiki/electric/Installation/Ubuntu
 
-Next Steps:
+### Next Steps:
 
 [[Testing Development Workstation Setup]]
