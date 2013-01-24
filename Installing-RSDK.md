@@ -1,4 +1,4 @@
-Preconditions:
+### Preconditions:
 
 [[Testing Development Workstation Setup]]
 
@@ -9,7 +9,7 @@ If git is not installed on development workstation you will need to install:
     sudo apt-get install git-core
 
 
-Steps:
+### Steps:
 
 1. open a bash shell on the development workstation and create directory
 
@@ -39,6 +39,6 @@ Steps:
 
     export ROS_IP=192.168.1.100
 
-Next Steps:
+### Next Steps:
 
 [[Running Example RSDK Programs]]
