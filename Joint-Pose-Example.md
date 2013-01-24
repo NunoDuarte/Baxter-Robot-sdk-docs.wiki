@@ -22,7 +22,7 @@ Options:
 
 ## Start the example joint pose program using the keyboard to control Baxter:
 
-        rosrun joint_pose joint_pose.py -k
+        rosrun joint_pose joint_pose.py
 
         hit ? for help commands
         esc to exit example and disable the robot
