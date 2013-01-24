@@ -23,13 +23,17 @@ If git is not installed on development workstation you will need to install:
 
     git clone git@github.com:RethinkRobotics/sdk-examples.git
 
-1. go to baxter subdirectory
+1. go to sdk-examples subdirectory
     
-    cd into sdk-examples/baxter
+    cd sdk-examples
 
 1. run init script and give robot hostname as argument, our example uses hostname baxter
 
     ./init.sh baxter
+
+1. go to baxter subdirectory
+    
+    cd baxter
 
 1. Build the examples
 
