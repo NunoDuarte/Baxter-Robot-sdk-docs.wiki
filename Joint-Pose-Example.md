@@ -29,6 +29,16 @@ Options:
 
 ## To use the example joint pose program using a joystick game controller to control the joints:
 
+First ensure that joy drivers are installed. 
+
+    rospack find joy
+
+If not run:
+
+    sudo apt-get install ros-electric-joystick-drivers
+
+To run the example:
+
     rosrun joint_pose joint_pose.py -j logitech
 
 From another shell:
