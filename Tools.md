@@ -12,7 +12,7 @@ Viewing cameras with image_view
 Debugging tools:
 - [[rxconsole]]
 - [[rxbag]]
-- [[robot_monitor]]
+- [[robot_monitor|Tools - robot_monitor]]
 
 
   [rviz]: rviz  "rviz Tool Documentation"
