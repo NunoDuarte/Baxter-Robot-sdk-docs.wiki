@@ -25,6 +25,6 @@ The `-p` outputs the parameter using pretty print.  You may need to open up a te
 
 **Tip:** You can check that you now have a proper URDF by running: 
 
-    $ rosrun urdf_parser check_urdf new_urdf.xml
+    $ rosrun urdf_parser check_urdf baxter_urdf.xml
 
 
