@@ -1,28 +1,8 @@
 # Running Example Joint Pose Program:
 
-Start the example joint pose program and examine help:
-
-    rosrun joint_pose joint_pose.py -h
-
-Usage: joint_pose.py [options]
-
-Options:
-  -h, --help            show this help message and exit
-
-  -j JOYSTICK, --joystick=JOYSTICK
-                        specify the type of joystick to use; xbox or logitech
-
-  -o OUTPUTFILENAME, --output=OUTPUTFILENAME
-                        filename for output
-
-  -i INPUTFILENAME, --input=INPUTFILENAME
-                        filename for playback
-
-  -r RATE, --rate=RATE  rate for playback
-
 ## Start the example joint pose program using the keyboard to control Baxter:
 
-        rosrun joint_pose joint_pose.py
+        rosrun joint_position keyboard
 
         hit ? for help commands
         esc to exit example and disable the robot
@@ -39,7 +19,7 @@ If not run:
 
 To run the example:
 
-    rosrun joint_pose joint_pose.py -j logitech
+    rosrun joint_position joystick logitech
 
 From another shell:
 
@@ -53,4 +33,4 @@ From another shell:
 
 ## Alternatively start both joint pose example and joy_node using the included ROS launch file:
 
-    roslaunch joint_pose joint_pose.launch joystick:="logitech"
+    roslaunch joint_position joystick.launch joystick:=logitech
