@@ -2,7 +2,7 @@
 
 ## Start the example joint pose program using the keyboard to control Baxter:
 
-        rosrun joint_position keyboard
+        $ rosrun joint_position keyboard
 
         hit ? for help commands
         esc to exit example and disable the robot
@@ -11,26 +11,26 @@
 
 First ensure that joy drivers are installed. 
 
-    rospack find joy
+    $ rospack find joy
 
 If not run:
 
-    sudo apt-get install ros-electric-joystick-drivers
+    $ sudo apt-get install ros-electric-joystick-drivers
 
 To run the example:
 
-    rosrun joint_position joystick logitech
+    $ rosrun joint_position joystick logitech
 
 From another shell:
 
-    cd ~/sdk-examples
+    $ cd ~/sdk-examples
 
-    ./init robot_hostname
+    $ ./init robot_hostname
 
-    export ROS_IP=xxx.xxx.xxx.xxx
+    $ export ROS_IP=xxx.xxx.xxx.xxx
 
-    rosrun joy joy_node
+    $ rosrun joy joy_node
 
 ## Alternatively start both joint pose example and joy_node using the included ROS launch file:
 
-    roslaunch joint_position joystick.launch joystick:=logitech
+    $ roslaunch joint_position joystick.launch joystick:=logitech
