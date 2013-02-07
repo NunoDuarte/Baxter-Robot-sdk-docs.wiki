@@ -2,7 +2,7 @@ The enable robot example program will allow you to enable/disable/reset/stop the
 
 To get help on enable_robot
     
-    rosrun robot_control enable_robot.py -h
+    rosrun tools enable_robot.py -h
 
 Help screen:
 
@@ -18,7 +18,7 @@ Help screen:
 
 To get robot state:
 
-    rosrun robot_control enable_robot.py -s
+    rosrun tools enable_robot.py -s
 
     enabled: False
     stopped: False
