@@ -1,4 +1,4 @@
-This section contains information on possible symptoms that may have a hardware origin, troubleshooting steps and corrective actions.
+This section contains information on common hardware issues and offers troubleshooting tips and corrective measures.
 
 * [[Head]]
 * [[Arm]]
