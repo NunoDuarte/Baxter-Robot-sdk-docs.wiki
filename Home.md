@@ -6,3 +6,5 @@ Welcome to the Rethink Robotics Research SDK wiki!
 * [[Tools]]
 * [[Support]]
 * [[FAQ]]
+
+<img src="http://www.rethinkrobotics.com/themes/rethink_robotics/img/img_logo.png">
