@@ -1,5 +1,6 @@
 Welcome to the Rethink Robotics Research SDK wiki!
 
+* [[Baxter overview]]
 * [[Overview]]
 * [[Quick Start Guide]]
 * [[Examples|Example Programs]]
