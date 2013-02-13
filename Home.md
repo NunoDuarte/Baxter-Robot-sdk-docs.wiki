@@ -10,4 +10,4 @@ Welcome to the Rethink Robotics Research SDK wiki!
 
 <img src="http://www.rethinkrobotics.com/themes/rethink_robotics/img/img_logo.png">
 
-<span style=font-size:x-small>Copyright 2008-2013 Rethink Robotics. All rights reserved.</span>
+Copyright 2008-2013 Rethink Robotics. All rights reserved.
