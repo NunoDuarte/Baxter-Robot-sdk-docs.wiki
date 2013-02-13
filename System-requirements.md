@@ -7,6 +7,6 @@ Following are the system requirements for installing, building, and running the 
    * xxx GB of free disk space
    * Ethernet port 
    
-A list of Ubuntu certified hardware may be found <a href="http://www.ubuntu.com/certification/ready/models/?release=10.04%20LTS&category=Desktop&category=Laptop&category=Netbook&category=Server">here.</a>
+A list of Ubuntu certified hardware may be found <a href="http://www.ubuntu.com/certification/desktop/models/?release=10.04%20LTS&category=Desktop&category=Laptop&category=Netbook">here.</a>
 
 Instructions on how to set up the development machine may be found on the [[Development Workstation Setup]] Wiki page.
