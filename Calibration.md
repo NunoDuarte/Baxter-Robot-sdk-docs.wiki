@@ -12,8 +12,8 @@ Start calibrate from an RSDK terminal session using:
 
 calibrate_arm.py [ARGUMENTS]
 
-    -h, --help              This screen
-    -c, --calibrate [LIMB]  Calibrate the specified arm [left/right]
+-h, --help              This screen
+-c, --calibrate [LIMB]  Calibrate the specified arm [left/right]
 
 ## Documentation
 - [[Basic Use Case|calibrate - Basic Use Case]]
