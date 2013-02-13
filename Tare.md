@@ -1,22 +1,23 @@
-# Visualize Baxter with rviz
+# Tare Baxter with tare
 ## Summary
-Use rviz to visualize Baxter's joints and sensor data.
+Use tare to calibrate each of Baxter's Arms.
 
 ## Overview
-rviz is a 3D visualizer for displaying sensor data and state information from ROS.  With rviz, you can visualize Baxter's current pose on a virtual model of the robot.  You can also display live representations of sensor values coming over ROS Topics.
+Tare is required from time to time. A reboot is necessary after each arm has been calibrated.
 
 ## Usage
-Start rviz from an RSDK terminal session using:
+Start tare from an RSDK terminal session using:
 
-    $ rosrun rviz rviz
+    $ rosrun tools tare.py -h
 
-Use a 'Fixed Frame' of `/world`, and Add a `Robot Model` Display Type.  Reference the list below (Baxter Display Types) for more sensors.
+tare.py [ARGUMENTS]
+
+-h, --help          This screen
+-t, --tare [LIMB]   Tare the specified limb [left/right]
 
 ## Documentation
-- [[Basic Use Case|rviz - Basic Use Case]]
-- [[Baxter Sensor Display Types|rviz - Baxter Sensor Displays]]
+- [[Basic Use Case|tare- Basic Use Case]]
+
 
 ## Troubleshooting
-For common issues specific to using rviz with Baxter, check out the [[Troubleshooting page|rviz - Troubleshooting]].
-
-For more information about rviz, see the original documentation for the tool at the ROS wiki: [[http://ros.org/wiki/rviz]]
+For common issues specific to using calibrate with Baxter, check out the [[Troubleshooting page|tare- Troubleshooting]].
