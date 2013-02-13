@@ -2,13 +2,18 @@ These steps describe the setup of a brand new Baxter with the user-supplied deve
 
 Preconditions:
 
-    1 Baxter Robot
-    2 Ethernet network cables
+    1 Baxter Robot 
+    1 Baxter pedestal (if using)
+    2 Baxter end effectors (if using)
+    1 Adjustable wrench
     1 Network switch
+    2 Ethernet network cables
 
 Steps:
 
-* Unpack Baxter and the pedestal (if using the latter) and follow the provided printed instructions to mount Baxter on a pedestal or on a table top with the attached bolts. Connect the E-Stop to Baxter and make sure the E-Stop is in the released position.
+* Unpack Baxter and the pedestal (if using the latter) and follow the provided printed instructions to mount Baxter on a pedestal or on a table top with the provided bolts using the adjustable wrench. 
+* Connect the E-Stop to Baxter and make sure the E-Stop is in the released position.
+* Follow the provided printed instructions to mount the end effectors on Baxter.
 * Connect power to Baxter.
 * Connect power the Ethernet switch
 * Connect the Ethernet port on Baxter to the Ethernet switch
