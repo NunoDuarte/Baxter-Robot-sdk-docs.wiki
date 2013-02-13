@@ -7,6 +7,4 @@ Following are the system requirements for installing, building, and running the 
    * xxx GB of free disk space
    * Ethernet port 
    
-Instructions on how to set up the development machine may be found here.
-
-[[Development Workstation Setup]]
+Instructions on how to set up the development machine may be found in the [[Development Workstation Setup]] Wiki page.
