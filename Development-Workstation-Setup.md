@@ -1,4 +1,3 @@
-
 ### Preconditions:
 
 [[Hardware Installation Guide]]
@@ -9,13 +8,13 @@ Development machine running stock ROS Electric
 
 ### Installation Steps:
 
-1. install Ubuntu 10.04 LTS
+1. Install Ubuntu 10.04 LTS. You can find the appropriate image <a href="http://releases.ubuntu.com/lucid/">here</a>.
 
-2. install ROS Electric
+2. Install ROS Electric for Ubuntu 10.04. Instructions may be found <a href="http://www.ros.org/wiki/electric/Installation/Ubuntu">here</a>.
 
 * Configure your Ubuntu repositories
 
-Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse." You can follow the Ubuntu guide for instructions on doing this. 
+Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse." You can follow the Ubuntu guide <a href="https://help.ubuntu.com/community/Repositories/Ubuntu">here</a> for instructions on doing this. 
 
 * Setup your sources.list
 
@@ -43,10 +42,6 @@ It's convenient if the ROS environment variables are automatically added to your
 
 `$ source /opt/ros/electric/setup.bash`
 
-Please consult ROS Wiki if more detailed is required on installing ROS Electric:
-
-Follow the steps from the ROS Wiki
-http://www.ros.org/wiki/electric/Installation/Ubuntu
 
 ### Next Steps:
 
