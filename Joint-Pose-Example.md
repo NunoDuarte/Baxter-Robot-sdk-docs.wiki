@@ -34,3 +34,13 @@ From another shell:
 ## Alternatively start both joint pose example and joy_node using the included ROS launch file:
 
     $ roslaunch joint_position joystick.launch joystick:=logitech
+
+## You can start recording the joint positions at any time using:
+
+    $ rosrun joint_position recorder <filename>
+
+After you have finished recording, stop the joint_position program using <Ctrl-C> or hit one of the function 1 or 2 buttons on the game controller.
+
+## You can now playback the recording using:
+
+    $ rosrun joint_position file_playback <filename>
