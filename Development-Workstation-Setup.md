@@ -12,9 +12,7 @@ Development machine running stock ROS Electric
 
 2. Install ROS Electric for Ubuntu 10.04. Detailed instructions may be found <a href="http://www.ros.org/wiki/electric/Installation/Ubuntu">here</a>.  Following is a short list of what you need to do to get ready for the Baxter Research SDK.
 
-* Configure your Ubuntu repositories
-
-Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse." You can follow the Ubuntu guide <a href="https://help.ubuntu.com/community/Repositories/Ubuntu">here</a> for instructions on doing this. 
+* Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse." You can follow the Ubuntu guide <a href="https://help.ubuntu.com/community/Repositories/Ubuntu">here</a> for instructions on doing this. 
 
 * Setup your sources.list
 
