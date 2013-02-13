@@ -10,7 +10,7 @@ Development machine running stock ROS Electric
 
 1. Install Ubuntu 10.04 LTS. You can find the appropriate image <a href="http://releases.ubuntu.com/lucid/">here</a>.
 
-2. Install ROS Electric for Ubuntu 10.04. Instructions may be found <a href="http://www.ros.org/wiki/electric/Installation/Ubuntu">here</a>.
+2. Install ROS Electric for Ubuntu 10.04. Detailed instructions may be found <a href="http://www.ros.org/wiki/electric/Installation/Ubuntu">here</a>.  Following is a short list of what you need to do to get ready for the Baxter Research SDK.
 
 * Configure your Ubuntu repositories
 
