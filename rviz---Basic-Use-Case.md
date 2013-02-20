@@ -39,7 +39,7 @@ This use case covers using the visualization tool rviz to view a 3D model of Bax
 
   By default, all the parameters should be set correctly but just in case check the following:
   
-      1. Robot Description:  `robot_description`
+      1. Robot Description:  `robot_description`.
         `robot_description` is the name of the ros parameter where the URDF is stored on parameter server.  (this stores the description of what links are on the robot, and where they connect)
       1. TF Prefix:  (blank)
         Change this if you have a tf tree under a different namespace.  For example, if you are publishing the robot’s intended pose under the  ‘/reference/____’ prefix; or if you have multiple robots, each with their own trees: ‘/baxter1/___’ , ‘/baxter2/___’.
