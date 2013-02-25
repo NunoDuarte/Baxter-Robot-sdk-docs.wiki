@@ -6,6 +6,7 @@ Welcome to the Rethink Robotics Research SDK wiki!
 * [[Quick Start Guide]]
 * [[Examples|Example Programs]]
 * [[Tools]]
+* [[Reference|API - Reference - Topics-and-Services]]
 * [[Support]]
 * [[FAQ]]
 
