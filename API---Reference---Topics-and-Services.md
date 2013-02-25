@@ -13,8 +13,8 @@ Functionality:
     * <a href="#Navigators">Navigators</a>
     * <a href="#Cuff Buttons">Cuff Buttons</a>
     * <a href="#Lights">Lights</a>
-        * <a href="#LEDs">LEDs</a>
-        * <a href="#Workspace Lights">Workspace Lights</a>
+        * <a href="#Lights">LEDs</a>
+        * <a href="#Lights">Workspace Lights</a>
     * <a href="#Digital IO">Digital IO</a>
     * <a href="#Analog IO">Analog IO</a>
 * <a href="#Cameras">Cameras</a>
