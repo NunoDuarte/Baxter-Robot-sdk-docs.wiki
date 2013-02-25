@@ -51,7 +51,6 @@ Functionality:
 
 
 <h3 id="Sonar">Sonar</h3>
-
 **Component IDs**  
 `head_sonar`  
 
@@ -89,13 +88,15 @@ Functionality:
 
 **Published Topics**  
 <**TODO: Add the cuff stuff here from the digital IO>>
- * `/robot/digital_io/<component_id>/state`    [`MotorControlMsgs/DigitalIOState.msg`]  
- * `/robot/digital_io/<side>_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`]  
- * `/robot/digital_io/<side>_lower_button/state` [`MotorControlMsgs/DigitalIOState`]  
- * `/robot/digital_io/<side>_upper_button/state` [`MotorControlMsgs/DigitalIOState`]  
- * `/robot/assembly/<id_side>/digital_io/lower_cuff/state` [`MotorControlMsgs/DigitalIOState.msg`]  
- * `/robot/assembly/<id_side>/digital_io/lower_button/state` [`MotorControlMsgs/DigitalIOState.msg`]  
- * `/robot/assembly/<id_side>/digital_io/upper_button/state` [`MotorControlMsgs/DigitalIOState.msg`]  
+* `/robot/digital_io/<component_id>/state`    [`MotorControlMsgs/DigitalIOState.msg`]
+* 
+* `/robot/digital_io/<side>_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`]  
+* `/robot/digital_io/<side>_lower_button/state` [`MotorControlMsgs/DigitalIOState`]  
+* `/robot/digital_io/<side>_upper_button/state` [`MotorControlMsgs/DigitalIOState`]  
+* 
+* `/robot/assembly/<id_side>/digital_io/lower_cuff/state` [`MotorControlMsgs/DigitalIOState.msg`]  
+* `/robot/assembly/<id_side>/digital_io/lower_button/state` [`MotorControlMsgs/DigitalIOState.msg`]  
+* `/robot/assembly/<id_side>/digital_io/upper_button/state` [`MotorControlMsgs/DigitalIOState.msg`]  
 
 
 <h3 id="Lights">Lights</h3>
