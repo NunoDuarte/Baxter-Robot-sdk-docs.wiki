@@ -24,6 +24,7 @@ Functionality:
 ***
 
 <!---###START_TOPICS_HERE###--->
+[[test_reference_formatting]]
 
 ## Joints
 [[TODO: THESE NEED TO BE UPDATED`]`]
