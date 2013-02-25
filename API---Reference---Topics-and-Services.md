@@ -37,11 +37,7 @@ Functionality:
 **Published Topics**  
 
 `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]  
-  <dfn>Acceleration values by axis.</dfn>
-
-`/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
-* Acceleration values by axis.
-
+  <dl><dd><dfn>Acceleration values by axis.</dfn></dd></dl>
 *   `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]  
     Acceleration values by axis.
 * `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
@@ -49,13 +45,6 @@ Functionality:
 
 * `/robot/accelerometer_states` [`MotorControlMsgs/AccelerometerStates`]  
 * `/robot/accelerometer_names` [`MotorControlMsgs/StringArray`]  
-
-<dl>
-  <p>`/robot/accelerometer/<component_id>/state`</p> [`sensor_msgs/Imu`]
-  <dd>State of the accelerometer. </dd>
-  <dt>Acclerometer State</dt>
-  <dd>White cold drink</dd>
-</dl>
 
 ### IR Range
 **Component IDs**  
