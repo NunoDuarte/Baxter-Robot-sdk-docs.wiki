@@ -35,7 +35,7 @@ Functionality:
 `left_accelerometer`, `right_accelerometer`  
 **Published Topics**  
 
-`/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
+`/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]  
   <dfn>Acceleration values by axis.</dfn>
 
 `/robot/accelerometer_states` [`MotorControlMsgs/AccelerometerStates`]  
