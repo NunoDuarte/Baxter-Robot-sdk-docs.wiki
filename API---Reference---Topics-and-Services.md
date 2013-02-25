@@ -31,7 +31,7 @@ Functionality:
 
 <h2 id="Sensors">Sensors</h2>
 
-<h3 id="Accelerometers">Accelerometers</h3>
+<h2 id="Accelerometers">Accelerometers</h2>
 **Component IDs**  
 `left_accelerometer`, `right_accelerometer`  
 **Published Topics**  
@@ -41,7 +41,7 @@ Functionality:
  * `/robot/accelerometer_names` [`MotorControlMsgs/StringArray`]
 
 
-<h3 id="IR Range">IR Range</h3>
+<h2 id="IR Range">IR Range</h2>
 **Component IDs**  
 `left_hand_range`, `right_hand_range`
 
@@ -50,27 +50,37 @@ Functionality:
  * `/robot/range_names` [`MotorControlMsgs/StringArray`]
 
 
-<h3 id="Sonar">Sonar</h3>
+<h2 id="Sonar">Sonar</h2>
+### Here's Our Robot ###
 **Component IDs**  
 `head_sonar`  
 
-**Published Topics**  
- * `/robot/sonar/head_sonar/state` [`sensor_msgs/PointCloud`]
- * `/robot/sonar/head_sonar/lights/state` [`std_msgs/UInt16`]
- * `/robot/sonar/head_sonar/lights/red_level` [`std_msgs/Float32`]
- * `/robot/sonar/head_sonar/lights/green_level` [`std_msgs/Float32`]
+### Here's How to Use Our Robot ###
+#### Read Sonar 3D Distances (Point Cloud)
+_Topic "Title"_
+ * `/robot/sonar/head_sonar/state` [`sensor_msgs/PointCloud`]  
+   Message description.
  * `/robot/sonar_states` [`MotorControlMsgs/SonarStates`]
- * `/robot/sonar_names` [`MotorControlMsgs/StringArray`]
 
+#### Sonar LED Indicators
+**Control**
 **Subscribed Topics**  
  * `/robot/sonar/set_red_level` [`std_msgs/Float32`]
  * `/robot/sonar/set_green_level` [`std_msgs/Float32`]
  * `/robot/sonar/set_lights` [`std_msgs/UInt16`]
 
+**States of Lights**
+ * `/robot/sonar/head_sonar/lights/state` [`std_msgs/UInt16`]
+ * `/robot/sonar/head_sonar/lights/red_level` [`std_msgs/Float32`]
+ * `/robot/sonar/head_sonar/lights/green_level` [`std_msgs/Float32`]
+
+**TBT**
+ * `/robot/sonar_names` [`MotorControlMsgs/StringArray`]
+
 
 <h2 id="Inputs and Outputs">Inputs and Outputs</h2>
 
-<h3 id="Navigators">Navigators</h3>
+<h2 id="Navigators">Navigators</h2>
 **Component IDs**  
 `left_itb`, `right_itb`, `torso_left_itb`, `torso_right_itb`  
 
@@ -80,7 +90,7 @@ Functionality:
  * `/robot/itb_names` [`MotorControlMsgs/StringArray`]
 
 
-<h3 id="Cuff Buttons">Cuff Buttons</h3>
+<h2 id="Cuff Buttons">Cuff Buttons</h2>
 **Component IDs**  
 `left_lower_cuff`, `right_lower_cuff`  
 `left_lower_button`, `right_lower_button`  
@@ -99,7 +109,7 @@ Functionality:
 * `/robot/assembly/<id_side>/digital_io/upper_button/state` [`MotorControlMsgs/DigitalIOState.msg`]  
 
 
-<h3 id="Lights">Lights</h3>
+<h2 id="Lights">Lights</h2>
     * LEDs
     <**TODO: Add the head lights stuff here from the digital IO, sonar?, head?>>
 
@@ -107,7 +117,7 @@ Functionality:
     <**TODO: Add the workspace lights stuff here from the analog IO>>
 
 
-<h3 id="Digital IO">Digital IO</h3>
+<h2 id="Digital IO">Digital IO</h2>
  * `/robot/digital_io/left_shoulder_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/right_shoulder_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * 
@@ -198,7 +208,7 @@ Functionality:
 
 
 
-<h3 id="Analog IO">Analog IO</h3>
+<h2 id="Analog IO">Analog IO</h2>
  * `/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`] 1 subscriber
  * `/robot/analog_io_states` [`MotorControlMsgs/AnalogIOStates`] 1 publisher
  * `/robot/analog_io_names` [`MotorControlMsgs/StringArray`] 1 publisher
