@@ -106,6 +106,130 @@ Functionality:
     * Workspace Lights
     <**TODO: Add the workspace lights stuff here from the analog IO>>
 
+
+<h3 id="Digital IO">Digital IO</h3>
+ * `/robot/digital_io/left_shoulder_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_shoulder_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * 
+ * `/robot/digital_io/left_blow/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_suck/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_pneumatic/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_blow/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_suck/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_pneumatic/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * 
+ * `/robot/digital_io/left_hand_camera_power/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_hand_camera_power/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_camera_power/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/motor_fault_signal/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/head_lcd_auto_config/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/limit_switch_1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/limit_switch_2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/limit_switch_3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_brake/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_brake_sensor/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_digital_input0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_foot_pedal/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_process_sense0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_process_sense1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_safety_stop/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_ui_output0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_ui_output1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_ui_output2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_ui_output3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * 
+ * `/robot/digital_io/left_blue_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_blue_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_left_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_left_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_right_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_right_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * 
+ * `/robot/digital_io_names` [`MotorControlMsgs/StringArray`] 1 publisher
+ * `/robot/digital_io_states` [`MotorControlMsgs/DigitalIOStates`] 1 publisher
+ * 
+ * `/robot/digital_io/left_upper_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_lower_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_upper_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_lower_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * 
+ * `/robot/digital_io/right_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_left_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_left_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_left_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_right_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_right_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_right_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_right_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/left_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/right_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_left_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_left_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_left_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_left_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_left_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_right_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_right_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_right_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/torso_right_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * 
+ * `/robot/digital_io/head_red_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/head_yellow_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+ * `/robot/digital_io/head_green_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
+
+
+
+<h3 id="Analog IO">Analog IO</h3>
+ * `/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`] 1 subscriber
+ * `/robot/analog_io_states` [`MotorControlMsgs/AnalogIOStates`] 1 publisher
+ * `/robot/analog_io_names` [`MotorControlMsgs/StringArray`] 1 publisher
+ * 
+ * `/robot/analog_io/torso_lighting/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
+ * `/robot/analog_io/torso_lighting/value_uint32` [`std_msgs/UInt32`] 1 publisher
+ * 
+ * `/robot/analog_io/left_hand_range/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
+ * `/robot/analog_io/left_hand_range/value_uint32` [`std_msgs/UInt32`] 1 publisher
+ * `/robot/analog_io/right_hand_range/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
+ * `/robot/analog_io/right_hand_range/value_uint32` [`std_msgs/UInt32`] 1 publisher
+ * 
+ * `/robot/analog_io/left_vacuum_sensor_analog/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
+ * `/robot/analog_io/left_vacuum_sensor_analog/value_uint32` [`std_msgs/UInt32`] 1 publisher
+ * `/robot/analog_io/right_vacuum_sensor_analog/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
+ * `/robot/analog_io/right_vacuum_sensor_analog/value_uint32` [`std_msgs/UInt32`] 1 publisher
+ * 
+ * `/robot/analog_io/torso_fan/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
+ * `/robot/analog_io/torso_fan/value_uint32` [`std_msgs/UInt32`] 1 publisher
+
+
+<h2 id="Cameras">Cameras</h2>
+[[TODO: THESE NEED TO BE UPDATED`]`]
+ * `/cameras/left_hand_camera` [`sensor_msgs/Image`] 1 publisher
+ * `/cameras/0` [`sensor_msgs/Image`] 1 publisher
+ * `/cameras/right_hand_camera` [`sensor_msgs/Image`] 1 publisher
+
+
+<h2 id="End-Effectors">End-Effectors</h2>
+[[TODO: THESE NEED TO BE UPDATED`]`]
+
  * `/robot/limb/<side>/accessory/gripper/state` [`MotorControlMsgs/GripperState.msg`]
  * `/robot/limb/<side>/accessory/gripper/identity` [`MotorControlMsgs/GripperIdentity.msg`]
  * `/robot/limb/<side>/accessory/gripper/properties` [`MotorControlMsgs/GripperProperties.msg`]
@@ -120,117 +244,8 @@ Functionality:
  * `/robot/limb/<side>/accessory/gripper/command_stop` [`std_msgs/Empty.msg`]
  * `/robot/limb/<side>/accessory/gripper/command_grip` [`std_msgs/Float32.msg`]
  * `/robot/limb/<side>/accessory/gripper/command_set` [`MotorControlMsgs/GripperCommand.msg`]
- 
- 
-<h3 id="Digital IO">Digital IO</h3>
- * `/robot/digital_io/torso_right_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_ui_output2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_suck/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_shoulder_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/head_red_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/limit_switch_2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_blow/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_shoulder_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_blue_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_ui_output1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_upper_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/limit_switch_1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_suck/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_camera_power/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_lower_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_safety_stop/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/limit_switch_3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_lower_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_digital_input0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_foot_pedal/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/motor_fault_signal/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_hand_camera_power/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_ui_output3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_pneumatic/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_blue_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io_states` [`MotorControlMsgs/DigitalIOStates`] 1 publisher
- * `/robot/digital_io/right_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_process_sense1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/head_green_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_brake/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/head_lcd_auto_config/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_brake_sensor/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_ui_output0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_hand_camera_power/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_blow/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_pneumatic/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_process_sense0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io_names` [`MotorControlMsgs/StringArray`] 1 publisher
- * `/robot/digital_io/left_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/head_yellow_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_upper_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
-
-<h3 id="Analog IO">Analog IO</h3>
- * `/robot/analog_io/torso_lighting/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/right_vacuum_sensor_analog/value_uint32` [`std_msgs/UInt32`] 1 publisher
- * `/robot/analog_io_states` [`MotorControlMsgs/AnalogIOStates`] 1 publisher
- * `/robot/analog_io/right_hand_range/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/left_vacuum_sensor_analog/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/left_hand_range/value_uint32` [`std_msgs/UInt32`] 1 publisher
- * `/robot/analog_io/right_vacuum_sensor_analog/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/left_hand_range/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/torso_lighting/value_uint32` [`std_msgs/UInt32`] 1 publisher
- * `/robot/analog_io/torso_fan/value_uint32` [`std_msgs/UInt32`] 1 publisher
- * `/robot/analog_io_names` [`MotorControlMsgs/StringArray`] 1 publisher
- * `/robot/analog_io/left_vacuum_sensor_analog/value_uint32` [`std_msgs/UInt32`] 1 publisher
- * `/robot/analog_io/torso_fan/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/right_hand_range/value_uint32` [`std_msgs/UInt32`] 1 publisher
- * `/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`] 1 subscriber
-
-
-<h2 id="Cameras">Cameras</h2>
-[[TODO: THESE NEED TO BE UPDATED`]`]
- * `/cameras/left_hand_camera` [`sensor_msgs/Image`] 1 publisher
- * `/cameras/0` [`sensor_msgs/Image`] 1 publisher
- * `/cameras/right_hand_camera` [`sensor_msgs/Image`] 1 publisher
-
-
-<h2 id="End-Effectors">End-Effectors</h2>
-[[TODO: THESE NEED TO BE UPDATED`]`]
+ * 
+ * 
  * `/robot/accessory_names` [`MotorControlMsgs/StringArray`] 1 publisher
  * `/robot/limb/left/accessory_names` [`MotorControlMsgs/StringArray`] 1 publisher
  * `/robot/limb/right/accessory_names` [`MotorControlMsgs/StringArray`] 1 publisher
