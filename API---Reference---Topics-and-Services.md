@@ -31,13 +31,21 @@ Functionality:
 ## Sensors
 
 ### Accelerometers
- * `/robot/accelerometer/right_accelerometer/state`` [``sensor_msgs/Imu``] 1 publisher
+**Component IDs**  
+`left_accelerometer`, `right_accelerometer`  
+**Published Topics**
+ * `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
+ * `/robot/accelerometer/right_accelerometer/state` [`sensor_msgs/Imu`]
+ * `/robot/accelerometer/left_accelerometer/state` [`sensor_msgs/Imu`]
+ * `/robot/accelerometer_states` [`MotorControlMsgs/AccelerometerStates`]
+ * `/robot/accelerometer_names` [`MotorControlMsgs/StringArray`]
 
- * `/robot/accelerometer/right_accelerometer/state` [`sensor_msgs/Imu`] 1 publisher
- * `/robot/accelerometer_states` [`MotorControlMsgs/AccelerometerStates`] 1 publisher
- * `/robot/accelerometer/left_accelerometer/state` [`sensor_msgs/Imu`] 1 publisher
- * `/robot/accelerometer_names` [`MotorControlMsgs/StringArray`] 1 publisher
-
+<dl>
+  <pre>`/robot/accelerometer/<component_id>/state`</pre> [`sensor_msgs/Imu`]
+  <dd>State of the accelerometer. </dd>
+  <dt>Acclerometer State</dt>
+  <dd>White cold drink</dd>
+</dl>
 
 ### IR Range
  * `/robot/range/right_hand_range` [`sensor_msgs/Range`] 1 publisher
@@ -272,4 +280,3 @@ Non-Hardware Component Topics:
 * Diagnostics
 * Robustcontrollers
 * (tf)
-
