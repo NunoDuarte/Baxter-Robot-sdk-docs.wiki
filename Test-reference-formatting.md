@@ -15,6 +15,9 @@
 **Published Topics**  
 
 `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]  
+  <dl><dd><dfn>Acceleration values by axis.</dfn></dd></dl>
+
+`/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]  
   <dfn>Acceleration values by axis.</dfn>
 
 `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
