@@ -1,32 +1,8 @@
 **This page is a SCRAP PAGE for testing formatting.**
 
-# ROS Topic API Reference
-## Summary
-The main interface to Baxter is through ROS topics and services.  The various topics and message types are listed here by function.  Try using Ctrl+F (command+F) to find interfaces for specific components.
-<<!---TODO: fill out summary here--->>
-
-Functionality:
-* Joints
-* Sensors
-    * Accelerometers
-    * IR Range
-    * Sonar
-* Inputs and Outputs
-    * Navigators
-    * Cuff Buttons
-    * Lights
-        * LEDs
-        * Workspace Lights
-    * Digital IO
-    * Analog IO
-* Cameras
-* End-Effectors
-
-<<!---TODO: Insert 'Understanding this page' (ids)--->>
 ***
 
 <!---###START_TOPICS_HERE###--->
-[[test_reference_formatting]]
 
 ## Joints
 [[TODO: THESE NEED TO BE UPDATED`]`]
