@@ -24,7 +24,7 @@ Functionality:
 ***
 
 <!---###START_TOPICS_HERE###--->
-[[test_reference_formatting]]
+[[test reference formatting]]
 
 ## Joints
 [[TODO: THESE NEED TO BE UPDATED`]`]
@@ -35,21 +35,16 @@ Functionality:
 **Component IDs**  
 `left_accelerometer`, `right_accelerometer`  
 **Published Topics**  
-
-`/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]  
-  <dl><dd><dfn>Acceleration values by axis.</dfn></dd></dl>
-*   `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]  
-    Acceleration values by axis.
-* `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
-   + Acceleration values by axis.  
-
-* `/robot/accelerometer_states` [`MotorControlMsgs/AccelerometerStates`]  
-* `/robot/accelerometer_names` [`MotorControlMsgs/StringArray`]  
+ * `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
+   + Acceleration values by axis.
+ * `/robot/accelerometer_states` [`MotorControlMsgs/AccelerometerStates`]
+ * `/robot/accelerometer_names` [`MotorControlMsgs/StringArray`]
 
 ### IR Range
 **Component IDs**  
-`left_hand_range`, `right_hand_range`  
-**Published Topics**
+`left_hand_range`, `right_hand_range`
+
+**Published Topics**  
  * `/robot/range/<component_id>` [`sensor_msgs/Range`]
  * `/robot/range_names` [`MotorControlMsgs/StringArray`]
 
