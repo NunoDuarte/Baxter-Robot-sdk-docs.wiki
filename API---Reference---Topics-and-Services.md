@@ -35,23 +35,26 @@ Functionality:
 `left_accelerometer`, `right_accelerometer`  
 **Published Topics**
  * `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
- * `/robot/accelerometer/right_accelerometer/state` [`sensor_msgs/Imu`]
- * `/robot/accelerometer/left_accelerometer/state` [`sensor_msgs/Imu`]
  * `/robot/accelerometer_states` [`MotorControlMsgs/AccelerometerStates`]
  * `/robot/accelerometer_names` [`MotorControlMsgs/StringArray`]
 
+  <dt>Acclerometer State</dt>  
+  <dd>White cold drink</dd>
+
+
 <dl>
-  <pre>`/robot/accelerometer/<component_id>/state`</pre> [`sensor_msgs/Imu`]
+  <p>`/robot/accelerometer/<component_id>/state`</p> [`sensor_msgs/Imu`]
   <dd>State of the accelerometer. </dd>
   <dt>Acclerometer State</dt>
   <dd>White cold drink</dd>
 </dl>
 
 ### IR Range
- * `/robot/range/right_hand_range` [`sensor_msgs/Range`] 1 publisher
- * `/robot/range/left_hand_range` [`sensor_msgs/Range`] 1 publisher
- * `/robot/range_names` [`MotorControlMsgs/StringArray`] 1 publisher
- * `/robot/range_names` [`MotorControlMsgs/StringArray`] 2 subscribers
+**Component IDs**  
+`left_hand_range`, `right_hand_range`  
+**Published Topics**
+ * `/robot/range/<component_id>` [`sensor_msgs/Range`]
+ * `/robot/range_names` [`MotorControlMsgs/StringArray`]
 
 ### Sonar
  * `/robot/sonar/head_sonar/state` [`sensor_msgs/PointCloud`] 1 publisher
