@@ -40,6 +40,7 @@ Functionality:
  * `/robot/accelerometer_states` [`MotorControlMsgs/AccelerometerStates`]
  * `/robot/accelerometer_names` [`MotorControlMsgs/StringArray`]
 
+
 ### IR Range
 **Component IDs**  
 `left_hand_range`, `right_hand_range`
@@ -48,17 +49,20 @@ Functionality:
  * `/robot/range/<component_id>` [`sensor_msgs/Range`]
  * `/robot/range_names` [`MotorControlMsgs/StringArray`]
 
+
 ### Sonar
 **Component IDs**  
 `head_sonar`  
-**Published Topics**
+
+**Published Topics**  
  * `/robot/sonar/head_sonar/state` [`sensor_msgs/PointCloud`]
  * `/robot/sonar/head_sonar/lights/state` [`std_msgs/UInt16`]
  * `/robot/sonar/head_sonar/lights/red_level` [`std_msgs/Float32`]
  * `/robot/sonar/head_sonar/lights/green_level` [`std_msgs/Float32`]
- * `/robot/sonar_names` [`MotorControlMsgs/StringArray`]
  * `/robot/sonar_states` [`MotorControlMsgs/SonarStates`]
-**Subscribed Topics**
+ * `/robot/sonar_names` [`MotorControlMsgs/StringArray`]
+
+**Subscribed Topics**  
  * `/robot/sonar/set_red_level` [`std_msgs/Float32`]
  * `/robot/sonar/set_green_level` [`std_msgs/Float32`]
  * `/robot/sonar/set_lights` [`std_msgs/UInt16`]
@@ -67,18 +71,31 @@ Functionality:
 ## Inputs and Outputs
 
 ### Navigators
- * `/robot/itb/right_itb/state` [`UIMsgs/ITB`] 1 publisher
- * `/robot/itb/left_itb/state` [`UIMsgs/ITB`] 1 publisher
- * `/robot/itb/torso_left_itb/state` [`UIMsgs/ITB`] 1 publisher
- * `/robot/itb_names` [`MotorControlMsgs/StringArray`] 1 publisher
- * `/robot/itb_states` [`UIMsgs/ITBStates`] 1 publisher
- * `/robot/itb/torso_right_itb/state` [`UIMsgs/ITB`] 1 publisher
+**Component IDs**  
+`left_itb`, `right_itb`, `torso_left_itb`, `torso_right_itb`  
+
+**Published Topics**  
+ * `/robot/itb/<component_id>/state` [`UIMsgs/ITB`]
+ * `/robot/itb_states` [`UIMsgs/ITBStates`]
+ * `/robot/itb_names` [`MotorControlMsgs/StringArray`]
+
 
 ### Cuff Buttons
+**Component IDs**  
+`left_lower_cuff`, `right_lower_cuff`  
+`left_lower_button`, `right_lower_button`  
+`left_upper_button`, `right_upper_button`  
+
+**Published Topics**  
 <**TODO: Add the cuff stuff here from the digital IO>>
- * `/robot/assembly/<id_side>/digital_io/lower_cuff/state` [`MotorControlMsgs/DigitalIOState.msg`]
- * `/robot/assembly/<id_side>/digital_io/lower_button/state` [`MotorControlMsgs/DigitalIOState.msg`]
- * `/robot/assembly/<id_side>/digital_io/upper_button/state` [`MotorControlMsgs/DigitalIOState.msg`]
+ * `/robot/digital_io/<component_id>/state`    [`MotorControlMsgs/DigitalIOState.msg`]  
+ * `/robot/digital_io/<side>_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`]  
+ * `/robot/digital_io/<side>_lower_button/state` [`MotorControlMsgs/DigitalIOState`]  
+ * `/robot/digital_io/<side>_upper_button/state` [`MotorControlMsgs/DigitalIOState`]  
+ * `/robot/assembly/<id_side>/digital_io/lower_cuff/state` [`MotorControlMsgs/DigitalIOState.msg`]  
+ * `/robot/assembly/<id_side>/digital_io/lower_button/state` [`MotorControlMsgs/DigitalIOState.msg`]  
+ * `/robot/assembly/<id_side>/digital_io/upper_button/state` [`MotorControlMsgs/DigitalIOState.msg`]  
+
 
 ### Lights
     * LEDs
