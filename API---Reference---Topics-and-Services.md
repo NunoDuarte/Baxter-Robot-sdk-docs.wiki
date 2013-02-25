@@ -38,8 +38,16 @@ Functionality:
 `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]  
   <dfn>Acceleration values by axis.</dfn>
 
-`/robot/accelerometer_states` [`MotorControlMsgs/AccelerometerStates`]  
-`/robot/accelerometer_names` [`MotorControlMsgs/StringArray`]  
+`/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
+* Acceleration values by axis.
+
+*   `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]  
+    Acceleration values by axis.
+* `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
+   + Acceleration values by axis.  
+
+* `/robot/accelerometer_states` [`MotorControlMsgs/AccelerometerStates`]  
+* `/robot/accelerometer_names` [`MotorControlMsgs/StringArray`]  
 
 <dl>
   <p>`/robot/accelerometer/<component_id>/state`</p> [`sensor_msgs/Imu`]
