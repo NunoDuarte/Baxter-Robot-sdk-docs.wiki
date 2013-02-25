@@ -4,21 +4,21 @@ The main interface to Baxter is through ROS topics and services.  The various to
 <<!---TODO: fill out summary here--->>
 
 Functionality:
-* Joints
-* Sensors
-    * Accelerometers
-    * IR Range
-    * Sonar
-* Inputs and Outputs
-    * Navigators
-    * Cuff Buttons
-    * Lights
-        * LEDs
-        * Workspace Lights
-    * Digital IO
-    * Analog IO
-* Cameras
-* End-Effectors
+* <a href="#Joints">Joints</a>
+* <a href="#Sensors">Sensors</a>
+    * <a href="#Accelerometers">Accelerometers</a>
+    * <a href="#IR Range">IR Range</a>
+    * <a href="#Sonar">Sonar</a>
+* <a href="#Inputs and Outputs">Inputs and Outputs</a>
+    * <a href="#Navigators">Navigators</a>
+    * <a href="#Cuff Buttons">Cuff Buttons</a>
+    * <a href="#Lights">Lights</a>
+        * <a href="#LEDs">LEDs</a>
+        * <a href="#Workspace Lights">Workspace Lights</a>
+    * <a href="#Digital IO">Digital IO</a>
+    * <a href="#Analog IO">Analog IO</a>
+* <a href="#Cameras">Cameras</a>
+* <a href="#End-Effectors">End-Effectors</a>
 
 <<!---TODO: Insert 'Understanding this page' (ids)--->>
 ***
@@ -26,12 +26,12 @@ Functionality:
 <!---###START_TOPICS_HERE###--->
 [[test reference formatting]]
 
-## Joints
+<h2 id="Joints">Joints</h2>
 [[TODO: THESE NEED TO BE UPDATED`]`]
 
-## Sensors
+<h2 id="Sensors">Sensors</h2>
 
-### Accelerometers
+<h3 id="Accelerometers">Accelerometers</h3>
 **Component IDs**  
 `left_accelerometer`, `right_accelerometer`  
 **Published Topics**  
@@ -41,7 +41,7 @@ Functionality:
  * `/robot/accelerometer_names` [`MotorControlMsgs/StringArray`]
 
 
-### IR Range
+<h3 id="IR Range">IR Range</h3>
 **Component IDs**  
 `left_hand_range`, `right_hand_range`
 
@@ -50,7 +50,8 @@ Functionality:
  * `/robot/range_names` [`MotorControlMsgs/StringArray`]
 
 
-### Sonar
+<h3 id="Sonar">Sonar</h3>
+
 **Component IDs**  
 `head_sonar`  
 
@@ -68,9 +69,9 @@ Functionality:
  * `/robot/sonar/set_lights` [`std_msgs/UInt16`]
 
 
-## Inputs and Outputs
+<h2 id="Inputs and Outputs">Inputs and Outputs</h2>
 
-### Navigators
+<h3 id="Navigators">Navigators</h3>
 **Component IDs**  
 `left_itb`, `right_itb`, `torso_left_itb`, `torso_right_itb`  
 
@@ -80,7 +81,7 @@ Functionality:
  * `/robot/itb_names` [`MotorControlMsgs/StringArray`]
 
 
-### Cuff Buttons
+<h3 id="Cuff Buttons">Cuff Buttons</h3>
 **Component IDs**  
 `left_lower_cuff`, `right_lower_cuff`  
 `left_lower_button`, `right_lower_button`  
@@ -97,7 +98,7 @@ Functionality:
  * `/robot/assembly/<id_side>/digital_io/upper_button/state` [`MotorControlMsgs/DigitalIOState.msg`]  
 
 
-### Lights
+<h3 id="Lights">Lights</h3>
     * LEDs
     <**TODO: Add the head lights stuff here from the digital IO, sonar?, head?>>
 
@@ -120,7 +121,7 @@ Functionality:
  * `/robot/limb/<side>/accessory/gripper/command_set` [`MotorControlMsgs/GripperCommand.msg`]
  
  
-### Digital IO
+<h3 id="Digital IO">Digital IO</h3>
  * `/robot/digital_io/torso_right_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/torso_ui_output2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/torso_left_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
@@ -202,7 +203,7 @@ Functionality:
  * `/robot/digital_io/left_upper_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/torso_right_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
 
-### Analog IO
+<h3 id="Analog IO">Analog IO</h3>
  * `/robot/analog_io/torso_lighting/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
  * `/robot/analog_io/right_vacuum_sensor_analog/value_uint32` [`std_msgs/UInt32`] 1 publisher
  * `/robot/analog_io_states` [`MotorControlMsgs/AnalogIOStates`] 1 publisher
@@ -220,14 +221,14 @@ Functionality:
  * `/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`] 1 subscriber
 
 
-## Cameras
+<h2 id="Cameras">Cameras</h2>
 [[TODO: THESE NEED TO BE UPDATED`]`]
  * `/cameras/left_hand_camera` [`sensor_msgs/Image`] 1 publisher
  * `/cameras/0` [`sensor_msgs/Image`] 1 publisher
  * `/cameras/right_hand_camera` [`sensor_msgs/Image`] 1 publisher
 
 
-## End-Effectors
+<h2 id="End-Effectors">End-Effectors</h2>
 [[TODO: THESE NEED TO BE UPDATED`]`]
  * `/robot/accessory_names` [`MotorControlMsgs/StringArray`] 1 publisher
  * `/robot/limb/left/accessory_names` [`MotorControlMsgs/StringArray`] 1 publisher
