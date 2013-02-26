@@ -42,13 +42,17 @@ _Read Linear Acceleration_
 +   Acceleration values (in m/s^2) are published under `linear_acceleration` for the x, y, and z axes.  The force of gravity is NOT compensated for.
 +   Note: `linear_acceleration` is currently the only valid data in the message.  The sensor_msgs/Imu ROS message type is used for the sake of compatibility and standardization.
 
+
 <h2 id="IR Range">IR Range</h2>
+There are two IR Range sensors on each hand.  The sensor data is published on the tf frame '<side>_hand_range', and points down the +x axis, as is convention for [rviz](http://ros.org/wiki/rviz/DisplayTypes/Range).
+
 **Component IDs**  
 `left_hand_range`, `right_hand_range`
 
-**Published Topics**  
- * `/robot/range/<component_id>` [`sensor_msgs/Range`]
- * `/robot/range_names` [`MotorControlMsgs/StringArray`]
+_Read Range Sensor Measurements_  
+`/robot/range/<component_id>` [`sensor_msgs/Range`]
++   Range is published in meters in the `range` field.
++   When the sensor goes beyond its max range, the invalid value of 65.5350036621(m) is published instead.  Users should check for valid measurements using the `min_range` and `max_range` fields.
 
 
 <h2 id="Sonar">Sonar</h2>
