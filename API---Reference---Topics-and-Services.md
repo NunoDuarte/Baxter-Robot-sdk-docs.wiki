@@ -44,7 +44,7 @@ _Read Linear Acceleration_
 
 
 <h2 id="IR Range">IR Range</h2>
-There are two IR Range sensors on each hand.  The sensor data is published on the tf frame '<side>_hand_range', and points down the +x axis, as is convention for [rviz](http://ros.org/wiki/rviz/DisplayTypes/Range).
+There are two IR Range sensors on each hand.  The sensor data is published on the tf frame `<side>_hand_range`, and points down the +x axis, as is convention for [rviz](http://ros.org/wiki/rviz/DisplayTypes/Range).
 
 **Component IDs**  
 `left_hand_range`, `right_hand_range`
