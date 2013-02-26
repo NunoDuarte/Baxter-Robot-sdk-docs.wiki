@@ -92,31 +92,32 @@ _Topic "Title"_
 
 <h2 id="Cuff Buttons">Cuff Buttons</h2>
 There are two buttons and one touch sensor in the cuff of each hand.  The state of each button is published in a DigitalIOState message under its own topic (DigitalIOState constants: PRESSED==1, UNPRESSED==0).
+
 #### Cuff (Squeeze) Sensor
-Component IDs  
-`left_lower_cuff`, `right_lower_cuff`
+**Component IDs:**
+`left_lower_cuff`, `right_lower_cuff`  
 
 _Read Cuff Squeezed_  
-*   `/robot/digital_io/<side>_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`]  
-    Integer `state` will read PRESSED (1) when the cuff sensor is squeezed, and UNPRESSED (0) otherwise.
+`/robot/digital_io/<side>_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`]
+*   Integer `state` will read PRESSED (1) when the cuff sensor is squeezed, and UNPRESSED (0) otherwise.
 
 #### Cuff OK Button
 This is the circular button on the cuff.  
-**Component IDs**  
+**Component IDs:**
 `left_lower_button`, `right_lower_button`
 
 _Read OK Button Pressed_  
-*   `/robot/digital_io/<side>_lower_button/state` [`MotorControlMsgs/DigitalIOState`]  
-    Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
+`/robot/digital_io/<side>_lower_button/state` [`MotorControlMsgs/DigitalIOState`]
+*   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
 
 #### Cuff Grasp Button
 This is the long, thin button on the cuff.  
 **Component IDs:**
 `left_upper_button`, `right_upper_button`
 
-_Read Button Pressed_  
-* `/robot/digital_io/<side>_upper_button/state` [`MotorControlMsgs/DigitalIOState`]  
-    Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
+_Read Grasp Button Pressed_  
+`/robot/digital_io/<side>_upper_button/state` [`MotorControlMsgs/DigitalIOState`]
+*   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
 
 
 <h2 id="Lights">Lights</h2>
