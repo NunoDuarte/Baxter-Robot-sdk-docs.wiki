@@ -32,14 +32,15 @@ Functionality:
 <h2 id="Sensors">Sensors</h2>
 
 <h2 id="Accelerometers">Accelerometers</h2>
-**Component IDs**  
-`left_accelerometer`, `right_accelerometer`  
-**Published Topics**  
- * `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
-   + Acceleration values by axis.
- * `/robot/accelerometer_states` [`MotorControlMsgs/AccelerometerStates`]
- * `/robot/accelerometer_names` [`MotorControlMsgs/StringArray`]
+Each hand has a 3-axis accelerometer located inside the cuff, in the same plane as the gripper electrical connection header.
 
+**Component IDs:**
+`left_accelerometer`, `right_accelerometer`  
+
+_Read Linear Acceleration_  
+`/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
++   Acceleration values (in m/s^2) are published under `linear_acceleration` for the x, y, and z axes.
++   Note: `linear_acceleration` is currently the only valid data in the message.  The sensor_msgs/Imu ROS message type is used for the sake of compatibility and standardization.
 
 <h2 id="IR Range">IR Range</h2>
 **Component IDs**  
@@ -99,7 +100,7 @@ There are two buttons and one touch sensor in the cuff of each hand.  The state 
 
 _Read Cuff Squeezed_  
 `/robot/digital_io/<side>_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`]
-*   Integer `state` will read PRESSED (1) when the cuff sensor is squeezed, and UNPRESSED (0) otherwise.
++   Integer `state` will read PRESSED (1) when the cuff sensor is squeezed, and UNPRESSED (0) otherwise.
 
 #### Cuff OK Button
 This is the circular button on the cuff.  
@@ -108,7 +109,7 @@ This is the circular button on the cuff.
 
 _Read OK Button Pressed_  
 `/robot/digital_io/<side>_lower_button/state` [`MotorControlMsgs/DigitalIOState`]
-*   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
++   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
 
 #### Cuff Grasp Button
 This is the long, thin button on the cuff.  
@@ -117,7 +118,7 @@ This is the long, thin button on the cuff.
 
 _Read Grasp Button Pressed_  
 `/robot/digital_io/<side>_upper_button/state` [`MotorControlMsgs/DigitalIOState`]
-*   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
++   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
 
 
 <h2 id="Lights">Lights</h2>
