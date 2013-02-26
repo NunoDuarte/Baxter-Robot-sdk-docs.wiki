@@ -32,7 +32,7 @@ Functionality:
 <h2 id="Sensors">Sensors</h2>
 
 <h2 id="Accelerometers">Accelerometers</h2>
-Each hand has a 3-axis accelerometer located inside the cuff, in the same plane as the gripper electrical connection header.  The positive z-axis points back 'up' the arm (towards the previous wrist joint, w0).  The positive x-axis points towards the camera, and the y-axis points towards the cuff buttons, using standard [[Right-Hand-Rule|http://en.wikipedia.org/wiki/Right-hand_rule]] notation.
+Each hand has a 3-axis accelerometer located inside the cuff, in the same plane as the gripper electrical connection header.  The positive z-axis points back 'up' the arm (towards the previous wrist joint, w0).  The positive x-axis points towards the camera, and the y-axis points towards the cuff buttons, using standard [Right-Hand-Rule](http://en.wikipedia.org/wiki/Right-hand_rule) notation.
 
 **Component IDs:**
 `left_accelerometer`, `right_accelerometer`  
