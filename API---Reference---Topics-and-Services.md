@@ -32,14 +32,14 @@ Functionality:
 <h2 id="Sensors">Sensors</h2>
 
 <h2 id="Accelerometers">Accelerometers</h2>
-Each hand has a 3-axis accelerometer located inside the cuff, in the same plane as the gripper electrical connection header.
+Each hand has a 3-axis accelerometer located inside the cuff, in the same plane as the gripper electrical connection header.  The positive z-axis points back 'up' the arm (towards the previous wrist joint, w0).  The positive x-axis points towards the camera, and the y-axis points towards the cuff buttons, using standard [[Right-Hand-Rule|http://en.wikipedia.org/wiki/Right-hand_rule]] notation.
 
 **Component IDs:**
 `left_accelerometer`, `right_accelerometer`  
 
 _Read Linear Acceleration_  
 `/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
-+   Acceleration values (in m/s^2) are published under `linear_acceleration` for the x, y, and z axes.
++   Acceleration values (in m/s^2) are published under `linear_acceleration` for the x, y, and z axes.  The force of gravity is NOT compensated for.
 +   Note: `linear_acceleration` is currently the only valid data in the message.  The sensor_msgs/Imu ROS message type is used for the sake of compatibility and standardization.
 
 <h2 id="IR Range">IR Range</h2>
