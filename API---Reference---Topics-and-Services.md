@@ -56,30 +56,23 @@ _Read Range Sensor Measurements_
 
 
 <h2 id="Sonar">Sonar</h2>
-Mounted in a ring around the head are 12 sonar distance sensors.  There is also a yellow LED around each sensor that, by default, is linked to indicate when the corresponding sensor is triggered.
+Mounted in a ring around the head are 12 sonar distance sensors.  There is also a yellow LED around each sensor that, by default, triggers when the corresponding sensor measures a distance below its threshold.  For more information on controlling the lights on Baxter's head, see the [Lights](#Lights) section.
 
 **Component IDs**  
 `head_sonar`  
 
 #### Read Sonar 3D Distances (Point Cloud)
-_Sonar Point Cloud_
- * `/robot/sonar/head_sonar/state` [`sensor_msgs/PointCloud`]  
-   Message description.
-
-#### Sonar LED Indicators
-**Control**
-**Subscribed Topics**  
- * `/robot/sonar/set_red_level` [`std_msgs/Float32`]
- * `/robot/sonar/set_green_level` [`std_msgs/Float32`]
- * `/robot/sonar/set_lights` [`std_msgs/UInt16`]
-
-**States of Lights**
- * `/robot/sonar/head_sonar/lights/state` [`std_msgs/UInt16`]
- * `/robot/sonar/head_sonar/lights/red_level` [`std_msgs/Float32`]
- * `/robot/sonar/head_sonar/lights/green_level` [`std_msgs/Float32`]
-
-**TBT**
- * `/robot/sonar_names` [`MotorControlMsgs/StringArray`]
+The sonar range measurements are published as a set of 3D coordinate points in space around Baxter, called a PointCloud.  This gives a "mapping" of detections in the workspace and is well-suited for occupancy-oriented reasoning in the robot's world.  
+_Read Sonar Point Cloud_  
+`/robot/sonar/head_sonar/state` [`sensor_msgs/PointCloud`]
++   The PointCloud message takes all the individual sonar range measurements and instead, uses the known locations of the sonar sensors on the robot, to map the readings into 'points' in 3D space that mark the location of detected objects.
++   The points for all incoming, valid, current readings are collected each time and published as an array in the PointCloud message.
+    -   Note: the result of this is that each published message contains measurements for only a subset of the sensors, not readings for all 12 sensors every time.
+    -   There will be a Point for each _currently active measurement_ - this means a message published at one instant could contain points for only 4 of the sensors, and, also, another instant the published message could contain two points for the same sensor if the sensor had two valid measurements in the last time interval.
++   The `points` field contains the array of the actual 3D Points - one for each current measurement - in terms of the (x,y,z) coordinates for each point, relative to Baxter's `base` tf frame.
++   The `channels` field contains arrays with additional information about each point.  The values in each array map 1:1 to the values at the same indicies in the `points` array.
+    +   The array with the name `SensorId` lists which physical sensor each point came from.
+    +   The array with the name `Distance` lists the original range measurement from that sensor.
 
 
 <h2 id="Inputs and Outputs">Inputs and Outputs</h2>
@@ -130,6 +123,19 @@ _Read Grasp Button Pressed_
 
     * Workspace Lights
     <**TODO: Add the workspace lights stuff here from the analog IO>>
+
+
+#### Sonar LED Indicators
+**Control**
+**Subscribed Topics**  
+ * `/robot/sonar/set_red_level` [`std_msgs/Float32`]
+ * `/robot/sonar/set_green_level` [`std_msgs/Float32`]
+ * `/robot/sonar/set_lights` [`std_msgs/UInt16`]
+
+**States of Lights**
+ * `/robot/sonar/head_sonar/lights/state` [`std_msgs/UInt16`]
+ * `/robot/sonar/head_sonar/lights/red_level` [`std_msgs/Float32`]
+ * `/robot/sonar/head_sonar/lights/green_level` [`std_msgs/Float32`]
 
 
 <h2 id="Digital IO">Digital IO</h2>
