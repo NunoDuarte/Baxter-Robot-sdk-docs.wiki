@@ -337,7 +337,7 @@ More Complicated Topics:
 
 Additional (non /robot/) Topics:
 * Cameras
-
+* xdisplay
 
 Non-Hardware Component Topics:
 * Collision
