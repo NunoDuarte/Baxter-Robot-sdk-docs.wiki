@@ -46,7 +46,7 @@ _Read Linear Acceleration_
 <h2 id="IR Range">IR Range</h2>
 There are two IR Range sensors on each hand.  The sensor data is published on the tf frame `<side>_hand_range`, and points down the +x axis, as is convention for [rviz](http://ros.org/wiki/rviz/DisplayTypes/Range).
 
-**Component IDs**  
+**Component IDs**
 `left_hand_range`, `right_hand_range`
 
 _Read Range Sensor Measurements_  
@@ -56,16 +56,15 @@ _Read Range Sensor Measurements_
 
 
 <h2 id="Sonar">Sonar</h2>
-### Here's Our Robot ###
+Mounted in a ring around the head are 12 sonar distance sensors.  There is also a yellow LED around each sensor that, by default, is linked to indicate when the corresponding sensor is triggered.
+
 **Component IDs**  
 `head_sonar`  
 
-### Here's How to Use Our Robot ###
 #### Read Sonar 3D Distances (Point Cloud)
-_Topic "Title"_
+_Sonar Point Cloud_
  * `/robot/sonar/head_sonar/state` [`sensor_msgs/PointCloud`]  
    Message description.
- * `/robot/sonar_states` [`MotorControlMsgs/SonarStates`]
 
 #### Sonar LED Indicators
 **Control**
