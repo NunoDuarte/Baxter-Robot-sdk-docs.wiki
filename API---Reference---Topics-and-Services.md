@@ -96,10 +96,22 @@ _Read Wheel Index_
 +   The `wheel` field returns an integer between [0-255].  Each physical 'click' of the wheel corresponds to a +/-1 increment.  The value will loop when it goes above or below the bounds.
 
 #### Control Navigator Lights
+There are two sets of lights on each Navigator: the 'inner' light ring around the circular OK Button, and the 'outer' oval light ring around the entire Navigator.  Each light is identified by the 'Component ID' of its Navigator followed by `_light_inner` or `_light_outer`.
+
+**Component IDs:**  
+Inner Lights: `left_itb_light_inner`, `right_itb_light_inner`, `torso_left_itb_light_inner`, `torso_right_itb_light_inner`  
+Outer Lights: `left_itb_light_outer`, `right_itb_light_outer`, `torso_left_itb_light_outer`, `torso_right_itb_light_outer`  
+
 _Turn LEDs On/Off_  
+`/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]  
++   name: `<navigator_component_id>_light_inner`, `<navigator_component_id>_light_outer`  
++   value: {True, False}  
+    
++   Publish a DigitalOutputCommand message with the component id of the light as the `name` and a `value` of `True` or `False` to turn the LEDs On or Off, respectively.
 
 _Check State of LEDs_  
-<----TODOOOOO----->
+`/robot/digital_io/<light_component_id>/state` [`MotorControlMsgs/DigitalIOState`]
++   The `state` field will give you the current setting of the LED, ON(1) or OFF(0).
 
 <h2 id="Shoulder Buttons">Shoulder Buttons</h2>
 There are two shoulder buttons on the back of the torso, one on each side.  The state of each button is published in a DigitalIOState message under its own topic (DigitalIOState constants: PRESSED==1, UNPRESSED==0).
@@ -164,6 +176,21 @@ _Read Grasp Button Pressed_
 
 
 <h2 id="Digital IO">Digital IO</h2>
+---
+#### Control Navigator Lights
+There are two sets of lights on each Navigator: the 'inner' light ring around the circular OK Button, and the 'outer' oval light ring around the entire Navigator.  Each light is identified by the 'Component ID' of its Navigator followed by `_light_inner` or `_light_outer`.
+
+**Component IDs:**  
+Inner Lights: `left_itb_light_inner`, `right_itb_light_inner`, `torso_left_itb_light_inner`, `torso_right_itb_light_inner`  
+Outer Lights: `left_itb_light_outer`, `right_itb_light_outer`, `torso_left_itb_light_outer`, `torso_right_itb_light_outer`  
+
+_Turn LEDs On/Off_  
+`/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]  
++   name: `<navigator_component_id>_light_inner`, `<navigator_component_id>_light_outer`  
++   value: {True, False}  
+    
++   Publish a DigitalOutputCommand message with the component id of the Output as the `name` and a `value` of `True` or `False` to turn the Output On or Off, respectively.
+---
  * `/robot/digital_io/left_blow/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/left_suck/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/left_pneumatic/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
@@ -190,17 +217,6 @@ _Read Grasp Button Pressed_
  * `/robot/digital_io/torso_ui_output1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/torso_ui_output2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/torso_ui_output3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * 
- * `/robot/digital_io/left_blue_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_blue_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_light_inner/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_light_outer/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * 
  * `/robot/digital_io_names` [`MotorControlMsgs/StringArray`] 1 publisher
  * `/robot/digital_io_states` [`MotorControlMsgs/DigitalIOStates`] 1 publisher
