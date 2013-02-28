@@ -6,13 +6,13 @@ The following Baxter Example programs can be run from the development workstatio
 
 Coming soon: 
 
-Gripper example
+[[Gripper Example]]
 
-Display update example (write graphics to display)
+[[Display Update Example]] (write graphics to display)
 
-Wobbler example (velocity control)
+[[Wobbler Example]] (velocity control)
 
-I/O example (exercises navigator, cuff and indicator lights)
+[[I/O Example|IO Example]] (exercises navigator, cuff and indicator lights)
 
 (Calibration procedures)
 
