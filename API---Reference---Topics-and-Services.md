@@ -161,11 +161,9 @@ _Read Grasp Button Pressed_
         - Halos (Red, Green)
         - Sonar rings
         - Navigator (inner, outer) x4
-    <**TODO: Add the head lights stuff here from the digital IO, sonar?, head?>>
-
+    
     * Workspace Lights
     <**TODO: Add the workspace lights stuff here from the analog IO>>
-
 
 <span id="Halo LEDs"> </span>
 ### (Head) Halo LEDs
@@ -221,32 +219,39 @@ In the torso is a set of workspace lighting LEDs that can be dimmed on or off.
 
 _Control Lights_  
 `/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`]
-+   name: 
++   name: `<component_id>`  
 +   value: 
     
-+   TODO
++   _**TODO**_
 
 _State of Lights_  
-`/robot/analog_io/torso_lighting/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
-`/robot/analog_io/torso_lighting/value_uint32` [`std_msgs/UInt32`] 1 publisher
-+   TODO
+`/robot/analog_io/torso_lighting/state` [`MotorControlMsgs/AnalogIOState`]  
+`/robot/analog_io/torso_lighting/value_uint32` [`std_msgs/UInt32`]
++   _**TODO**_
+
 
 <h2 id="Digital IO">Digital IO</h2>
 ---
-#### Control Navigator Lights
-There are two sets of lights on each Navigator: the 'inner' light ring around the circular OK Button, and the 'outer' oval light ring around the entire Navigator.  Each light is identified by the 'Component ID' of its Navigator followed by `_light_inner` or `_light_outer`.
+<span id="Workspace Lights"> </span>
+#### Workspace Lights
+In the torso is a set of workspace lighting LEDs that can be dimmed on or off.  
+**Component IDs:**
+`torso_lighting`
 
-**Component IDs:**  
-Inner Lights: `left_itb_light_inner`, `right_itb_light_inner`, `torso_left_itb_light_inner`, `torso_right_itb_light_inner`  
-Outer Lights: `left_itb_light_outer`, `right_itb_light_outer`, `torso_left_itb_light_outer`, `torso_right_itb_light_outer`  
-
-_Turn LEDs On/Off_  
-`/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]  
-+   name: `<navigator_component_id>_light_inner`, `<navigator_component_id>_light_outer`  
-+   value: {True, False}  
+_Control Lights_  
+`/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`]
++   name: `<component_id>`  
++   value: 
     
-+   Publish a DigitalOutputCommand message with the component id of the Output as the `name` and a `value` of `True` or `False` to turn the Output On or Off, respectively.
++   _**TODO**_
+
+_State of Lights_  
+`/robot/analog_io/torso_lighting/state` [`MotorControlMsgs/AnalogIOState`]  
+`/robot/analog_io/torso_lighting/value_uint32` [`std_msgs/UInt32`]
++   _**TODO**_
+
 ---
+#### Pneumatics
  * `/robot/digital_io/left_blow/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/left_suck/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/left_pneumatic/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
