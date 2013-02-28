@@ -113,6 +113,7 @@ _Check State of LEDs_
 `/robot/digital_io/<light_component_id>/state` [`MotorControlMsgs/DigitalIOState`]
 +   The `state` field will give you the current setting of the LED, ON(1) or OFF(0).
 
+
 <h2 id="Shoulder Buttons">Shoulder Buttons</h2>
 There are two shoulder buttons on the back of the torso, one on each side.  The state of each button is published in a DigitalIOState message under its own topic (DigitalIOState constants: PRESSED==1, UNPRESSED==0).
 
@@ -155,25 +156,80 @@ _Read Grasp Button Pressed_
 
 
 <h2 id="Lights">Lights</h2>
+
     * LEDs
+        - Halos (Red, Green)
+        - Sonar rings
+        - Navigator (inner, outer) x4
     <**TODO: Add the head lights stuff here from the digital IO, sonar?, head?>>
 
     * Workspace Lights
     <**TODO: Add the workspace lights stuff here from the analog IO>>
 
 
-#### Sonar LED Indicators
-**Control**
-**Subscribed Topics**  
- * `/robot/sonar/set_red_level` [`std_msgs/Float32`]
- * `/robot/sonar/set_green_level` [`std_msgs/Float32`]
- * `/robot/sonar/set_lights` [`std_msgs/UInt16`]
+<span id="Halo LEDs"> </span>
+### (Head) Halo LEDs
+The 'Halo' light is the red/green light at the top of Baxter's head.  The Halo is actually two separate lights - one for the red, one for the green - whose intensity levels can be independently controlled and mixed to produce a range of colors.
 
-**States of Lights**
- * `/robot/sonar/head_sonar/lights/state` [`std_msgs/UInt16`]
- * `/robot/sonar/head_sonar/lights/red_level` [`std_msgs/Float32`]
- * `/robot/sonar/head_sonar/lights/green_level` [`std_msgs/Float32`]
+_Control Light Brightness_  
+`/robot/sonar/set_red_level` [`std_msgs/Float32`]  
+`/robot/sonar/set_green_level` [`std_msgs/Float32`]
++   Set the brightness level of the red or green light using a value between 0.0 (full off) and 100.0 (full on).
 
+_Read Current Light Levels_  
+`/robot/sonar/head_sonar/lights/red_level` [`std_msgs/Float32`]  
+`/robot/sonar/head_sonar/lights/green_level` [`std_msgs/Float32`]
++   Brightness ranges from 0.0 (full off) to 100.0 (full on).
+
+
+<span id="Sonar LED Indicators"> </span>
+### Sonar LED Indicators
+**<<< TODOOOO >>>**  
+_Control Lights_  
+`/robot/sonar/set_lights` [`std_msgs/UInt16`]
+
+_State of Lights_  
+`/robot/sonar/head_sonar/lights/state` [`std_msgs/UInt16`]
+
+
+<span id="Navigator LEDs"> </span>
+#### Navigator LEDs
+_(See also [Navigators](#Navigators))_  
+There are two sets of lights on each Navigator: the 'inner' light ring around the circular OK Button, and the 'outer' oval light ring around the entire Navigator.  Each light is identified by the 'Component ID' of its Navigator followed by `_light_inner` or `_light_outer`.
+
+**Component IDs:**  
+Inner Lights: `left_itb_light_inner`, `right_itb_light_inner`, `torso_left_itb_light_inner`, `torso_right_itb_light_inner`  
+Outer Lights: `left_itb_light_outer`, `right_itb_light_outer`, `torso_left_itb_light_outer`, `torso_right_itb_light_outer`  
+
+_Turn LEDs On/Off_  
+`/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]  
++   name: `<navigator_component_id>_light_inner`, `<navigator_component_id>_light_outer`  
++   value: {True, False}  
+    
++   Publish a DigitalOutputCommand message with the component id of the light as the `name` and a `value` of `True` or `False` to turn the LEDs On or Off, respectively.
+
+_Check State of LEDs_  
+`/robot/digital_io/<light_component_id>/state` [`MotorControlMsgs/DigitalIOState`]
++   The `state` field will give you the current setting of the LED, ON(1) or OFF(0).
+
+
+<span id="Workspace Lights"> </span>
+### Workspace Lights
+In the torso is a set of workspace lighting LEDs that can be dimmed on or off.  
+**Component IDs:**
+`torso_lighting`
+
+_Control Lights_  
+`/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`]
++   name: 
++   value: 
+    
++   TODO
+
+_State of Lights_  
+`/robot/analog_io/torso_lighting/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
+`/robot/analog_io/torso_lighting/value_uint32` [`std_msgs/UInt32`] 1 publisher
++   TODO
 
 <h2 id="Digital IO">Digital IO</h2>
 ---
@@ -218,8 +274,6 @@ _Turn LEDs On/Off_
  * `/robot/digital_io/torso_ui_output2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/torso_ui_output3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * 
- * `/robot/digital_io_names` [`MotorControlMsgs/StringArray`] 1 publisher
- * `/robot/digital_io_states` [`MotorControlMsgs/DigitalIOStates`] 1 publisher
  * 
  * `/robot/digital_io/left_upper_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/left_lower_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
@@ -269,11 +323,6 @@ _Turn LEDs On/Off_
 
 <h2 id="Analog IO">Analog IO</h2>
  * `/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`] 1 subscriber
- * `/robot/analog_io_states` [`MotorControlMsgs/AnalogIOStates`] 1 publisher
- * `/robot/analog_io_names` [`MotorControlMsgs/StringArray`] 1 publisher
- * 
- * `/robot/analog_io/torso_lighting/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/torso_lighting/value_uint32` [`std_msgs/UInt32`] 1 publisher
  * 
  * `/robot/analog_io/left_hand_range/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
  * `/robot/analog_io/left_hand_range/value_uint32` [`std_msgs/UInt32`] 1 publisher
