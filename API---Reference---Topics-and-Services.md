@@ -70,7 +70,7 @@ _Read Sonar Point Cloud_
     -   Note: the result of this is that each published message contains measurements for only a subset of the sensors, not readings for all 12 sensors every time.
     -   There will be a Point for each _currently active measurement_ - this means a message published at one instant could contain points for only 4 of the sensors, and, also, another instant the published message could contain two points for the same sensor if the sensor had two valid measurements in the last time interval.
 +   The `points` field contains the array of the actual 3D Points - one for each current measurement - in terms of the (x,y,z) coordinates for each point, relative to Baxter's `base` tf frame.
-+   The `channels` field contains arrays with additional information about each point.  The values in each array map 1:1 to the values at the same indicies in the `points` array.
++   The `channels` field contains arrays with additional information about each point.  The values in each array map 1:1 to the values at the same indices in the `points` array.
     +   The array with the name `SensorId` lists which physical sensor each point came from.
     +   The array with the name `Distance` lists the original range measurement from that sensor.
 
@@ -78,13 +78,38 @@ _Read Sonar Point Cloud_
 <h2 id="Inputs and Outputs">Inputs and Outputs</h2>
 
 <h2 id="Navigators">Navigators</h2>
-**Component IDs**  
+There are four Navigators on Baxter's body: two on each side of the torso and one on each arm.  Each Navigator is comprised of three push buttons, one of which is also an indexing scroll wheel, and two sets of blue LED lights.
+
+**Component IDs:**
 `left_itb`, `right_itb`, `torso_left_itb`, `torso_right_itb`  
 
-**Published Topics**  
- * `/robot/itb/<component_id>/state` [`UIMsgs/ITB`]
- * `/robot/itb_states` [`UIMsgs/ITBStates`]
- * `/robot/itb_names` [`MotorControlMsgs/StringArray`]
+#### Navigator Input Buttons
+_Read Button States_  
+`/robot/itb/<component_id>/state` [`UIMsgs/ITB`]
++   The states of the three push buttons are the first three values in the boolean `buttons[]` array.  A value of 'True' indicates the button is currently pushed down. The order is as follows:
+    +   OK_BUTTON (`buttons[0]`):  The circular button in the middle of the Navigator.
+    +   CANCEL_BUTTON (`buttons[1]`):  The button 'above' the OK_BUTTON, typically with a 'Back' arrow symbol.
+    +   SHOW_BUTTON (`buttons[1]`):  The SHOW_BUTTON, or "Rethink Button", is 'below' the OK_BUTTON, and typically is labeled with the Rethink logo.
+
+_Read Wheel Index_  
+`/robot/itb/<component_id>/state` [`UIMsgs/ITB`]
++   The `wheel` field returns an integer between [0-255].  Each physical 'click' of the wheel corresponds to a +/-1 increment.  The value will loop when it goes above or below the bounds.
+
+#### Control Navigator Lights
+_Turn LEDs On/Off_  
+
+_Check State of LEDs_  
+<----TODOOOOO----->
+
+<h2 id="Shoulder Buttons">Shoulder Buttons</h2>
+There are two shoulder buttons on the back of the torso, one on each side.  The state of each button is published in a DigitalIOState message under its own topic (DigitalIOState constants: PRESSED==1, UNPRESSED==0).
+
+**Component IDs:**
+`left_shoulder_button`, `right_shoulder_button`
+
+_Read Button Pressed_  
+`/robot/digital_io/<side>_shoulder_button/state` [`MotorControlMsgs/DigitalIOState`]
++   The integer field `state` will read PRESSED (1) when the button is pressed down, and UNPRESSED (0) otherwise.
 
 
 <h2 id="Cuff Buttons">Cuff Buttons</h2>
@@ -139,9 +164,6 @@ _Read Grasp Button Pressed_
 
 
 <h2 id="Digital IO">Digital IO</h2>
- * `/robot/digital_io/left_shoulder_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_shoulder_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * 
  * `/robot/digital_io/left_blow/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/left_suck/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
  * `/robot/digital_io/left_pneumatic/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
