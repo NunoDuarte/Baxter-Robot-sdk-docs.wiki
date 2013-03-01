@@ -7,5 +7,4 @@ These standard grippers (or end-effectors) enable Baxter to work with a wide ran
 
 Custom fingers can be used, but require integration with Baxter by using the Software Development Kit (SDK). If you have any questions about using a custom end-effector, contact your Rethink Robotics Sales Representative for more information.  Third party grippers are not currently supported.
 
-This video shows gripper installation and configuration for the Electric Parallel Gripper: 
-<src="http://player.vimeo.com/video/57962220" width="400" height="300" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen>
+This <a href="http://vimeo.com/57962220">video</a> shows gripper installation and configuration for the Electric Parallel Gripper.
