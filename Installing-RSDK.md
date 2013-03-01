@@ -8,13 +8,13 @@ If git is not installed on development workstation you will need to install:
         
     sudo apt-get install git-core
 
-github needs your ssh key. just take the id_dsa.pub from your ~/.ssh dir and copy the full contents to the clipboard. Then go to github and log in with your github account. Go to account settings in the top-right and hit "SSH Keys" on the left panel. Add the key from the clipboard.
+github needs your ssh public key. Just take the id_dsa.pub from your ~/.ssh dir and copy the full contents to the clipboard. Then go to github and log in with your github account. Go to account settings in the top-right and hit "SSH Keys" on the left panel. Add the key from the clipboard.
 
 If there is no id_dsa file in this folder, run “ssh-keygen -t dsa” to create one.  Simply hit enter when prompted without typing anything to create the files in the correct location.
 
-now make a new dir called "git" somewhere on your system outside of your rethink svn dir; make sure you're not in an rethink init shell.
+Now make a new dir called "git" somewhere on your system outside of any other pre-existing respository directories.  Make sure you are not in any init shell for any systems. 
 
-setup your git credentials:
+Setup your git credentials:
 
     git config --global user.email user@company.com
     git config --global user.name "FirstName LastName"
