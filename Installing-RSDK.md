@@ -2,7 +2,7 @@
 
 [[Testing Development Workstation Setup]]
 
-User has git installed on development workstation:
+**User has git installed on development workstation**:
 
 If git is not installed on development workstation you will need to install:
         
@@ -19,7 +19,7 @@ setup your git credentials:
     git config --global user.email user@company.com
     git config --global user.name "FirstName LastName"
 
-User has python argparse installed on development workstation:
+**User has python argparse installed on development workstation**:
 
 If argparse is not installed on development workstation you will need to install:
         
