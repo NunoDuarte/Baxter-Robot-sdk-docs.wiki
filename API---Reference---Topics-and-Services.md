@@ -5,6 +5,8 @@ The main interface to Baxter is through ROS topics and services.  The various to
 
 Functionality:
 * <a href="#Joints">Joints</a>
+    * <a href="#Arm Joints">Arm Joints</a>
+    * <a href="#Head Joints">Head Joints</a>
 * <a href="#Sensors">Sensors</a>
     * <a href="#Accelerometers">Accelerometers</a>
     * <a href="#IR Range">IR Range</a>
@@ -27,7 +29,72 @@ Functionality:
 [[test reference formatting]]
 
 <h2 id="Joints">Joints</h2>
-[[TODO: THESE NEED TO BE UPDATED`]`]
+[[TODO: THESE NEED TO BE UPDATED]]
+
+<h2 id="Arm Joints">Arm Joints</h2>
+[[TODO: THESE NEED TO BE UPDATED]]  
+For more information on joint control, see the [[Joint Pose Example]].  
+#### Arm Joint States
+**TODO_EASY** Fill in Joint States topics
+
+### Arm Joint Control
+There are currently two modes for controlling the arms: Position Mode and Velocity Mode.
+
+#### Position Mode
+The first is Position Mode, in which users publish target joint angles for given joints and the internal controller drives the arm to the published angles.
+
+#### Velocity Mode
+_**DANGER:** Advanced Control Mode._  
+In Velocity Control Mode, users publish velocities for given joints and the joints will move at the specified velocity.
+
+### General Notes
+Switching Modes  
+*   You will need to publish on [[INSERT TOPIC ABOVE]] to switch between control modes.
+
+Collision Detection and Collision Avoidance
+*   [[THIS MIGHT CHANGE]] By default, both Collision Avoidance and Collision Detection are turned _**OFF**_ in Velocity Mode, and ON in Position Mode.
+
+
+
+<h2 id="Head Joints">Head Joints</h2>
+[[TODO: THESE NEED TO BE UPDATED]]
+#### Head Position and State
+The head state topic will give you the current `pan` angle (side-to-side) of the head and report boolean status flags if the robot is currently moving its head or nodding.  _Note: Flags may not report 'true' values until after the first respective movement command is sent._  
+
+_Head State_  
+`/robot/head/head_state` [`MotorControlMsgs/HeadState`]  
++   _**TODO**_ fill in 
+
+_Head (Joint) State_  
+`/robot/joint_states` [`sensor_msgs/JointState`]  
++   The position of the head may also be determined from the `joint_state` message.  _Note: The 'nod' joint will never update, as it is only a binary state._  
+
+#### Head Movement Control
+_Pan Head_  
+`/robot/head/command_head_pan` [`MotorControlMsgs/HeadPanCommand`]
++   `target` sets the target angle.  0.0 is straight ahead.
++   `speed` is an integer from [0-100], 100 = max speed.
+
+_Nod Head_  
+`/robot/head/command_head_nod` [`std_msgs/Bool`]
++   Send True to nod!
+
+  
+Examples:  
+```bash
+    Check head position/state:  
+    $ rostopic echo /robot/head/head_state
+    Move (pan) head side-to-side:  
+    $ rostopic pub /robot/head/command_head_pan MotorControlMsgs/HeadPanCommand -- 0.0 100
+Make head nod up-down:  
+    $ rostopic pub /robot/head/command_head_nod std_msgs/Bool True
+```
+
+Notes:  
+-   Upon first startup, head_state seems to incorrectly report 'isPanning: True'.  After the first command_head_pan message though, it sets it properly.
+-   The command_head_pan topic doesn't seem to get the head all the way to the target angle.  Checking the head_state topic usually shows it falls short by as much as +/- 0.12 radians.  It falls short on the side you started moving from.
+-   `pan: 0.0` is straight ahead.
+
 
 <h2 id="Sensors">Sensors</h2>
 
@@ -232,132 +299,127 @@ _State of Lights_
 
 <h2 id="Digital IO">Digital IO</h2>
 ---
-<span id="Workspace Lights"> </span>
-#### Workspace Lights
-In the torso is a set of workspace lighting LEDs that can be dimmed on or off.  
-**Component IDs:**
-`torso_lighting`
-
-_Control Lights_  
-`/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`]
-+   name: `<component_id>`  
-+   value: 
+`/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]
++   name: `<component_id>`
++   value: {True, False}
     
-+   _**TODO**_
-
-_State of Lights_  
-`/robot/analog_io/torso_lighting/state` [`MotorControlMsgs/AnalogIOState`]  
-`/robot/analog_io/torso_lighting/value_uint32` [`std_msgs/UInt32`]
-+   _**TODO**_
++   Publish a DigitalOutputCommand message with the component id of the Output as the `name` and a `value` of `True` or `False` to turn the Output On or Off, respectively.
 
 ---
-#### Pneumatics
- * `/robot/digital_io/left_blow/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_suck/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_pneumatic/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_blow/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_suck/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_pneumatic/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * 
- * `/robot/digital_io/left_hand_camera_power/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_hand_camera_power/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_camera_power/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/motor_fault_signal/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/head_lcd_auto_config/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/limit_switch_1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/limit_switch_2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/limit_switch_3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_brake/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_brake_sensor/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_digital_input0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_foot_pedal/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_process_sense0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_process_sense1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_safety_stop/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_ui_output0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_ui_output1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_ui_output2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_ui_output3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * 
- * 
- * `/robot/digital_io/left_upper_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_lower_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_upper_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_lower_button/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_lower_cuff/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * 
- * `/robot/digital_io/right_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/left_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/right_itb_button_up/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button1/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button3/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button_down/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_left_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button0/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button2/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button_left/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/torso_right_itb_button_right/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * 
- * `/robot/digital_io/head_red_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/head_yellow_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
- * `/robot/digital_io/head_green_light/state` [`MotorControlMsgs/DigitalIOState`] 1 publisher
 
+#### Pneumatics
+
+    _**TBD**_
+    _Control_ <--- need to add
+    _State_
+
+_Blow_  
+**Component IDs:**
+`left_blow`, `right_blow`  
+`/robot/digital_io/<side>_blow/state` [`MotorControlMsgs/DigitalIOState`]  
++   _**TODO**_ This is how to Blow.
++   (It seems to switch on/off the suck *valve* -- not actually activate suction)
++   (seems to be to grip objects)
+
+_Suck_  
+**Component IDs:**
+`left_suck`, `right_suck`  
+`/robot/digital_io/<side>_suck/state` [`MotorControlMsgs/DigitalIOState`]  
++   _**TODO**_ This is how to Blow.
++   (It seems to switch off the blow *valve* -- not actually activate suction)
++   (seems to be for release objects)
+
+_Pneumatic_  
+**Component IDs:**
+`left_pneumatic`, `right_pneumatic`  
+`/robot/digital_io/<side>_pneumatic/state` [`MotorControlMsgs/DigitalIOState`]  
++   _**TODO**_ This is how to use the pneumatic message.
++   (it seems to turn on the suction)
+
+
+#### Camera Power
+**Component IDs:**
+`left_hand_camera_power`, `right_hand_camera_power`, `torso_camera_power`  
+`/robot/digital_io/<location>_camera_power/state` [`MotorControlMsgs/DigitalIOState`]  
++   _**TODODescriptionAndTEST**_
+
+
+#### DigitalIO
+**Component IDs:**
+`left`, `right`  
++   _**TODODescription**_
 
 
 <h2 id="Analog IO">Analog IO</h2>
- * `/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`] 1 subscriber
- * 
- * `/robot/analog_io/left_hand_range/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/left_hand_range/value_uint32` [`std_msgs/UInt32`] 1 publisher
- * `/robot/analog_io/right_hand_range/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/right_hand_range/value_uint32` [`std_msgs/UInt32`] 1 publisher
- * 
- * `/robot/analog_io/left_vacuum_sensor_analog/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/left_vacuum_sensor_analog/value_uint32` [`std_msgs/UInt32`] 1 publisher
- * `/robot/analog_io/right_vacuum_sensor_analog/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/right_vacuum_sensor_analog/value_uint32` [`std_msgs/UInt32`] 1 publisher
- * 
- * `/robot/analog_io/torso_fan/state` [`MotorControlMsgs/AnalogIOState`] 1 publisher
- * `/robot/analog_io/torso_fan/value_uint32` [`std_msgs/UInt32`] 1 publisher
+---
+_(Analog) Input State_
+`/robot/analog_io/<component_id>/state` [`MotorControlMsgs/AnalogIOState`]  
+`/robot/analog_io/<component_id>/value_uint32` [`std_msgs/UInt32`]  
+
+_(Analog) Output Control_
+`/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`]  
++   name: `<component_id>`
++   value: [0-65535] - (uint16)
+    
++   Publish a AnalogOutputCommand message with the component id of the Output as the `name` and a uint16 `value` from *[0-65535]*.
+
+---
+
+#### (Analog) Raw IR Range Values
+_**TODO_CONFIRM**_  
+Values are shifted by 3 decimal points (essentially in mm).  
+**Component IDs:**
+`left_hand_range`, `right_hand_range`  
+_Standard Integer Value_  
+`/robot/analog_io/<side>_hand_range/value_uint32` [`std_msgs/UInt32`]  
+_Analog Stamped State_  
+`/robot/analog_io/<side>_hand_range/state` [`MotorControlMsgs/AnalogIOState`]  
+
+#### Vacuum Sensor
+_**TODO**_  
+**Component IDs:**
+`left_vacuum_sensor_analog`, `right_vacuum_sensor_analog`  
+_Standard Integer Value_  
+`/robot/analog_io/<side>_vacuum_sensor_analog/value_uint32` [`std_msgs/UInt32`]  
+_Analog Stamped State_  
+`/robot/analog_io/<side>_vacuum_sensor_analog/state` [`MotorControlMsgs/AnalogIOState`]  
+
+#### Torso Fan
+_**TODO**_  
+**Component IDs:**
+`torso_fan`  
+_Control??_  
+*(probably doesn't work)*  
+_Standard Integer Value_  
+`/robot/analog_io/torso_fan/value_uint32` [`std_msgs/UInt32`]  
+_Analog Stamped State_  
+`/robot/analog_io/torso_fan/state` [`MotorControlMsgs/AnalogIOState`]  
 
 
 <h2 id="Cameras">Cameras</h2>
-[[TODO: THESE NEED TO BE UPDATED`]`]
- * `/cameras/left_hand_camera` [`sensor_msgs/Image`] 1 publisher
+[[TODO: THESE NEED TO BE UPDATED]]
+**Component IDs:**
+`left_hand_camera`, `right_hand_camera`, + indexes `0`-`5`  
+_Raw Image_  
+`/cameras/<component_id>/image` [`sensor_msgs/Image`]  
+_Camera Intrinsics_  
+`/cameras/<component_id>/camera_info` [`sensor_msgs/Image`]  
+
  * `/cameras/0` [`sensor_msgs/Image`] 1 publisher
- * `/cameras/right_hand_camera` [`sensor_msgs/Image`] 1 publisher
 
 
 <h2 id="End-Effectors">End-Effectors</h2>
-[[TODO: THESE NEED TO BE UPDATED`]`]
+For more information on using the grippers, see the [[Gripper Example Program|Gripper Example]].  
+[[TODO: THESE NEED TO BE UPDATED]]
 
+_Gripper State_  
  * `/robot/limb/<side>/accessory/gripper/state` [`MotorControlMsgs/GripperState.msg`]
  * `/robot/limb/<side>/accessory/gripper/identity` [`MotorControlMsgs/GripperIdentity.msg`]
  * `/robot/limb/<side>/accessory/gripper/properties` [`MotorControlMsgs/GripperProperties.msg`]
  * `/robot/limb/<side>/accessory/gripper/set_enabled` [`std_msgs/Bool.msg`]
  * `/robot/limb/<side>/accessory/gripper/set_reverse` [`std_msgs/Bool.msg`]
+
+_Gripper Control_  
  * `/robot/limb/<side>/accessory/gripper/command_reset` [`std_msgs/Bool.msg`]
  * `/robot/limb/<side>/accessory/gripper/command_calibrate` [`std_msgs/Empty.msg`]
  * `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` [`std_msgs/Empty.msg`]
@@ -367,45 +429,11 @@ _State of Lights_
  * `/robot/limb/<side>/accessory/gripper/command_stop` [`std_msgs/Empty.msg`]
  * `/robot/limb/<side>/accessory/gripper/command_grip` [`std_msgs/Float32.msg`]
  * `/robot/limb/<side>/accessory/gripper/command_set` [`MotorControlMsgs/GripperCommand.msg`]
- * 
- * 
- * `/robot/accessory_names` [`MotorControlMsgs/StringArray`] 1 publisher
- * `/robot/limb/left/accessory_names` [`MotorControlMsgs/StringArray`] 1 publisher
- * `/robot/limb/right/accessory_names` [`MotorControlMsgs/StringArray`] 1 publisher
- * `/robot/limb/left/accessory/gripper/properties` [`MotorControlMsgs/GripperProperties`] 1 publisher
- * `/robot/limb/right/accessory/gripper/segment` [`MotorControlMsgs/URDFSegment`] 1 publisher
- * `/robot/limb/right/accessory/gripper/properties` [`MotorControlMsgs/GripperProperties`] 1 publisher
- * `/robot/limb/left/accessory/gripper/segment` [`MotorControlMsgs/URDFSegment`] 1 publisher
- * `/robot/limb/right/accessory/gripper/identity` [`MotorControlMsgs/GripperIdentity`] 1 publisher
- * `/robot/limb/left/accessory/gripper/state` [`MotorControlMsgs/GripperState`] 1 publisher
- * `/robot/limb/right/accessory/gripper/state` [`MotorControlMsgs/GripperState`] 1 publisher
- * `/robot/limb/left/accessory/gripper/identity` [`MotorControlMsgs/GripperIdentity`] 1 publisher
- * `/robot/limb/right/accessory/gripper/command_stop` [`std_msgs/Empty`] 1 subscriber
- * `/robot/limb/right/accessory/gripper/command_calibrate` [`std_msgs/Empty`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/command_calibrate` [`std_msgs/Empty`] 1 subscriber
- * `/robot/limb/right/accessory/gripper/command_prepare_to_grip` [`std_msgs/Empty`] 1 subscriber
- * `/robot/limb/right/accessory/gripper/command_set` [`MotorControlMsgs/GripperCommand`] 1 subscriber
- * `/robot/limb/right/accessory/gripper/segment` [`MotorControlMsgs/URDFSegment`] 5 subscribers
- * `/robot/limb/left/accessory/gripper/command_stop` [`std_msgs/Empty`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/set_enabled` [`std_msgs/Bool`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/command_goto` [`std_msgs/Float32`] 1 subscriber
- * `/robot/limb/right/accessory/gripper/command_reset` [`std_msgs/Bool`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/command_prepare_to_grip` [`std_msgs/Empty`] 1 subscriber
- * `/robot/limb/right/accessory/gripper/set_enabled` [`std_msgs/Bool`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/command_release` [`std_msgs/Empty`] 1 subscriber
- * `/robot/limb/right/accessory/gripper/command_release` [`std_msgs/Empty`] 1 subscriber
- * `/robot/limb/right/accessory/gripper/command_goto` [`std_msgs/Float32`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/set_config` [`MotorControlMsgs/GripperConfiguration`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/segment` [`MotorControlMsgs/URDFSegment`] 5 subscribers
- * `/robot/limb/right/accessory/gripper/set_config` [`MotorControlMsgs/GripperConfiguration`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/command_set` [`MotorControlMsgs/GripperCommand`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/command_grip` [`std_msgs/Float32`] 1 subscriber
- * `/robot/limb/right/accessory/gripper/command_grip` [`std_msgs/Float32`] 1 subscriber
- * `/robot/limb/right/accessory/gripper/set_reverse` [`std_msgs/Bool`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/command_reset` [`std_msgs/Bool`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/state` [`MotorControlMsgs/GripperState`] 1 subscriber
- * `/robot/limb/right/accessory/gripper/state` [`MotorControlMsgs/GripperState`] 1 subscriber
- * `/robot/limb/left/accessory/gripper/set_reverse` [`std_msgs/Bool`] 1 subscriber
+
+_**Published, but Unknown** - Unused in RI_
+ * `/robot/limb/<side>/accessory/gripper/segment` [`MotorControlMsgs/URDFSegment`] 1 publisher
+ * `/robot/limb/<side>/accessory/gripper/set_config` [`MotorControlMsgs/GripperConfiguration`] 1 subscriber
+
 
 
 <!---###END_TOPICS_HERE###--->
