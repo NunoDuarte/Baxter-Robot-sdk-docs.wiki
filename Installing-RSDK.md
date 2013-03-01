@@ -19,6 +19,12 @@ setup your git credentials:
     git config --global user.email user@company.com
     git config --global user.name "FirstName LastName"
 
+User has python argparse installed on development workstation:
+
+If argparse is not installed on development workstation you will need to install:
+        
+    sudo apt-get install python-argparse
+
 ### Steps:
 
 1. open a bash shell on the development workstation and create directory
