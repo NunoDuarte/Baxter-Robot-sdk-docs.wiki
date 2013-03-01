@@ -352,11 +352,11 @@ _Pneumatic_
 
 <h2 id="Analog IO">Analog IO</h2>
 ---
-_(Analog) Input State_
+_(Analog) Input State_  
 `/robot/analog_io/<component_id>/state` [`MotorControlMsgs/AnalogIOState`]  
-`/robot/analog_io/<component_id>/value_uint32` [`std_msgs/UInt32`]  
+`/robot/analog_io/<component_id>/value_uint32` [`std_msgs/UInt32`]
 
-_(Analog) Output Control_
+_(Analog) Output Control_  
 `/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`]  
 +   name: `<component_id>`
 +   value: [0-65535] - (uint16)
