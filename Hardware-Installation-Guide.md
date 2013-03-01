@@ -11,14 +11,14 @@ Preconditions:
 
 Steps:
 
-* Unpack Baxter and the pedestal (if using the latter) and follow the provided printed instructions to mount Baxter on a pedestal or on a table top with the provided bolts using the adjustable wrench. 
-* Connect the E-Stop to Baxter and make sure the E-Stop is in the released position.
-* Follow the provided printed instructions to mount the end effectors on Baxter.
+* If using a pedestal, unpack that first, and follow the provided printed instructions to assemble the pedestal before unboxing the robot itself.
+* Unpack Baxter and follow the provided printed instructions to mount Baxter on a pedestal or on a table top with the provided bolts. 
+* Unpack gripper boxes (if using) and follow the provided printed instructions to mount grippers (linear electric gripper or vacuum gripper) to the tool plate on Baxter.
 * Connect power to Baxter.
-* Connect power the Ethernet switch
-* Connect the Ethernet port on Baxter to the Ethernet switch
-* Connect your development workstation to the Ethernet switch
-* Boot up the development workstation
+* Connect power the Ethernet switch.
+* Connect the Ethernet port on Baxter to the Ethernet switch.
+* Connect your development workstation to the Ethernet switch. Instructions on development workstation setup may be found <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Development-Workstation-Setup">here</a>.
+* Boot up the development workstation.
 * Turn Baxter on by pressing the green power button on the back panel
 
 ## See hardware Block Diagram:
