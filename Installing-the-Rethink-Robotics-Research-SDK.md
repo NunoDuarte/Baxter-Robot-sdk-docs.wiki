@@ -27,48 +27,48 @@
 
 * Set up your git credentials on the Development Workstation as follows.
 
-`git config --global user.email user@company.com`
-`git config --global user.name "FirstName LastName"`
+   `git config --global user.email user@company.com`
+   `git config --global user.name "FirstName LastName"`
 
 ## Install python argparse on the Development Workstation
 
 If argparse is not installed on development workstation, install it with the following command:
         
-`sudo apt-get install python-argparse`
+   `sudo apt-get install python-argparse`
 
 ### Install the Rethink RSDK
 
 * Open a bash shell on the Development Workstation and create a directory for git in a location of your choice
 
-`mkdir git`
+   `mkdir git`
 
 * cd to that directory.
 
-`cd git`
+   `cd git`
 
 * Clone the new repo: 
 
-`git clone git@github.com:RethinkRobotics/sdk-examples.git`
+   `git clone git@github.com:RethinkRobotics/sdk-examples.git`
 
 * Go to sdk-examples subdirectory
     
-`cd sdk-examples`
+   `cd sdk-examples`
 
 * Run the init script and provide the robot hostname [Baxter IP] as an argument.
 
-`./init.sh [Baxter IP]`
+   `./init.sh [Baxter IP]`
 
 * go to the Baxter subdirectory
     
-`cd [Baxter IP]`
+   `cd [Baxter IP]`
 
 * Build the examples
 
-`rosmake`
+   `rosmake`
 
 * Note: if the development workstation hostname is not resolvable to an IP address from the robot, then you will have to set ROS_IP environment variable. Our example uses 192.168.1.100 but please substitute your IP address for your development workstation. Use 'ifconfig' to get this ip address.
 
-    export ROS_IP=192.168.1.100
+   `export ROS_IP=192.168.1.100`
 
 ## Next Steps
 
