@@ -5,39 +5,9 @@
 * The developer workstation has been set up successfully - instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Development-Workstation-Setup-Instructions" target="_blank">here</a>.
 * The developer workstation has been connected to Baxter and connectivity has been validated - instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Connecting-and-Testing-the-Development-Workstation" target="_blank">here</a>.
 * You have received your Github credentials from Rethink Robotics. This is available when the Baxter Research Robot is delivered.
+* You have set up your Developer Workstation to access Github. Instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Setting-up-github" target="_blank">here</a>.
 
 ## Steps
-
-### Install git on the Development Workstation
-
-* If git is not already installed on development workstation, you will need to install it as follows:
-        
-   `sudo apt-get install git-core`
-
-* Github will need your ssh public key. 
-   * Navigate to your ~/.ssh directory and copy the full contents of the id_dsa.pub file to the clipboard.    
-      * If there is no id_dsa file in this folder, run “ssh-keygen -t dsa” to create one.  Simply hit enter when prompted without typing anything to create the files in the correct location.
-   * Now go to Github and log in with your Rethink provided Github account. 
-   * Go to Account settings (second icon from your account name on the top navigation bar of Github).
-   * Navigate to the left panel, and click "SSH Keys". 
-   * Now click the "Add SSH key" botton on the upper right of the SSH Keys page.
-   * Enter a name for the key and paste the contents of your clipboard into the "Key" section, then save the key.
-
-* Now make a new dir called "git" somewhere on your system outside of any other pre-existing respository directories.  Make sure you are not in any init shell for any systems. 
-
-* Set up your git credentials on the Development Workstation as follows.
-
-   `git config --global user.email user@company.com`
-
-   `git config --global user.name "FirstName LastName"`
-
-## Install python argparse on the Development Workstation
-
-* If argparse is not installed on development workstation, install it with the following command:
-        
-   `sudo apt-get install python-argparse`
-
-## Install the Rethink RSDK
 
 * Open a bash shell on the Development Workstation and create a directory for git in a location of your choice
 
