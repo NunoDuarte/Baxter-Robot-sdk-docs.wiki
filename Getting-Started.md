@@ -1,12 +1,11 @@
 Following are the steps to unboxing your Baxter Research Robot, setting up your developer PC and running the robot from your developer PC.
 
-[[Hardware Installation Guide]]
+[[Installing the Baxter Research Robot and its accessories|Baxter Research Robot Hardware Installation Guide]]
 
-[[Development Workstation Setup]]
+[[Setting up your development workstation|Development Workstation Setup Instructions]]
 
 [[Testing Development Workstation Setup]]
 
 [[Installing RSDK]]
 
 [[Running Example RSDK Programs]]
-
