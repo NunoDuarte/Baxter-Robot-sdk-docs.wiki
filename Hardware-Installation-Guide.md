@@ -27,10 +27,6 @@ These steps describe the setup of a brand new Baxter with the user-supplied deve
 
 Note that some of the product collateral is geared towards the Baxter Standard Robot and refers to software modules not provided in the Baxter Research Robot.  We will update the product collateral over time.
 
-## Hardware block diagram
-
-[[RSDK_Arch.jpg|width=600px|height=800px]]
-
-Next Steps:
+## Next Steps:
 
 [[Development Workstation Setup]]
