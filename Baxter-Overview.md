@@ -6,4 +6,3 @@ Baxter comes in two variants.
 
 <img src="https://github.com/RethinkRobotics/sdk-docs/wiki/Baxter.JPG" alt_text="Baxter" width="300">
 
-Copyright 2008-2013 Rethink Robotics. All rights reserved.
