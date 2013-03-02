@@ -1,13 +1,13 @@
-## Pre-requisites:
+## Pre-requisites
 
 * The Baxter Research Robot has been set up in its workspace and any purchased accessories have been installed.  Instructions for hardware installation may be found <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Installing-the-Baxter-Research-Robot-and-its-accessories" target="_blank">here</a>.
 * A developer workstation meeting the <a href="">minimum system requirements</a> is available for use.
 
-## Outcome:
+## Outcome of this step
 
-Development workstation running stock ROS Electric
+* Development workstation running stock ROS Electric
 
-## Installation Steps:
+## Installation Steps
 
 1. Install Ubuntu 10.04 LTS. You can find the appropriate image <a href="http://releases.ubuntu.com/lucid/">here</a>.
 
@@ -23,25 +23,21 @@ Development workstation running stock ROS Electric
 
 `$ wget http://packages.ros.org/ros.key -O - | sudo apt-key add -`
                 
-* make sure you have re-indexed the ROS.org server:
+* Make sure you have re-indexed the ROS.org server
 
 `$ sudo apt-get update`
                 
-* Install ROS Electric
-
-Desktop-Full Install: (Recommended): ROS, rx, rviz, robot-generic libraries, 2D/3D simulators, navigation and 2D/3D perception
+* Install ROS Electric - choose Desktop-Full Install: (Recommended): this includes ROS, rx, rviz, robot-generic libraries, 2D/3D simulators, navigation and 2D/3D perception
                     
 `$ sudo apt-get install ros-electric-desktop-full`
                 
-* Environment setup
-                    
-It's convenient if the ROS environment variables are automatically added to your bash session every time a new shell is launched:
+* Set up the ROS environment so that the ROS environment variables are automatically added to your bash session every time a new shell is launched
                         
 `$ echo "source /opt/ros/electric/setup.bash" >> ~/.bashrc . ~/.bashrc`
 
 `$ source /opt/ros/electric/setup.bash`
 
 
-## Next Steps:
+## Next Steps
 
 [[Testing Development Workstation Setup]]
