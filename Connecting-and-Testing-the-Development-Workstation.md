@@ -11,7 +11,7 @@
 * User can ping Baxter from a connected Development Workstation - validating network connectivity
 * User can execute this command from a connected Development Workstation - validating that ROS messages work across the network connection
 
-   ‘rostopic echo /rosout‘
+   `rostopic echo /rosout`
 
 ## Steps
 
