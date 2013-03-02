@@ -2,11 +2,11 @@ These steps describe the setup of a brand new Baxter with the user-supplied deve
 
 ## Pre-requisites
 
-    1 Baxter Robot 
-    1 Baxter pedestal (if using)
-    2 Baxter end effectors (if using)
-    1 Allen wrench for gripper installation (provided in gripper kit)
-    1 Adjustable wrench
+* 1 Baxter Robot 
+* 1 Baxter pedestal (if using)
+* 2 Baxter end effectors (if using)
+* 1 Allen wrench for gripper installation (provided in gripper kit)
+* 1 Adjustable wrench
 
 ## Outcome of this step
 
