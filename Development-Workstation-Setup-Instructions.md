@@ -9,9 +9,9 @@
 
 ## Installation Steps
 
-1. Install Ubuntu 10.04 LTS. You can find the appropriate image <a href="http://releases.ubuntu.com/lucid/">here</a>.
+* Install Ubuntu 10.04 LTS. You can find the appropriate image <a href="http://releases.ubuntu.com/lucid/">here</a>.
 
-2. Install ROS Electric for Ubuntu 10.04. Detailed instructions may be found <a href="http://www.ros.org/wiki/electric/Installation/Ubuntu">here</a>.  Following is a short list of what you need to do to get ready for the Baxter Research SDK.
+* Install ROS Electric for Ubuntu 10.04. Detailed instructions may be found <a href="http://www.ros.org/wiki/electric/Installation/Ubuntu">here</a>.  Following is a short list of what you need to do to get ready for the Baxter Research SDK.
 
 * Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse." You can follow the Ubuntu guide <a href="https://help.ubuntu.com/community/Repositories/Ubuntu">here</a> for instructions on doing this. 
 
