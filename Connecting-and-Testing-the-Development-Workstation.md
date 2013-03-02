@@ -47,5 +47,5 @@
 
 ## Next Steps:
 
-[[Installing the Rethink Robotics Research SDK]]
+[[Setting up Github]]
 
