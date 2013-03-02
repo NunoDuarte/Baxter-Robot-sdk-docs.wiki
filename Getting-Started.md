@@ -9,3 +9,5 @@ Following are the steps to unboxing your Baxter Research Robot, setting up your 
 [[Installing RSDK]]
 
 [[Running Example RSDK Programs]]
+
+Copyright 2008-2013 Rethink Robotics, Inc. All Rights Reserved.
