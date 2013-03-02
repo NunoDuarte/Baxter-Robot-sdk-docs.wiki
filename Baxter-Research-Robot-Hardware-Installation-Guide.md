@@ -14,7 +14,7 @@ These steps describe the setup of a brand new Baxter with the user-supplied deve
 
 The Baxter Research Robot is plugged in and ready for use
 
-## Installation steps:
+## Installation steps
 
 * Before you begin: make sure you read the <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/BaxterPreDeliveryGuide.pdf" target="_blank">Baxter Pre-Delivery Guide</a> to prepare the workspace for Baxter and to collect the tools needed to install Baxter.
 * If using a pedestal, unpack that first, and follow the <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/PedestalInstallationGuide.pdf" target="_blank">provided instructions</a> to assemble the pedestal before unboxing the robot itself.
@@ -29,6 +29,6 @@ The Baxter Research Robot is plugged in and ready for use
 
 Note that some of the product collateral is geared towards the Baxter Standard Robot and refers to software modules not provided in the Baxter Research Robot.  We will update the product collateral over time.
 
-## Next Steps:
+## Next Steps
 
 [[Development Workstation Setup]]
