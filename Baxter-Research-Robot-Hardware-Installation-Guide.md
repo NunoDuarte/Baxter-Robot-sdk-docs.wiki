@@ -1,4 +1,4 @@
-These steps describe the setup of a brand new Baxter with the user-supplied development workstation.
+These steps describe the setup of a brand new Baxter Research Robot and any purchased accessories.
 
 ## Pre-requisites
 
