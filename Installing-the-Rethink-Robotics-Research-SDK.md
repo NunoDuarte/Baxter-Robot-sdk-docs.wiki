@@ -12,7 +12,7 @@
 
 * If git is not already installed on development workstation, you will need to install it as follows:
         
-`sudo apt-get install git-core`
+   `sudo apt-get install git-core`
 
 * Github will need your ssh public key. 
    * Navigate to your ~/.ssh directory and copy the full contents of the id_dsa.pub file to the clipboard.    
