@@ -1,35 +1,41 @@
-### Preconditions:
+## Prerequisites
 
-[[Development Workstation Setup]]
+* Baxter Research Robot has been set up - instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Baxter-Research-Robot-Hardware-Installation-Guide" target="_blank">here</a>.
+* The Development Workstation has been set up with Ubuntu 10.04LTS and ROS Electric = instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Development-Workstation-Setup-Instructions" target="_blank">here</a>
+.
+## Outcome of this step
 
-### Postconditions:
+* User can ping Baxter from a connected Development Workstation 
+* User can execute this command from a connected Development Workstation
 
-* User can ping Baxter from Development Workstation
-* User can ‘rostopic echo /rosout’ connected to Baxter
+‘rostopic echo /rosout’
 
-### Steps:
+## Steps
 
-Setup ROS environment
+* Set up the ROS environment
 
-    source /opt/ros/electric/setup.sh
+`source /opt/ros/electric/setup.sh`
 
-?? get ip and add to /etc/hosts
+* Add the IP address of the robot to /etc/hosts on the Development Workstation.  The IP Address of the robot will be provided at the time of shipment.
 
-The following steps will assume the hostname is 'baxter'
+* Ping the robot from the development workstation to check for connectivity.
 
-    ping baxter
+    ping <Baxter IP Address>
 
-Set ROS_MASTER_URI environment variable
+* Set ROS_MASTER_URI environment variable
 
-    export ROS_MASTER_URI=http://baxter:11311
+`export ROS_MASTER_URI=http://<Baxter IP Address>:11311`
 
-List rostopics using the rostopic command
+* List rostopics using the rostopic command
 
-    rostopic list 
+`rostopic list`
 
-Show output on /rosout topic
-    rostopic echo /rosout
+* Show output on /rosout topic
 
-### Next Steps:
+`rostopic echo /rosout`
 
-[[Installing RSDK]]
+## Next Steps:
+
+[[Installing the RSDK]]
+
+Copyright 2008-2013 Rethink Robotics, Inc. All Rights Reserved.
