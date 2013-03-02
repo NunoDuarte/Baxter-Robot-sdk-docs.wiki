@@ -1,12 +1,13 @@
-### Preconditions:
+## Pre-requisites:
 
-[[Hardware Installation Guide]]
+* The Baxter Research Robot has been set up in its workspace and any purchased accessories have been installed.  Instructions for hardware installation may be found <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Installing-the-Baxter-Research-Robot-and-its-accessories" target="_blank">here</a>.
+* A developer workstation meeting the <a href="">minimum system requirements</a> is available for use.
 
-### Postconditions:
+## Outcome:
 
-Development machine running stock ROS Electric
+Development workstation running stock ROS Electric
 
-### Installation Steps:
+## Installation Steps:
 
 1. Install Ubuntu 10.04 LTS. You can find the appropriate image <a href="http://releases.ubuntu.com/lucid/">here</a>.
 
@@ -41,6 +42,6 @@ It's convenient if the ROS environment variables are automatically added to your
 `$ source /opt/ros/electric/setup.bash`
 
 
-### Next Steps:
+## Next Steps:
 
 [[Testing Development Workstation Setup]]
