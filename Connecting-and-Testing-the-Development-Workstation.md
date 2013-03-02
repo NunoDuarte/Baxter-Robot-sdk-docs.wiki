@@ -2,15 +2,23 @@
 
 * Baxter Research Robot has been set up - instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Baxter-Research-Robot-Hardware-Installation-Guide" target="_blank">here</a>.
 * The Development Workstation has been set up with Ubuntu 10.04LTS and ROS Electric = instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Development-Workstation-Setup-Instructions" target="_blank">here</a>
+* The following list of hardware is available
+`1 Ethernet switch
+2 Ethernet cables`
 .
 ## Outcome of this step
 
-* User can ping Baxter from a connected Development Workstation 
-* User can execute this command from a connected Development Workstation
+* User can ping Baxter from a connected Development Workstation - validating network connectivity
+* User can execute this command from a connected Development Workstation - validating that ROS messages work across the network connection
 
 ‘rostopic echo /rosout’
 
 ## Steps
+
+* Physically connect Baxter to the Developer Workstation
+   * Connect power to the ethernet switch
+   * Connect Baxter to a port on the ethernet switch with an ethernet cable
+   * Connect the Developer Machine to the ethernet switch with a second ethernet cable
 
 * Set up the ROS environment
 
