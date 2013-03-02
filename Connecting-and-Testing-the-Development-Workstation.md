@@ -5,7 +5,7 @@
 * The following list of hardware is available
 `1 Ethernet switch
 2 Ethernet cables`
-.
+
 ## Outcome of this step
 
 * User can ping Baxter from a connected Development Workstation - validating network connectivity
