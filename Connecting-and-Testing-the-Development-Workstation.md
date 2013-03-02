@@ -49,4 +49,3 @@
 
 [[Installing the Rethink Robotics Research SDK]]
 
-Copyright 2008-2013 Rethink Robotics, Inc. All Rights Reserved.
