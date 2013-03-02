@@ -16,8 +16,11 @@
 ## Steps
 
 * Physically connect Baxter to the Developer Workstation
+
    * Connect power to the ethernet switch
+
    * Connect Baxter to a port on the ethernet switch with an ethernet cable
+
    * Connect the Developer Machine to the ethernet switch with a second ethernet cable
 
 * Set up the ROS environment
@@ -28,7 +31,7 @@
 
 * Ping the robot from the development workstation to check for connectivity.
 
-    ping <Baxter IP Address>
+`ping \<Baxter IP Address\>`
 
 * Set ROS_MASTER_URI environment variable
 
