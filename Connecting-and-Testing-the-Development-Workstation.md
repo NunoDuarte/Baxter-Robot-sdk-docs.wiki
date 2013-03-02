@@ -45,6 +45,6 @@
 
    `rostopic echo /rosout`
 
-## Next Steps:
+## Next Steps
 
 [[Setting up Github]]
