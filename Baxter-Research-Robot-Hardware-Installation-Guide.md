@@ -31,4 +31,4 @@ Note that some of the product collateral is geared towards the Baxter Standard R
 
 ## Next Steps
 
-[[Development Workstation Setup]]
+[[Setting up your development workstation|Development Workstation Setup Instructions]]
