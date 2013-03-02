@@ -4,4 +4,3 @@ It is designed for high level AI researchers, and those who work at the controls
 
 [[RSDK_Arch.jpg|width=600px|height=800px]]
 
-Copyright 2008-2013 Rethink Robotics. All rights reserved.
