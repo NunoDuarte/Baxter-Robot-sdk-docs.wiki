@@ -3,8 +3,8 @@
 * Baxter Research Robot has been set up - instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Baxter-Research-Robot-Hardware-Installation-Guide" target="_blank">here</a>.
 * The Development Workstation has been set up with Ubuntu 10.04LTS and ROS Electric = instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Development-Workstation-Setup-Instructions" target="_blank">here</a>
 * The following list of hardware is available
-`1 Ethernet switch
-2 Ethernet cables`
+   * 1 Ethernet switch
+   * 2 Ethernet cables
 
 ## Outcome of this step
 
