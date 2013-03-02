@@ -7,12 +7,10 @@ These steps describe the setup of a brand new Baxter with the user-supplied deve
     2 Baxter end effectors (if using)
     1 Allen wrench for gripper installation (provided in gripper kit)
     1 Adjustable wrench
-    1 Network switch
-    2 Ethernet network cables
 
 ## Outcome of this step
 
-The Baxter Research Robot is plugged in and ready for use
+* The Baxter Research Robot is plugged in and ready for use
 
 ## Installation steps
 
@@ -23,8 +21,6 @@ The Baxter Research Robot is plugged in and ready for use
    * Instructions for the linear electric gripper may be found <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/ParallelGripperInstallationGuide.pdf" target="_blank">here</a>.
    * Instructions for the vacuum gripper may be found <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/VacuumGripperInstallationGuide.pdf" target="_blank">here</a>.
 * Connect power to Baxter.  
-* Connect power the Ethernet switch.
-* Connect the Ethernet port on Baxter to the Ethernet switch.
 * Turn Baxter on by pressing the green power button on the back panel.
 
 Note that some of the product collateral is geared towards the Baxter Standard Robot and refers to software modules not provided in the Baxter Research Robot.  We will update the product collateral over time.
