@@ -6,7 +6,7 @@
 * The developer workstation has been connected to Baxter and connectivity has been validated - instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Connecting-and-Testing-the-Development-Workstation" target="_blank">here</a>.
 * You have received your Github credentials from Rethink Robotics. This is available when the Baxter Research Robot is delivered.
 
-## Output of this step
+## Outcome of this step
 
 * Your developer machine is set up to access Rethink files from Github.
 
