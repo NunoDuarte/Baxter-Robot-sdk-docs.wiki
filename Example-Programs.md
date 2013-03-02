@@ -4,8 +4,6 @@ The following Baxter Example programs can be run from the development workstatio
 
 [[Joint Pose Example]]
 
-Coming soon: 
-
 [[Gripper Example]]
 
 [[Display Update Example]] (write graphics to display)
@@ -14,6 +12,3 @@ Coming soon:
 
 [[I/O Example|IO Example]] (exercises navigator, cuff and indicator lights)
 
-(Calibration procedures)
-
-(RVis to show sensors)
