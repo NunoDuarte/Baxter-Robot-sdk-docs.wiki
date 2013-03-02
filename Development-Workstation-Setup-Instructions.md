@@ -15,7 +15,7 @@
 
 * Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse." You can follow the Ubuntu guide <a href="https://help.ubuntu.com/community/Repositories/Ubuntu">here</a> for instructions on doing this. 
 
-* Setup your sources.list
+* Set up your sources.list
 
 `$ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu lucid main" > /etc/apt/sources.list.d/ros-latest.list'`
                 
@@ -37,7 +37,8 @@
 
 `$ source /opt/ros/electric/setup.bash`
 
-
 ## Next Steps
 
 [[Testing Development Workstation Setup]]
+
+Copyright 2008-2013 Rethink Robotics, Inc. All Rights Reserved.
