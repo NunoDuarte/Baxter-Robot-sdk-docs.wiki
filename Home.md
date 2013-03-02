@@ -9,7 +9,6 @@ Welcome to the Rethink Robotics Research SDK wiki!
 * [[Reference|API - Reference - Topics-and-Services]]
 * [[Support]]
 * [[FAQ]]
-
-<img src="http://www.rethinkrobotics.com/themes/rethink_robotics/img/img_logo.png">
+https://github.com/RethinkRobotics/sdk-docs/wiki/logo.png
 
 Copyright 2008-2013 Rethink Robotics. All rights reserved.
