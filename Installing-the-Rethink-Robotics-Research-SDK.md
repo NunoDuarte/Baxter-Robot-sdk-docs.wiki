@@ -28,6 +28,7 @@
 * Set up your git credentials on the Development Workstation as follows.
 
    `git config --global user.email user@company.com`
+
    `git config --global user.name "FirstName LastName"`
 
 ## Install python argparse on the Development Workstation
@@ -36,7 +37,7 @@ If argparse is not installed on development workstation, install it with the fol
         
    `sudo apt-get install python-argparse`
 
-### Install the Rethink RSDK
+## Install the Rethink RSDK
 
 * Open a bash shell on the Development Workstation and create a directory for git in a location of your choice
 
