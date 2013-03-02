@@ -10,5 +10,4 @@ Welcome to the Rethink Robotics Research SDK wiki!
 * [[Support]]
 * [[FAQ]]
 
-<img src="https://github.com/RethinkRobotics/sdk-docs/wiki/Logo.png">
 
