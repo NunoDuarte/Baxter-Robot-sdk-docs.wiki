@@ -5,4 +5,4 @@ Baxter comes in two variants.
 * The Baxter Research Robot loaded with the Research SDK is based on the same hardware platform, but allows researchers to develop their own custom applications on the robot.
 
 
-<img src="https://github.com/RethinkRobotics/sdk-docs/wiki/Baxter.JPG" alt_text="Baxter">
+<img src="https://github.com/RethinkRobotics/sdk-docs/wiki/Baxter.JPG" alt_text="Baxter" width="300">
