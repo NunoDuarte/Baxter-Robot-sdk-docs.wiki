@@ -3,7 +3,7 @@
 Use xdisplay_image to display an image to Baxter's head display.
 
 ## Overview
-Display an image (e.g. .png or .jpg) to Baxter's head
+Display an image (e.g. .png or .jpg) to Baxter's head display.
 
 ## Usage
 Start xdisplay_image from an RSDK terminal session using:
