@@ -12,11 +12,15 @@ Start gripper control from an RSDK terminal session using:
 
 Get a list of commands by entering '?'
 
-key bindings: 
+key bindings:
+ 
 Esc: Quit
+
 h: left:  decrease holding force
-  u: left:  decrease position
-  v: left:  decrease velocity
+  
+u: left:  decrease position
+  
+v: left:  decrease velocity
   j: left:  increase holding force
   g: left:  increase moving force
   i: left:  increase position
@@ -49,7 +53,7 @@ h: left:  decrease holding force
   }: right: set 30% velocity
   S: right: stop
 
-You will have to calibrate both grippers before using any of the other commands using C/c commands:
+**NOTE: You will have to calibrate both grippers before using any of the other commands using C/c commands:**
 
 You can monitor the changes you are making using the following rostopics which you can monitor from a different shell:
 
