@@ -62,4 +62,4 @@ rostopic echo /sdk/robot/limb/right/accessory/gripper/command_set
 
 
 ## Troubleshooting
-For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting page|gripper_control- Troubleshooting]].
+For common issues specific to using gripper_control with Baxter, check out the [[Troubleshooting page|gripper_control- Troubleshooting]].
