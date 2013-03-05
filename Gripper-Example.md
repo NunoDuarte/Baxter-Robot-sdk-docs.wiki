@@ -27,7 +27,7 @@ key bindings:
   f: left: decrease moving force
   x: left: increase dead band
   w: left: open
-  r: left: reboot
+  r: left: reset
   [: left: set 100% velocity
   ]: left: set 30% velocity
   s: left: stop
@@ -44,12 +44,14 @@ key bindings:
   Z: right: decrease dead band
   X: right: increase dead band
   W: right: open
-  R: right: reboot
+  R: right: reset
   {: right: set 100% velocity
   }: right: set 30% velocity
   S: right: stop
 
 **NOTE: You will have to calibrate both grippers before using any of the other commands using C/c commands:**
+
+Once calibrated, you will not see the gripper move to the closed and open positions unless you do a 'reset' first which will allow you to recalibrate.
 
 You can monitor the changes you are making using the following rostopics which you can monitor from a different shell:
 
