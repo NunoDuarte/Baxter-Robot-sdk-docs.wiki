@@ -16,8 +16,7 @@ key bindings:
  
 Esc: Quit
 
-h: left:  decrease holding force
-  
+h: left:  decrease holding force 
 u: left:  decrease position
   
 v: left:  decrease velocity
