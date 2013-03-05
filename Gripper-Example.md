@@ -13,8 +13,8 @@ Start gripper control from an RSDK terminal session using:
 Get a list of commands by entering '?'
 
 key bindings: 
-  Esc: Quit
-  h: left:  decrease holding force
+Esc: Quit
+h: left:  decrease holding force
   u: left:  decrease position
   v: left:  decrease velocity
   j: left:  increase holding force
