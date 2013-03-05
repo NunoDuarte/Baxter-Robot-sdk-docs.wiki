@@ -1,6 +1,6 @@
-# Calibrate Baxter with calibrate
+# display and image to Baxter's head
 ## Summary
-Use calibrate to calibrate each of Baxter's Arms.
+Use xdisplay_image to display an image to Baxter's head display.
 
 ## Overview
 Calibration is required from time to time. A reboot is necessary after each arm has been calibrated.
