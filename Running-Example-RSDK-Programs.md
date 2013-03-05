@@ -20,8 +20,7 @@
 
    `rosmake --pre-clean`
 
-* Run any of the following example programs:
+* Run any of the following example programs on the following page:
 
-[[Joint Pose Example]]
+[[Example-Programs]]
 
-[[Enable Robot Example]]
