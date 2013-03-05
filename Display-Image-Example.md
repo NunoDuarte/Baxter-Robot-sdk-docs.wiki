@@ -20,4 +20,4 @@ xdisplay_image.py [ARGUMENTS]
 
 
 ## Troubleshooting
-For common issues specific to using xdisplay image with Baxter, check out the [[Troubleshooting page|calibrate- Troubleshooting]].
+For common issues specific to using xdisplay_image with Baxter, check out the [[Troubleshooting page|xdisplay_image- Troubleshooting]].
