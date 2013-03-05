@@ -3,7 +3,7 @@
 Use xdisplay_image to display an image to Baxter's head display.
 
 ## Overview
-Calibration is required from time to time. A reboot is necessary after each arm has been calibrated.
+Display an image (e.g. .png or .jpg) to Baxter's head
 
 ## Usage
 Start xdisplay_image from an RSDK terminal session using:
