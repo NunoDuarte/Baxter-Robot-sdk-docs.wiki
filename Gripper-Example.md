@@ -53,9 +53,9 @@ You will have to calibrate both grippers before using any of the other commands 
 
 You can monitor the changes you are making using the following rostopics which you can monitor from a different shell:
 
-rostopic echo /sdk/robot/limb/left/accessory/gripper/command_set
+    rostopic echo /sdk/robot/limb/left/accessory/gripper/command_set
 
-rostopic echo /sdk/robot/limb/right/accessory/gripper/command_set
+    rostopic echo /sdk/robot/limb/right/accessory/gripper/command_set
 
 ## Documentation
 - [[Basic Use Case|gripper_control - Basic Use Case]]
