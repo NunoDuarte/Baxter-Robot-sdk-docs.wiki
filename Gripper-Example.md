@@ -3,7 +3,7 @@
 Use gripper control as an example of controlling Baxter's grippers.
 
 ## Overview
-Using the keyboard control Baxters grippers. Position, Velocity, holding, and moving force can be controlled and sensed.
+Using the keyboard control Baxters grippers. Position, velocity, holding, and moving force can be controlled and sensed.
 
 ## Usage
 Start gripper control from an RSDK terminal session using:
