@@ -29,13 +29,13 @@
     
    `cd sdk-examples`
 
-* Run the init script and provide the robot hostname [Baxter IP] as an argument.
+* Run the init script and provide the robot hostname [Baxter Hostname] as an argument.
 
-   `./init.sh [Baxter IP]`
+   `./init.sh [Baxter Hostname]`
 
 * go to the Baxter subdirectory
     
-   `cd [Baxter IP]`
+   `cd baxter`
 
 * Build the examples
 
