@@ -6,7 +6,7 @@ The following Baxter Example programs can be run from the development workstatio
 
 [[Gripper Example]]
 
-[[Display Update Example]] (write graphics to display)
+[[Display Image Example]]
 
 [[Wobbler Example]] (velocity control)
 
