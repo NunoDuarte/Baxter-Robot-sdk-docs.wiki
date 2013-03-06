@@ -15,4 +15,5 @@ Welcome to the Rethink Robotics Research SDK wiki!
 * [[API Reference|API - Reference - Topics-and-Services]]
 * [[Support]]
 * [[FAQ]]
+* [[How To's|HowTo - Main]]
 
