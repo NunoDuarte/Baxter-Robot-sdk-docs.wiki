@@ -17,7 +17,6 @@ What to do when something is just not right?  Here are some starter steps you ca
     - [[rxconsole|Tools - rxconsole]]
     - [[rxbag  (rosbag)|Tools - rxbag]]
     - [[rxplot|Tools - rxplot]]
-    - 
 
 ---
 <span id="Understanding the Problem">&nbsp;</span>
