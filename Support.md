@@ -8,4 +8,7 @@
 
 [[Contact]]
 
+[[How To's|HowTo - Main]]
+
 [[FAQ]]
+

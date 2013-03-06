@@ -1,7 +1,6 @@
 # ROS Topic API Reference
 ## Summary
 The main interface to Baxter is through ROS topics and services.  The various topics and message types are listed here by function.  Try using Ctrl+F (command+F) to find interfaces for specific components.
-<<!---TODO: fill out summary here--->>
 
 Functionality:
 * <a href="#Joints">Joints</a>
@@ -25,7 +24,9 @@ Functionality:
 <<!---TODO: Insert 'Understanding this page' (ids)--->>
 ***
 
-<!---###START_TOPICS_HERE###--->
+## Robot Description
+Baxter automatically builds an appropriate URDF (Unified Robot Description Format) on boot and loads it onto the ROS Parameter Server, under the ROS parameter name `/robot_description`.  From here, it is accessible by rviz, tf and other ROS utilities that use the URDF.  If you want to grab a copy of the actual URDF xml file yourself, see the [[How To's|HowTo - Main]].
+
 [[test reference formatting]]
 
 <h2 id="Joints">Joints</h2>
