@@ -1,22 +1,18 @@
 Maintenance
-
 - [[Calibration]]
-
 - [[Tare]]
 
 Visualization
-
 - [rviz][rviz]
 
 rxtools:
-- [[rxconsole]]
+- [[rxconsole|Tools---rxconsole]]
 
 Viewing cameras with image_view
-
 - [[image_view]]
 
 Debugging tools:
-- [[rxconsole]]
+- [[rxconsole|Tools---rxconsole]]
 - [[rxbag]]
 - [[robot_monitor|Tools - robot_monitor]]
 
