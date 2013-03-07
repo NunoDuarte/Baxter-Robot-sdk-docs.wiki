@@ -1,7 +1,6 @@
 # ROS Topic API Reference
 ## Summary
 The main interface to Baxter is through ROS topics and services.  The various topics and message types are listed here by function.  Try using Ctrl+F (command+F) to find interfaces for specific components.
-<<!---TODO: fill out summary here--->>
 
 Functionality:
 * <a href="#Joints">Joints</a>
@@ -22,11 +21,16 @@ Functionality:
 * <a href="#Cameras">Cameras</a>
 * <a href="#End-Effectors">End-Effectors</a>
 
-<<!---TODO: Insert 'Understanding this page' (ids)--->>
 ***
+## Overview
+This page serves as a lookup reference for all the hardware and functionality on the Baxter Research SDK robot. Here you will find the core information needed to interface with Baxter, often in the form of a ROS Topic and Message Type.  
 
-<!---###START_TOPICS_HERE###--->
-[[test reference formatting]]
+The organization of the page is by general functionality, then by component, and finally, listing descriptions of individual topics and message types for each function of the component.
+
+The entire wiki is filled with useful information teaching you about Baxter and how to use the Research SDK, and it is encouraged to explore the various resources available around the site.
+
+## Robot Description
+Baxter automatically builds an appropriate URDF (Unified Robot Description Format) on boot and loads it onto the ROS Parameter Server, under the ROS parameter name `/robot_description`.  From here, it is accessible by rviz, tf and other ROS utilities that use the URDF.  If you want to grab a copy of the actual URDF xml file yourself, see the [[How To's|HowTo - Main]].
 
 <h2 id="Joints">Joints</h2>
 [[TODO: THESE NEED TO BE UPDATED]]

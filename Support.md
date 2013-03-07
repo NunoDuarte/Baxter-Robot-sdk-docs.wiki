@@ -1,6 +1,6 @@
-[[Introduction|Overview]]
+[[Introduction|Baxter Overview]]
 
-[[Getting Started|Quick Start Guide]]
+[[Getting Started]]
 
 [[Debugging Strategies]]
 
@@ -8,4 +8,7 @@
 
 [[Contact]]
 
+[[How To's|HowTo - Main]]
+
 [[FAQ]]
+
