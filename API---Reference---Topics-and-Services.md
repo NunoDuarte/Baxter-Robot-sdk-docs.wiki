@@ -31,7 +31,6 @@ The organization of the page is by general functionality, then by component, and
 Baxter automatically builds an appropriate URDF (Unified Robot Description Format) on boot and loads it onto the ROS Parameter Server, under the ROS parameter name `/robot_description`.  From here, it is accessible by rviz, tf and other ROS utilities that use the URDF.  If you want to grab a copy of the actual URDF xml file yourself, see the [[How To's|HowTo - Main]].
 
 <h2 id="Joints">Joints</h2>
-[[TODO: THESE NEED TO BE UPDATED]]
 
 <h2 id="Arm Joints">Arm Joints</h2>
 All joint states for both arms are rolled up into one topic:
