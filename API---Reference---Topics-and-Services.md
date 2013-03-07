@@ -37,7 +37,7 @@ All joint states for both arms are rolled up into one topic:
 
 /robot/joint_states [sensor_msgs/JointState]
 
-where the position of the joint (rad or m), the velocity of the joint (rad/s or m/s) and  the effort that is applied in the joint (Nm or N).
+where units of the position of the joint are in (rad or m), the velocity of the joint are in (rad/s or m/s) and  the effort that is applied in the joint is in (Nm or N).
 
 For more information on joint control, see the [[Joint Pose Example]].  
 #### Arm Joint States
