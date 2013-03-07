@@ -54,10 +54,7 @@ In Velocity Control Mode, users publish velocities for given joints and the join
 
 ### General Notes
 Switching Modes  
-*   You will need to publish on [[INSERT TOPIC ABOVE]] to switch between control modes.
-
-Collision Detection and Collision Avoidance
-*   [[THIS MIGHT CHANGE]] By default, both Collision Avoidance and Collision Detection are turned _**OFF**_ in Velocity Mode, and ON in Position Mode.
+*   You will need to publish on /robot/limb/left/joint_command_mode to switch between control modes, where message type is [baxter_msgs/JointCommandMode].
 
 
 
