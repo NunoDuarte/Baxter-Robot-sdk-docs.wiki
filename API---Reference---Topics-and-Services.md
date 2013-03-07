@@ -34,10 +34,14 @@ Baxter automatically builds an appropriate URDF (Unified Robot Description Forma
 [[TODO: THESE NEED TO BE UPDATED]]
 
 <h2 id="Arm Joints">Arm Joints</h2>
-[[TODO: THESE NEED TO BE UPDATED]]  
+All joint states for both arms are rolled up into one topic:
+
+/robot/joint_states [sensor_msgs/JointState]
+
+Where position, velocity, and effort can all be sensed in units of radian, m/s, nM/s.
+
 For more information on joint control, see the [[Joint Pose Example]].  
 #### Arm Joint States
-**TODO_EASY** Fill in Joint States topics
 
 ### Arm Joint Control
 There are currently two modes for controlling the arms: Position Mode and Velocity Mode.
