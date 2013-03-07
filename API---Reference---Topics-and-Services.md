@@ -27,8 +27,6 @@ This page serves as a lookup reference for all the hardware and functionality on
 
 The organization of the page is by general functionality, then by component, and finally, listing descriptions of individual topics and message types for each function of the component.
 
-The entire wiki is filled with useful information teaching you about Baxter and how to use the Research SDK, and it is encouraged to explore the various resources available around the site.
-
 ## Robot Description
 Baxter automatically builds an appropriate URDF (Unified Robot Description Format) on boot and loads it onto the ROS Parameter Server, under the ROS parameter name `/robot_description`.  From here, it is accessible by rviz, tf and other ROS utilities that use the URDF.  If you want to grab a copy of the actual URDF xml file yourself, see the [[How To's|HowTo - Main]].
 
