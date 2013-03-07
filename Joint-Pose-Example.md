@@ -1,5 +1,11 @@
 # Running Example Joint Pose Program:
 
+## Summary
+Joint Position Control Example.
+
+## Overview
+The joint pose example uses joint position control of Baxter's arms. Either the keyboard or a joystick can be used as a controller.
+
 ## Start the example joint pose program using the keyboard to control Baxter:
 
         $ rosrun joint_position keyboard
