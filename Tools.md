@@ -1,3 +1,6 @@
+Operational
+- [[Enable Robot Example]]
+
 Maintenance
 - [[Calibration]]
 - [[Tare]]
