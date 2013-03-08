@@ -31,7 +31,8 @@ _Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.
 <span id="Robot Description (URDF)">&nbsp;</span>
 ## Robot Description (URDF)
 Baxter automatically builds an appropriate URDF (Unified Robot Description Format) on boot and loads it onto the ROS Parameter Server, under the ROS parameter name `/robot_description`.  From here, it is accessible by rviz, tf and other ROS utilities that use the URDF.  If you want to grab a copy of the actual URDF xml file yourself, see the [[How To's|HowTo - Main]].
-*   [[Robot Description|HowTo - Main]]
+*   [[Robot Description]]
+*   [[Getting the URDF|HowTo - Main]]
 
 <span id="Enable Robot">&nbsp;</span>
 ## Enable Robot
