@@ -22,6 +22,7 @@ The organization of this page is by general functionality, then by component, an
     * [Analog IO](#Analog IO)
 * [Cameras](#Cameras)
 * [End-Effectors](#End-Effectors)
+* [LCD Screen (xdisplay)](#Screen (xdisplay)
 
 _Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.  
 ***
@@ -30,6 +31,12 @@ _Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.
 ## Robot Description (URDF)
 Baxter automatically builds an appropriate URDF (Unified Robot Description Format) on boot and loads it onto the ROS Parameter Server, under the ROS parameter name `/robot_description`.  From here, it is accessible by rviz, tf and other ROS utilities that use the URDF.  If you want to grab a copy of the actual URDF xml file yourself, see the [[How To's|HowTo - Main]].
 *   [[Robot Description|HowTo - Main]]
+
+<span id="Enable Robot">&nbsp;</span>
+## Enable Robot
+Be sure that you 'Enable' the robot before attempting to control any of the motors.  The easiest method for controlling the robot is to use the `enable_robot.py` ros executable found in the following example.
+*   [[Enable Robot Example]]
+
 
 <span id="Joints">&nbsp;</span>
 - - -
@@ -58,10 +65,25 @@ For more information on joint control, see the [[Joint Pose Example]].
 +   `velocity[i]`: velocity of joint `i` in rad/s
 +   `effort[i]`: effort applied in joint `i` in Nm
 
+Joint states are published by the `robot_state_publisher` and are updated with information from the sensors for every cycle.
+
+_Set Joint State Publishing Rate_  
+`robot/joint_state_publish_rate` [`std_msgs/UInt16`]  
++   The rate at which the joints are published can be controlled by publishing a frequency on this topic.
+&nbsp;&nbsp;
+
 ### Arm Joint Control
 There are currently two modes for controlling the arms: Position Mode and Velocity Mode.
 
 For more information on joint control, see the [[Joint Pose Example]].  
+
+### Joint Control Mode
+Each arm can be in independent control modes by publishing the desired control mode to the topic for the appropriate arm.
+
+_Switching Modes_  
+`/robot/limb/<side>/joint_command_mode` [`baxter_msgs/JointCommandMode`]  
++   Publish a `JointCommandMode` message to the `joint_command_mode` topic for a given arm to set the arm into the desired control mode.
++   Constants for each mode are defined in the `JointCommandMode` message type.
 
 #### Position Mode
 The first is Position Mode, in which users publish target joint angles for given joints and the internal controller drives the arm to the published angles.
@@ -69,9 +91,6 @@ The first is Position Mode, in which users publish target joint angles for given
 #### Velocity Mode
 _**Warning:** Advanced Control Mode._  
 In Velocity Control Mode, users publish velocities for given joints and the joints will move at the specified velocity.
-
-### _Switching Modes_
-You will need to publish on `/robot/limb/left/joint_command_mode` to switch between control modes, where message type is [`baxter_msgs/JointCommandMode`].
 
 
 <span id="Head Joints">&nbsp;</span>
@@ -169,16 +188,20 @@ _Read Sonar Point Cloud_
     +   The array with the name `Distance` lists the original range measurement from that sensor.
 
 
+- - -
+- - -
 <span id="Inputs and Outputs">&nbsp;</span>
-<h2 id="Inputs and Outputs">Inputs and Outputs</h2>
+# Inputs and Outputs
+---
 
 <span id="Navigators">&nbsp;</span>
-<h2 id="Navigators">Navigators</h2>
+## Navigators
 There are four Navigators on Baxter's body: two on each side of the torso and one on each arm.  Each Navigator is comprised of three push buttons, one of which is also an indexing scroll wheel, and two sets of blue LED lights.
 
 **Component IDs:**
-`left_itb`, `right_itb`, `torso_left_itb`, `torso_right_itb`  
+`left_itb`, `right_itb`, `torso_left_itb`, `torso_right_itb`
 
+<span id="Navigator Buttons">&nbsp;</span>
 #### Navigator Input Buttons
 _Read Button States_  
 `/robot/itb/<component_id>/state` [`UIMsgs/ITB`]
@@ -189,8 +212,9 @@ _Read Button States_
 
 _Read Wheel Index_  
 `/robot/itb/<component_id>/state` [`UIMsgs/ITB`]
-+   The `wheel` field returns an integer between [0-255].  Each physical 'click' of the wheel corresponds to a +/-1 increment.  The value will loop when it goes above or below the bounds.
++   The `wheel` field returns an integer between [0-255].  Each physical 'click' of the wheel corresponds to a +/-1 increment.  The value will loop when it goes above or below the bounds.  
 
+<span id="Navigator Lights">&nbsp;</span>
 #### Control Navigator Lights
 There are two sets of lights on each Navigator: the 'inner' light ring around the circular OK Button, and the 'outer' oval light ring around the entire Navigator.  Each light is identified by the 'Component ID' of its Navigator followed by `_light_inner` or `_light_outer`.
 
@@ -211,7 +235,7 @@ _Check State of LEDs_
 
 
 <span id="Shoulder Buttons">&nbsp;</span>
-<h2 id="Shoulder Buttons">Shoulder Buttons</h2>
+## Shoulder Buttons
 There are two shoulder buttons on the back of the torso, one on each side.  The state of each button is published in a DigitalIOState message under its own topic (DigitalIOState constants: PRESSED==1, UNPRESSED==0).
 
 **Component IDs:**
@@ -223,7 +247,7 @@ _Read Button Pressed_
 
 
 <span id="Cuff Buttons">&nbsp;</span>
-<h2 id="Cuff Buttons">Cuff Buttons</h2>
+## Cuff Buttons
 There are two buttons and one touch sensor in the cuff of each hand.  The state of each button is published in a DigitalIOState message under its own topic (DigitalIOState constants: PRESSED==1, UNPRESSED==0).
 
 #### Cuff (Squeeze) Sensor
@@ -254,18 +278,16 @@ _Read Grasp Button Pressed_
 
 
 <span id="Lights">&nbsp;</span>
-<h2 id="Lights">Lights</h2>
+## Lights 
+* LEDs <span id="Lights">&nbsp;</span>
+  - [Head Halo (Red, Green)](#Halo LEDs)
+  - [Sonar Rings (Yellow)](#Sonar LED Indicators)
+  - [Navigator LEDs (inner, outer)](#Navigator Lights)
+* Lighting
+  * [Workspace Lights](#Workspace Lights)  
 
-    * LEDs
-        - Halos (Red, Green)
-        - Sonar rings
-        - Navigator (inner, outer) x4
-    
-    * Workspace Lights
-    <**TODO: Add the workspace lights stuff here from the analog IO>>
-
-<span id="Halo LEDs"> </span>
-### (Head) Halo LEDs
+<span id="Halo LEDs">&nbsp;</span>
+## (Head) Halo LEDs
 The 'Halo' light is the red/green light at the top of Baxter's head.  The Halo is actually two separate lights - one for the red, one for the green - whose intensity levels can be independently controlled and mixed to produce a range of colors.
 
 _Control Light Brightness_  
@@ -279,59 +301,47 @@ _Read Current Light Levels_
 +   Brightness ranges from 0.0 (full off) to 100.0 (full on).
 
 
-<span id="Sonar LED Indicators"> </span>
-### Sonar LED Indicators
-**<<< TODOOOO >>>**  
+<span id="Sonar LED Indicators">&nbsp;</span>
+## Sonar LED Indicators
 _Control Lights_  
 `/robot/sonar/set_lights` [`std_msgs/UInt16`]
 
 _State of Lights_  
 `/robot/sonar/head_sonar/lights/state` [`std_msgs/UInt16`]
+&nbsp;&nbsp;
+
+<span id="Navigator LEDs">&nbsp;</span>
+## Navigator LEDs
+_(See: [Navigator Lights](#Navigator Lights))_  
 
 
-<span id="Navigator LEDs"> </span>
-#### Navigator LEDs
-_(See also [Navigators](#Navigators))_  
-There are two sets of lights on each Navigator: the 'inner' light ring around the circular OK Button, and the 'outer' oval light ring around the entire Navigator.  Each light is identified by the 'Component ID' of its Navigator followed by `_light_inner` or `_light_outer`.
-
-**Component IDs:**  
-Inner Lights: `left_itb_light_inner`, `right_itb_light_inner`, `torso_left_itb_light_inner`, `torso_right_itb_light_inner`  
-Outer Lights: `left_itb_light_outer`, `right_itb_light_outer`, `torso_left_itb_light_outer`, `torso_right_itb_light_outer`  
-
-_Turn LEDs On/Off_  
-`/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]  
-+   name: `<navigator_component_id>_light_inner`, `<navigator_component_id>_light_outer`  
-+   value: {True, False}  
-    
-+   Publish a DigitalOutputCommand message with the component id of the light as the `name` and a `value` of `True` or `False` to turn the LEDs On or Off, respectively.
-
-_Check State of LEDs_  
-`/robot/digital_io/<light_component_id>/state` [`MotorControlMsgs/DigitalIOState`]
-+   The `state` field will give you the current setting of the LED, ON(1) or OFF(0).
-
-
-<span id="Workspace Lights"> </span>
-### Workspace Lights
+<span id="Workspace Lights">&nbsp;</span>
+## Workspace Lights
 In the torso is a set of workspace lighting LEDs that can be dimmed on or off.  
 **Component IDs:**
 `torso_lighting`
 
 _Control Lights_  
 `/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`]
-+   name: `<component_id>`  
-+   value: 
-    
-+   _**TODO**_
++   name: `'torso_lighting'`
++   value: [0-100] integer for percent brightness to set the lights.  (0=Off, 100=Full-on)
 
 _State of Lights_  
 `/robot/analog_io/torso_lighting/state` [`MotorControlMsgs/AnalogIOState`]  
-`/robot/analog_io/torso_lighting/value_uint32` [`std_msgs/UInt32`]
-+   _**TODO**_
+<tag `/robot/analog_io/torso_lighting/value_uint32` [`std_msgs/UInt32`] />
++   `value`: Gives a floating point percent between [0.0-100.0] for the current brightness of the lights (going from off to full power).
 
-
-<span id="Robot">&nbsp;</span>
-<h2 id="Digital IO">Digital IO</h2>
+- - -
+- - -
+<span id="Digital IO">&nbsp;</span>
+## Digital IO
 ---
+_Read Digital Input State_  
+`/sdk/robot/digital_io/<component_id>/state` [`baxter_msgs/DigitalIOState`]
++   `state`: field will be 0 (for True, Pressed, On) or 1 (for False, Released, Off).  If the component is an output, then the `state` field will be the current setting of the output.
++   `isInputOnly`: field tells you if the component is an input (sensor) only, and cannot output (not a light, actuator, nor indicator).
+
+_Control Digital Output_  
 `/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]
 +   name: `<component_id>`
 +   value: {True, False}
@@ -340,55 +350,47 @@ _State of Lights_
 
 ---
 
-#### Pneumatics
+### Pneumatics
+Baxter is equipped with a pneumatic valve system that can be controlled independently on the left and right sides and fed to proper grippers for suction-based picking.
+&nbsp;&nbsp;
 
-    _**TBD**_
-    _Control_ <--- need to add
-    _State_
-
+#### Configure Valves
 _Blow_  
 **Component IDs:**
 `left_blow`, `right_blow`  
 `/robot/digital_io/<side>_blow/state` [`MotorControlMsgs/DigitalIOState`]  
-+   _**TODO**_ This is how to Blow.
-+   (It seems to switch on/off the suck *valve* -- not actually activate suction)
-+   (seems to be to grip objects)
++   Use to switch on/off the suck *valve* -- (does not activate suction).
++   Use this setting to grip objects in most cases.
 
 _Suck_  
 **Component IDs:**
 `left_suck`, `right_suck`  
 `/robot/digital_io/<side>_suck/state` [`MotorControlMsgs/DigitalIOState`]  
-+   _**TODO**_ This is how to Blow.
-+   (It seems to switch off the blow *valve* -- not actually activate suction)
-+   (seems to be for release objects)
++   Use to switch off the blow *valve* -- (does not activate suction).
++   Use this setting to release objects in most cases.
 
-_Pneumatic_  
+#### Actuate Pneumatics
+_Turn On/Off Pneumatic Pressure/Airflow_  
 **Component IDs:**
 `left_pneumatic`, `right_pneumatic`  
 `/robot/digital_io/<side>_pneumatic/state` [`MotorControlMsgs/DigitalIOState`]  
-+   _**TODO**_ This is how to use the pneumatic message.
++   This is how to use the pneumatic message.
 +   (it seems to turn on the suction)
 
-
-#### Camera Power
+### Camera Power
 **Component IDs:**
 `left_hand_camera_power`, `right_hand_camera_power`, `torso_camera_power`  
 `/robot/digital_io/<location>_camera_power/state` [`MotorControlMsgs/DigitalIOState`]  
-+   _**TODODescriptionAndTEST**_
 
-
-#### DigitalIO
-**Component IDs:**
-`left`, `right`  
-+   _**TODODescription**_
-
-
-<span id="Robot">&nbsp;</span>
-<h2 id="Analog IO">Analog IO</h2>
+- - -
+- - -
+<span id="Analog IO">&nbsp;</span>
+## Analog IO
 ---
+
 _(Analog) Input State_  
 `/robot/analog_io/<component_id>/state` [`MotorControlMsgs/AnalogIOState`]  
-`/robot/analog_io/<component_id>/value_uint32` [`std_msgs/UInt32`]
++ `value`: is an integer often either rounded up from the hundreds decimal place or going from [0-100]  
 
 _(Analog) Output Control_  
 `/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`]  
@@ -399,96 +401,96 @@ _(Analog) Output Control_
 
 ---
 
+#### Torso Fan
+**Component IDs:**
+`torso_fan`  
+_Control Fan Speed_  
+`/robot/analog_io/command` [`MotorControlMsgs/AnalogOutputCommand`]  
++   value: [0-100] power to the fan.  (0 = Off, 100 = Full-on)
+&nbsp;&nbsp;  
+
+_Fan State_  
+`/robot/analog_io/torso_fan/state` [`MotorControlMsgs/AnalogIOState`]  
++ `value`: Current fan setting [0.0-100.0]
+&nbsp;&nbsp;
+
 #### (Analog) Raw IR Range Values
-_**TODO_CONFIRM**_  
 Values are shifted by 3 decimal points (essentially in mm).  
 **Component IDs:**
 `left_hand_range`, `right_hand_range`  
+
 _Standard Integer Value_  
 `/robot/analog_io/<side>_hand_range/value_uint32` [`std_msgs/UInt32`]  
 _Analog Stamped State_  
 `/robot/analog_io/<side>_hand_range/state` [`MotorControlMsgs/AnalogIOState`]  
 
 #### Vacuum Sensor
-_**TODO**_  
 **Component IDs:**
 `left_vacuum_sensor_analog`, `right_vacuum_sensor_analog`  
 _Standard Integer Value_  
 `/robot/analog_io/<side>_vacuum_sensor_analog/value_uint32` [`std_msgs/UInt32`]  
 _Analog Stamped State_  
 `/robot/analog_io/<side>_vacuum_sensor_analog/state` [`MotorControlMsgs/AnalogIOState`]  
+&nbsp;&nbsp;
 
-#### Torso Fan
-_**TODO**_  
+- - -
+- - -
+<span id="Cameras">&nbsp;</span>
+## Cameras
+You can access Baxter's two hand cameras using the standard ROS image types and image_transport mechanism listed below.  Useful tools for the cameras include [[rviz]] and the [[image_view]] program.
+
 **Component IDs:**
-`torso_fan`  
-_Control??_  
-*(probably doesn't work)*  
-_Standard Integer Value_  
-`/robot/analog_io/torso_fan/value_uint32` [`std_msgs/UInt32`]  
-_Analog Stamped State_  
-`/robot/analog_io/torso_fan/state` [`MotorControlMsgs/AnalogIOState`]  
+`left_hand_camera`, `right_hand_camera`  
 
-
-<span id="Robot">&nbsp;</span>
-<h2 id="Cameras">Cameras</h2>
-[[TODO: THESE NEED TO BE UPDATED]]
-**Component IDs:**
-`left_hand_camera`, `right_hand_camera`, + indexes `0`-`5`  
 _Raw Image_  
 `/cameras/<component_id>/image` [`sensor_msgs/Image`]  
+
 _Camera Intrinsics_  
-`/cameras/<component_id>/camera_info` [`sensor_msgs/Image`]  
-
- * `/cameras/0` [`sensor_msgs/Image`] 1 publisher
+`/cameras/<component_id>/info` [`sensor_msgs/Image`]  
 
 
-<span id="Robot">&nbsp;</span>
-<h2 id="End-Effectors">End-Effectors</h2>
+<span id="End-Effectors">&nbsp;</span>
+## End-Effectors
 For more information on using the grippers, see the [[Gripper Example Program|Gripper Example]].  
-[[TODO: THESE NEED TO BE UPDATED]]
 
 _Gripper State_  
- * `/robot/limb/<side>/accessory/gripper/state` [`MotorControlMsgs/GripperState.msg`]
- * `/robot/limb/<side>/accessory/gripper/identity` [`MotorControlMsgs/GripperIdentity.msg`]
- * `/robot/limb/<side>/accessory/gripper/properties` [`MotorControlMsgs/GripperProperties.msg`]
- * `/robot/limb/<side>/accessory/gripper/set_enabled` [`std_msgs/Bool.msg`]
- * `/robot/limb/<side>/accessory/gripper/set_reverse` [`std_msgs/Bool.msg`]
++   `/robot/limb/<side>/accessory/gripper/state` [`MotorControlMsgs/GripperState.msg`]
++   `/robot/limb/<side>/accessory/gripper/identity` [`MotorControlMsgs/GripperIdentity.msg`]
++   `/robot/limb/<side>/accessory/gripper/properties` [`MotorControlMsgs/GripperProperties.msg`]
++   `/robot/limb/<side>/accessory/gripper/set_enabled` [`std_msgs/Bool.msg`]
++   `/robot/limb/<side>/accessory/gripper/set_reverse` [`std_msgs/Bool.msg`]
+
 
 _Gripper Control_  
- * `/robot/limb/<side>/accessory/gripper/command_reset` [`std_msgs/Bool.msg`]
- * `/robot/limb/<side>/accessory/gripper/command_calibrate` [`std_msgs/Empty.msg`]
- * `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` [`std_msgs/Empty.msg`]
- * `/robot/limb/<side>/accessory/gripper/command_grip` [`std_msgs/Float32.msg`]
- * `/robot/limb/<side>/accessory/gripper/command_release` [`std_msgs/Empty.msg`]
- * `/robot/limb/<side>/accessory/gripper/command_goto` [`std_msgs/Float32.msg`]
- * `/robot/limb/<side>/accessory/gripper/command_stop` [`std_msgs/Empty.msg`]
- * `/robot/limb/<side>/accessory/gripper/command_grip` [`std_msgs/Float32.msg`]
- * `/robot/limb/<side>/accessory/gripper/command_set` [`MotorControlMsgs/GripperCommand.msg`]
-
-_**Published, but Unknown** - Unused in RI_
- * `/robot/limb/<side>/accessory/gripper/segment` [`MotorControlMsgs/URDFSegment`] 1 publisher
- * `/robot/limb/<side>/accessory/gripper/set_config` [`MotorControlMsgs/GripperConfiguration`] 1 subscriber
++   `/robot/limb/<side>/accessory/gripper/command_reset` [`std_msgs/Bool.msg`]
++   `/robot/limb/<side>/accessory/gripper/command_calibrate` [`std_msgs/Empty.msg`]
++   `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` [`std_msgs/Empty.msg`]
++   `/robot/limb/<side>/accessory/gripper/command_grip` [`std_msgs/Float32.msg`]
++   `/robot/limb/<side>/accessory/gripper/command_release` [`std_msgs/Empty.msg`]
++   `/robot/limb/<side>/accessory/gripper/command_goto` [`std_msgs/Float32.msg`]
++   `/robot/limb/<side>/accessory/gripper/command_stop` [`std_msgs/Empty.msg`]
++   `/robot/limb/<side>/accessory/gripper/command_grip` [`std_msgs/Float32.msg`]
++   `/robot/limb/<side>/accessory/gripper/command_set` [`MotorControlMsgs/GripperCommand.msg`]
 
 
+- - -
+- - -
+<span id="Screen (xdisplay)">&nbsp;</span>
+## Screen (xdisplay)
+For information on displaying images to Baxter's LCD screen, see the [[Display Image Example]].
 
-<!---###END_TOPICS_HERE###--->
+
+***
+
+***
 
 ***
 
 Component Types:
 * analog_io
 * digital_io
-* accelerometer
-* accessory
-* (endpoint)
-* itb
-* range
-* sonar
 
 More Complicated Topics:
-* Joints (Arms)
-* Joints (Head)
 * Robot (Enabled) State
 
 Additional (non /robot/) Topics:
@@ -499,4 +501,3 @@ Non-Hardware Component Topics:
 * Collision
 * Diagnostics
 * Robustcontrollers
-* (tf)
