@@ -1,4 +1,4 @@
-# display and image to Baxter's head
+# Display an image to Baxter's head
 ## Summary
 Use xdisplay_image to display an image to Baxter's head display.
 
