@@ -1,12 +1,14 @@
-These steps describe the setup of a brand new Baxter Research Robot and any purchased accessories.
+These steps describe the setup of a Baxter Research Robot and any purchased accessories.
 
 ## Pre-requisites
 
-* 1 Baxter Robot 
-* 1 Baxter pedestal (if using)
-* 2 Baxter end effectors (if using)
-* 1 Allen wrench for gripper installation (provided in gripper kit)
+* 1 Baxter Research Robot (SKU 30679)
 * 1 Adjustable wrench
+* Optional hardware:
+   * Parallel Gripper Kit (EPG) (SKU 19436)
+   * Vacuum Gripper Kit (VG) (SKU 24001)
+   * Mobile pedestal (SKU 16212)
+   * 1 Allen wrench for gripper installation (provided)
 
 ## Outcome of this step
 
@@ -21,9 +23,9 @@ These steps describe the setup of a brand new Baxter Research Robot and any purc
    * Instructions for the linear electric gripper may be found <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/ParallelGripperInstallationGuide.pdf" target="_blank">here</a>.
    * Instructions for the vacuum gripper may be found <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/VacuumGripperInstallationGuide.pdf" target="_blank">here</a>.
 * Connect power to Baxter.  
-* Turn Baxter on by pressing the green power button on the back panel.
+* Turn Baxter on by pressing the power button on the back panel.
 
-Note that some of the product collateral is geared towards the Baxter Standard Robot and refers to software modules not provided in the Baxter Research Robot.  We will update the product collateral over time.
+Note that some of the product documentation is geared towards the Baxter Standard Robot and refers to software modules not provided in the Baxter Research Robot.  
 
 ## Next Steps
 
