@@ -5,6 +5,7 @@ This page serves as a lookup reference for all the hardware and functionality on
 The organization of this page is by general functionality, then by component, and finally, descriptions of individual ROS Topics and Message Types corresponding to each feature or control of a component.
 
 * [Robot Description (URDF)] (#Robot Description (URDF\))
+* [Enabling the Robot] (#Enable Robot)
 * [Joints](#Joints)
     * [Arm Joints](#Arm Joints)
     * [Head Joints](#Head Joints)
@@ -16,8 +17,8 @@ The organization of this page is by general functionality, then by component, an
     * [Navigators](#Navigators)
     * [Cuff Buttons](#Cuff Buttons)
     * [Lights](#Lights)
-        * [Lights](#LEDs)
-        * [Lights](#Workspace Lights)
+        * [LEDs](#LEDs)
+        * [Lighting](#Workspace Lights)
     * [Digital IO](#Digital IO)
     * [Analog IO](#Analog IO)
 * [Cameras](#Cameras)
