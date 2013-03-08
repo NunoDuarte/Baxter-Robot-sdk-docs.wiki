@@ -80,13 +80,8 @@ There are currently two modes for controlling the arms: Position Mode and Veloci
 
 For more information on joint control, see the [[Joint Pose Example]].  
 
-### Joint Control Mode
+#### Joint Control Mode
 Each arm can be in independent control modes by publishing the desired control mode to the topic for the appropriate arm.
-
-_Switching Modes_  
-`/robot/limb/<side>/joint_command_mode` [`baxter_msgs/JointCommandMode`]  
-+   Publish a `JointCommandMode` message to the `joint_command_mode` topic for a given arm to set the arm into the desired control mode.
-+   Constants for each mode are defined in the `JointCommandMode` message type.
 
 #### Position Mode
 The first is Position Mode, in which users publish target joint angles for given joints and the internal controller drives the arm to the published angles.
@@ -94,6 +89,11 @@ The first is Position Mode, in which users publish target joint angles for given
 #### Velocity Mode
 _**Warning:** Advanced Control Mode._  
 In Velocity Control Mode, users publish velocities for given joints and the joints will move at the specified velocity.
+
+_Switching Modes_  
+`/robot/limb/<side>/joint_command_mode` [`baxter_msgs/JointCommandMode`]  
++   Publish a `JointCommandMode` message to the `joint_command_mode` topic for a given arm to set the arm into the desired control mode.
++   Constants for each mode are defined in the `JointCommandMode` message type.
 
 
 <span id="Head Joints">&nbsp;</span>
@@ -106,7 +106,9 @@ The head state topic will give you the current `pan` angle (side-to-side) of the
 
 _Head State_  
 `/robot/head/head_state` [`MotorControlMsgs/HeadState`]  
-&nbsp;&nbsp;
++   `pan` field gives you the current angle (radians) of the head.  0 is forward, `-pi` to Baxter's right, and `+pi` to Baxter's left.
++   `isPanning` and `isNodding` are boolean fields that will switch to True while the robot is executing a command.  _Note: The `isPanning` field is initialized to True upon startup and will update thereafter._
+
 
 _Head (Joint) State_  
 `/robot/joint_states` [`sensor_msgs/JointState`]  
@@ -117,6 +119,7 @@ _Pan Head_
 `/robot/head/command_head_pan` [`MotorControlMsgs/HeadPanCommand`]
 +   `target` sets the target angle.  0.0 is straight ahead.
 +   `speed` is an integer from [0-100], 100 = max speed.
++   Setting an angle in the command_head_pan topic does not gurantee the head will get to that position.  There is a small deband around the reference angle around the order of +/- 0.12 radians.
 
 _Nod Head_  
 `/robot/head/command_head_nod` [`std_msgs/Bool`]
@@ -133,10 +136,6 @@ Example:
     $ rostopic pub /robot/head/command_head_nod std_msgs/Bool True
 ```
 
-Notes:  
--   Upon first startup, head_state seems to incorrectly report 'isPanning: True'.  After the first command_head_pan message though, it sets it properly.
--   The command_head_pan topic doesn't seem to get the head all the way to the target angle.  Checking the head_state topic usually shows it falls short by as much as +/- 0.12 radians.  It falls short on the side you started moving from.
--   `pan: 0.0` is straight ahead.
 
 - - -
 - - -
@@ -178,7 +177,8 @@ Mounted in a ring around the head are 12 sonar distance sensors.  There is also 
 `head_sonar`  
 
 #### Read Sonar 3D Distances (Point Cloud)
-The sonar range measurements are published as a set of 3D coordinate points in space around Baxter, called a PointCloud.  This gives a "mapping" of detections in the workspace and is well-suited for occupancy-oriented reasoning in the robot's world.  
+The sonar range measurements are published as a set of 3D coordinate points in space around Baxter, called a PointCloud.  This gives a "mapping" of detections in the workspace and is well-suited for occupancy-oriented reasoning in the robot's world.
+
 _Read Sonar Point Cloud_  
 `/robot/sonar/head_sonar/state` [`sensor_msgs/PointCloud`]
 +   The PointCloud message takes all the individual sonar range measurements and instead, uses the known locations of the sonar sensors on the robot, to map the readings into 'points' in 3D space that mark the location of detected objects.
@@ -306,8 +306,38 @@ _Read Current Light Levels_
 
 <span id="Sonar LED Indicators">&nbsp;</span>
 ## Sonar LED Indicators
+The yellow LEDs surrounding each sonar sensor on the head default to automatically being turned on or off when something enters/leaves the respective sensor's range.  This behavior can be overridden by publishing on the control topic below.  The published value should be the bit-wise OR of the desired mode and state for the 12 individual LEDs.  The three modes are: Normal (sensor-based) operation, Off, or On.  See the definitions below.  **Note:** Make sure you constantly publish the values or the LEDs will timeout and revert to Normal operation.
+
+```
+    # Mode
+    DEFAULT_BEHAVIOR = 0x0000;
+    OVERRIDE_ENABLE  = 0x8000;
+    # States
+    ALL_LIGHTS_OFF   = 0x8000;
+    ALL_LIGHTS_ON    = 0x0fff;
+    LED_0_ON     0x0001
+    LED_1_ON     0x0002
+    LED_2_ON     0x0004
+    LED_3_ON     0x0008
+    LED_4_ON     0x0010
+    LED_5_ON     0x0020
+    LED_6_ON     0x0040
+    LED_7_ON     0x0080
+    LED_8_ON     0x0100
+    LED_9_ON     0x0200
+    LED_10_ON    0x0400
+    LED_11_ON    0x0800
+    LED_ALL_ON   0x8FFF
+    LED_ALL_OFF  0x8000
+    LED_ENABLE   0x8000
+    LED_DISABLE  0
+```
+
 _Control Lights_  
 `/robot/sonar/set_lights` [`std_msgs/UInt16`]
++   Set bit 15 to enable overrides, bits 0..11 to control individual channel LEDs.
++   If bit 15 is zero, LEDs are controlled locally by Sonar.
++   To use these flags, OR the OVERRIDE_ENABLE flag with the desired x_ON flags.
 
 _State of Lights_  
 `/robot/sonar/head_sonar/lights/state` [`std_msgs/UInt16`]
