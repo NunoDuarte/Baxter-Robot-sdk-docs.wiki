@@ -158,7 +158,7 @@ _Read Linear Acceleration_
 
 
 <span id="IR Range">&nbsp;</span>
-IR Range
+## IR Range
 There are two IR Range sensors on each hand.  The sensor data is published on the tf frame `<side>_hand_range`, and points down the +x axis, as is convention for [rviz](http://ros.org/wiki/rviz/DisplayTypes/Range).
 
 **Component IDs:**
@@ -171,7 +171,7 @@ _Read Range Sensor Measurements_
 
 
 <span id="Sonar">&nbsp;</span>
-Sonar
+## Sonar
 Mounted in a ring around the head are 12 sonar distance sensors.  There is also a yellow LED around each sensor that, by default, triggers when the corresponding sensor measures a distance below its threshold.  For more information on controlling the lights on Baxter's head, see the [Lights](#Lights) section.
 
 **Component IDs:**  
