@@ -1,8 +1,9 @@
 Welcome to the Rethink Robotics Research SDK wiki!
 
-* [[Baxter Overview]]
-* [[Baxter Research SDK]]
-* [[System Requirements]]
+* [[Overview|Baxter Overview]]
+   * [[Baxter Overview]]
+   * [[Baxter Research SDK]]
+   * [[System Requirements]]
 * [[Getting Started]]
    * [[Installing the Baxter Research Robot and its accessories|Baxter Research Robot Hardware Installation Guide]]
    * [[Setting up your development workstation|Development Workstation Setup Instructions]]
@@ -10,10 +11,10 @@ Welcome to the Rethink Robotics Research SDK wiki!
    * [[Setting up Github]]
    * [[Installing the Research SDK]]
    * [[Running Example RSDK Programs]]
+* [[API Reference|API - Reference - Topics-and-Services]]
 * [[Examples|Example Programs]]
 * [[Tools]]
-* [[API Reference|API - Reference - Topics-and-Services]]
 * [[Support]]
-* [[FAQ]]
-* [[How To's|HowTo - Main]]
+   * [[How To's|HowTo - Main]]
+   * [[FAQ]]
 
