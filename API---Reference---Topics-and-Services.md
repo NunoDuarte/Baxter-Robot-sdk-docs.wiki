@@ -516,21 +516,3 @@ For information on displaying images to Baxter's LCD screen, see the [[Display I
 ***
 
 ***
-
-***
-
-Component Types:
-* analog_io
-* digital_io
-
-More Complicated Topics:
-* Robot (Enabled) State
-
-Additional (non /robot/) Topics:
-* Cameras
-* xdisplay
-
-Non-Hardware Component Topics:
-* Collision
-* Diagnostics
-* Robustcontrollers
