@@ -1,8 +1,7 @@
 # ROS Topic API Reference
 ## Summary
-The main interface to Baxter is through ROS topics and services.  The various topics and message types are listed here by function.  Try using Ctrl+F (command+F) to find interfaces for specific components.
+The main interface to Baxter is through ROS topics and services.  The various topics and message types are listed here by function.
 
-Functionality:
 * <a href="#Joints">Joints</a>
     * <a href="#Arm Joints">Arm Joints</a>
     * <a href="#Head Joints">Head Joints</a>
@@ -21,6 +20,7 @@ Functionality:
 * <a href="#Cameras">Cameras</a>
 * <a href="#End-Effectors">End-Effectors</a>
 
+_Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.  
 ***
 ## Overview
 This page serves as a lookup reference for all the hardware and functionality on the Baxter Research SDK robot. Here you will find the core information needed to interface with Baxter, often in the form of a ROS Topic and Message Type.  
