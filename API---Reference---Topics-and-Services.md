@@ -4,67 +4,87 @@ This page serves as a lookup reference for all the hardware and functionality on
 
 The organization of this page is by general functionality, then by component, and finally, descriptions of individual ROS Topics and Message Types corresponding to each feature or control of a component.
 
-* <a href="#Joints">Joints</a>
-    * <a href="#Arm Joints">Arm Joints</a>
-    * <a href="#Head Joints">Head Joints</a>
-* <a href="#Sensors">Sensors</a>
-    * <a href="#Accelerometers">Accelerometers</a>
-    * <a href="#IR Range">IR Range</a>
-    * <a href="#Sonar">Sonar</a>
-* <a href="#Inputs and Outputs">Inputs and Outputs</a>
-    * <a href="#Navigators">Navigators</a>
-    * <a href="#Cuff Buttons">Cuff Buttons</a>
-    * <a href="#Lights">Lights</a>
-        * <a href="#Lights">LEDs</a>
-        * <a href="#Lights">Workspace Lights</a>
-    * <a href="#Digital IO">Digital IO</a>
-    * <a href="#Analog IO">Analog IO</a>
-* <a href="#Cameras">Cameras</a>
-* <a href="#End-Effectors">End-Effectors</a>
+* [Robot Description (URDF)] (#Robot Description (URDF\))
+* [Joints](#Joints)
+    * [Arm Joints](#Arm Joints)
+    * [Head Joints](#Head Joints)
+* [Sensors](#Sensors)
+    * [Accelerometers](#Accelerometers)
+    * [IR Range](#IR Range)
+    * [Sonar](#Sonar)
+* [Inputs and Outputs](#Inputs and Outputs)
+    * [Navigators](#Navigators)
+    * [Cuff Buttons](#Cuff Buttons)
+    * [Lights](#Lights)
+        * [Lights](#LEDs)
+        * [Lights](#Workspace Lights)
+    * [Digital IO](#Digital IO)
+    * [Analog IO](#Analog IO)
+* [Cameras](#Cameras)
+* [End-Effectors](#End-Effectors)
 
 _Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.  
 ***
-## Overview
 
-## Robot Description
+<span id="Robot Description (URDF)">&nbsp;</span>
+## Robot Description (URDF)
 Baxter automatically builds an appropriate URDF (Unified Robot Description Format) on boot and loads it onto the ROS Parameter Server, under the ROS parameter name `/robot_description`.  From here, it is accessible by rviz, tf and other ROS utilities that use the URDF.  If you want to grab a copy of the actual URDF xml file yourself, see the [[How To's|HowTo - Main]].
+*   [[Robot Description|HowTo - Main]]
 
-<h2 id="Joints">Joints</h2>
+<span id="Joints">&nbsp;</span>
+- - -
+# Joints
+- - -
+All joint states for both arms and the head are rolled up into one topic:
 
-<h2 id="Arm Joints">Arm Joints</h2>
-All joint states for both arms are rolled up into one topic:
-
-/robot/joint_states [sensor_msgs/JointState]
+`/robot/joint_states` [`sensor_msgs/JointState`]
 
 where units of the position of the joint are in (rad or m), the velocity of the joint are in (rad/s or m/s) and  the effort that is applied in the joint is in (Nm or N).
 
 For more information on joint control, see the [[Joint Pose Example]].  
-#### Arm Joint States
+* [Arm Joints](#Arm Joints)
+* [Head Joints](#Head Joints)  
+
+<span id="Arm Joints">&nbsp;</span>
+## Arm Joints  
+
+**Component IDs:**
+`left_e0`, `left_e1`, `left_s0`, `left_s1`, `left_w0`, `left_w1`, `left_w2`, `right_e0`, `right_e1`, `right_s0`, `right_s1`, `right_w0`, `right_w1`, `right_w2`  
+
+### Arm Joint States
+`/robot/joint_states` [`sensor_msgs/JointState`]
++   `name[i]`: '\<component\_id\>' of `i`-th joint in message value arrays.
++   `position[i]`: position of joint `i` rad
++   `velocity[i]`: velocity of joint `i` in rad/s
++   `effort[i]`: effort applied in joint `i` in Nm
 
 ### Arm Joint Control
 There are currently two modes for controlling the arms: Position Mode and Velocity Mode.
+
+For more information on joint control, see the [[Joint Pose Example]].  
 
 #### Position Mode
 The first is Position Mode, in which users publish target joint angles for given joints and the internal controller drives the arm to the published angles.
 
 #### Velocity Mode
-_**DANGER:** Advanced Control Mode._  
+_**Warning:** Advanced Control Mode._  
 In Velocity Control Mode, users publish velocities for given joints and the joints will move at the specified velocity.
 
-### General Notes
-Switching Modes  
-*   You will need to publish on /robot/limb/left/joint_command_mode to switch between control modes, where message type is [baxter_msgs/JointCommandMode].
+### _Switching Modes_
+You will need to publish on `/robot/limb/left/joint_command_mode` to switch between control modes, where message type is [`baxter_msgs/JointCommandMode`].
 
 
-
+<span id="Head Joints">&nbsp;</span>
 <h2 id="Head Joints">Head Joints</h2>
-[[TODO: THESE NEED TO BE UPDATED]]
 #### Head Position and State
 The head state topic will give you the current `pan` angle (side-to-side) of the head and report boolean status flags if the robot is currently moving its head or nodding.  _Note: Flags may not report 'true' values until after the first respective movement command is sent._  
 
+**Component IDs:**
+`head_nod`, `head_pan` 
+
 _Head State_  
 `/robot/head/head_state` [`MotorControlMsgs/HeadState`]  
-+   _**TODO**_ fill in 
+&nbsp;&nbsp;
 
 _Head (Joint) State_  
 `/robot/joint_states` [`sensor_msgs/JointState`]  
@@ -81,13 +101,13 @@ _Nod Head_
 +   Send True to nod!
 
   
-Examples:  
+Example:  
 ```bash
-    Check head position/state:  
+    # Check head position/state:  
     $ rostopic echo /robot/head/head_state
-    Move (pan) head side-to-side:  
+    # Move (pan) head side-to-side:  
     $ rostopic pub /robot/head/command_head_pan MotorControlMsgs/HeadPanCommand -- 0.0 100
-Make head nod up-down:  
+    # Make head nod up-down:  
     $ rostopic pub /robot/head/command_head_nod std_msgs/Bool True
 ```
 
@@ -96,10 +116,14 @@ Notes:
 -   The command_head_pan topic doesn't seem to get the head all the way to the target angle.  Checking the head_state topic usually shows it falls short by as much as +/- 0.12 radians.  It falls short on the side you started moving from.
 -   `pan: 0.0` is straight ahead.
 
+- - -
+- - -
+<span id="Sensors">&nbsp;</span>
+# Sensors
+---
 
-<h2 id="Sensors">Sensors</h2>
-
-<h2 id="Accelerometers">Accelerometers</h2>
+<span id="Accelerometers">&nbsp;</span>
+## Accelerometers
 Each hand has a 3-axis accelerometer located inside the cuff, in the same plane as the gripper electrical connection header.  The positive z-axis points back 'up' the arm (towards the previous wrist joint, w0).  The positive x-axis points towards the camera, and the y-axis points towards the cuff buttons, using standard [Right-Hand-Rule](http://en.wikipedia.org/wiki/Right-hand_rule) notation.
 
 **Component IDs:**
@@ -111,10 +135,11 @@ _Read Linear Acceleration_
 +   Note: `linear_acceleration` is currently the only valid data in the message.  The sensor_msgs/Imu ROS message type is used for the sake of compatibility and standardization.
 
 
+<span id="Robot">&nbsp;</span>
 <h2 id="IR Range">IR Range</h2>
 There are two IR Range sensors on each hand.  The sensor data is published on the tf frame `<side>_hand_range`, and points down the +x axis, as is convention for [rviz](http://ros.org/wiki/rviz/DisplayTypes/Range).
 
-**Component IDs**
+**Component IDs:**
 `left_hand_range`, `right_hand_range`
 
 _Read Range Sensor Measurements_  
@@ -123,10 +148,11 @@ _Read Range Sensor Measurements_
 +   When the sensor goes beyond its max range, the invalid value of 65.5350036621(m) is published instead.  Users should check for valid measurements using the `min_range` and `max_range` fields.
 
 
+<span id="Robot">&nbsp;</span>
 <h2 id="Sonar">Sonar</h2>
 Mounted in a ring around the head are 12 sonar distance sensors.  There is also a yellow LED around each sensor that, by default, triggers when the corresponding sensor measures a distance below its threshold.  For more information on controlling the lights on Baxter's head, see the [Lights](#Lights) section.
 
-**Component IDs**  
+**Component IDs:**  
 `head_sonar`  
 
 #### Read Sonar 3D Distances (Point Cloud)
@@ -143,8 +169,10 @@ _Read Sonar Point Cloud_
     +   The array with the name `Distance` lists the original range measurement from that sensor.
 
 
+<span id="Inputs and Outputs">&nbsp;</span>
 <h2 id="Inputs and Outputs">Inputs and Outputs</h2>
 
+<span id="Navigators">&nbsp;</span>
 <h2 id="Navigators">Navigators</h2>
 There are four Navigators on Baxter's body: two on each side of the torso and one on each arm.  Each Navigator is comprised of three push buttons, one of which is also an indexing scroll wheel, and two sets of blue LED lights.
 
@@ -182,6 +210,7 @@ _Check State of LEDs_
 +   The `state` field will give you the current setting of the LED, ON(1) or OFF(0).
 
 
+<span id="Shoulder Buttons">&nbsp;</span>
 <h2 id="Shoulder Buttons">Shoulder Buttons</h2>
 There are two shoulder buttons on the back of the torso, one on each side.  The state of each button is published in a DigitalIOState message under its own topic (DigitalIOState constants: PRESSED==1, UNPRESSED==0).
 
@@ -193,6 +222,7 @@ _Read Button Pressed_
 +   The integer field `state` will read PRESSED (1) when the button is pressed down, and UNPRESSED (0) otherwise.
 
 
+<span id="Cuff Buttons">&nbsp;</span>
 <h2 id="Cuff Buttons">Cuff Buttons</h2>
 There are two buttons and one touch sensor in the cuff of each hand.  The state of each button is published in a DigitalIOState message under its own topic (DigitalIOState constants: PRESSED==1, UNPRESSED==0).
 
@@ -223,6 +253,7 @@ _Read Grasp Button Pressed_
 +   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
 
 
+<span id="Lights">&nbsp;</span>
 <h2 id="Lights">Lights</h2>
 
     * LEDs
@@ -298,6 +329,7 @@ _State of Lights_
 +   _**TODO**_
 
 
+<span id="Robot">&nbsp;</span>
 <h2 id="Digital IO">Digital IO</h2>
 ---
 `/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]
@@ -351,6 +383,7 @@ _Pneumatic_
 +   _**TODODescription**_
 
 
+<span id="Robot">&nbsp;</span>
 <h2 id="Analog IO">Analog IO</h2>
 ---
 _(Analog) Input State_  
@@ -397,6 +430,7 @@ _Analog Stamped State_
 `/robot/analog_io/torso_fan/state` [`MotorControlMsgs/AnalogIOState`]  
 
 
+<span id="Robot">&nbsp;</span>
 <h2 id="Cameras">Cameras</h2>
 [[TODO: THESE NEED TO BE UPDATED]]
 **Component IDs:**
@@ -409,6 +443,7 @@ _Camera Intrinsics_
  * `/cameras/0` [`sensor_msgs/Image`] 1 publisher
 
 
+<span id="Robot">&nbsp;</span>
 <h2 id="End-Effectors">End-Effectors</h2>
 For more information on using the grippers, see the [[Gripper Example Program|Gripper Example]].  
 [[TODO: THESE NEED TO BE UPDATED]]
