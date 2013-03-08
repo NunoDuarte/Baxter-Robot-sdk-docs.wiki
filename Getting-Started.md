@@ -4,5 +4,5 @@ Follow these steps to unpack your Baxter Research Robot, setup your Development 
 * [[Setting up your development workstation|Development Workstation Setup Instructions]]
 * [[Connecting and testing the Development Workstation]]
 * [[Setting up Github]]
-* [[Installing the Rethink Robotics Research SDK]]
+* [[Installing the Research SDK]]
 * [[Running example RSDK programs]]
