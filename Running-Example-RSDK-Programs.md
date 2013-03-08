@@ -6,7 +6,7 @@
 * The developer workstation has been connected to Baxter and connectivity has been validated - instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Connecting-and-Testing-the-Development-Workstation" target="_blank">here</a>.
 * You have received your Github credentials from Rethink Robotics. This is available when the Baxter Research Robot is delivered.
 * You have set up your Developer Workstation to access Github. Instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Setting-up-github" target="_blank">here</a>.
-* You have installed the Rethink RSDK. Instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Installing-the-Rethink-Robotics-Research-SDK" target="_blank">here</a>.
+* You have installed the RSDK. Instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Installing-the-Research-SDK" target="_blank">here</a>.
 
 ## Outcome of this step
 
