@@ -1,6 +1,6 @@
 # ROS Topic API Reference
 ## Overview
-This page serves as a lookup reference for all the hardware and functionality on the Baxter Research SDK robot. The main interface of the Baxter RSDK is via ROS Topics and Services, which you will find listed and described below along with other core inforamation needed to interface with Baxter.
+This page serves as a lookup reference for all the hardware and functionality on the Baxter Research SDK robot. The main interface of the Baxter RSDK is via ROS Topics and Services, which you will find listed and described below along with other core information needed to interface with Baxter.
 
 The organization of this page is by general functionality, then by component, and finally, descriptions of individual ROS Topics and Message Types corresponding to each feature or control of a component.
 
@@ -35,11 +35,12 @@ Baxter automatically builds an appropriate URDF (Unified Robot Description Forma
 
 <span id="Enable Robot">&nbsp;</span>
 ## Enable Robot
-Be sure that you 'Enable' the robot before attempting to control any of the motors.  The easiest method for controlling the robot is to use the `enable_robot.py` ros executable found in the following example.
+Be sure that you 'Enable' the robot before attempting to control any of the motors.  The easiest method for controlling the robot is to use the `enable_robot.py` ROS executable found in the following example.
 *   [[Enable Robot Example]]
 
 
 <span id="Joints">&nbsp;</span>
+- - -
 - - -
 # Joints
 - - -
@@ -95,7 +96,7 @@ In Velocity Control Mode, users publish velocities for given joints and the join
 
 
 <span id="Head Joints">&nbsp;</span>
-<h2 id="Head Joints">Head Joints</h2>
+## Head Joints
 #### Head Position and State
 The head state topic will give you the current `pan` angle (side-to-side) of the head and report boolean status flags if the robot is currently moving its head or nodding.  _Note: Flags may not report 'true' values until after the first respective movement command is sent._  
 
@@ -155,8 +156,8 @@ _Read Linear Acceleration_
 +   Note: `linear_acceleration` is currently the only valid data in the message.  The sensor_msgs/Imu ROS message type is used for the sake of compatibility and standardization.
 
 
-<span id="Robot">&nbsp;</span>
-<h2 id="IR Range">IR Range</h2>
+<span id="IR Range">&nbsp;</span>
+IR Range
 There are two IR Range sensors on each hand.  The sensor data is published on the tf frame `<side>_hand_range`, and points down the +x axis, as is convention for [rviz](http://ros.org/wiki/rviz/DisplayTypes/Range).
 
 **Component IDs:**
@@ -168,8 +169,8 @@ _Read Range Sensor Measurements_
 +   When the sensor goes beyond its max range, the invalid value of 65.5350036621(m) is published instead.  Users should check for valid measurements using the `min_range` and `max_range` fields.
 
 
-<span id="Robot">&nbsp;</span>
-<h2 id="Sonar">Sonar</h2>
+<span id="Sonar">&nbsp;</span>
+Sonar
 Mounted in a ring around the head are 12 sonar distance sensors.  There is also a yellow LED around each sensor that, by default, triggers when the corresponding sensor measures a distance below its threshold.  For more information on controlling the lights on Baxter's head, see the [Lights](#Lights) section.
 
 **Component IDs:**  
