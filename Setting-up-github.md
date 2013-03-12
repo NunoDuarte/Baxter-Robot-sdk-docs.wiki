@@ -39,4 +39,4 @@
 
 ## Next Steps
 
-[[Installing the Rethink Robotics Research SDK]]
+[[Installing the Research SDK]]
