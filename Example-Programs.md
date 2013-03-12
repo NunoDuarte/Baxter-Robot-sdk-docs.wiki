@@ -1,5 +1,7 @@
 The following Baxter Example programs can be run from the development workstation.
 
+[[Enable Robot Example]]
+
 [[Joint Pose Example]]
 
 [[Gripper Example]]
@@ -12,4 +14,4 @@ The following Baxter Example programs can be run from the development workstatio
 
 [[View Cameras Example|image_view]]
 
-[[Enable Robot Example]]
+
