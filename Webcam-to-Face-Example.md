@@ -8,6 +8,7 @@ To get the webcam image as a ROS sensor_msgs/Image, use a library called gscam f
 To just get it to run:
 ```bash
     $ ./init.sh baxter.local
+    $ export ROS_HOSTNAME=`hostname`
     $ roscd gscam
     $ cd bin
     $ ls /dev/video*
