@@ -17,5 +17,5 @@ To just get it to run:
     $ rosrun gscam gscam /gscam/image_raw:=/sdk/xdisplay
 ```
 
-Explanation:  
+**Explanation:**  
 The steps are, from an init'd environment, cd to the new package, figure out what webcams are connected and setup your configuration appropriately, then start the streamer with a topic remapping from the standard topic it publishes webcam images on to the receiving xdisplay topic for Baxter's screen.
