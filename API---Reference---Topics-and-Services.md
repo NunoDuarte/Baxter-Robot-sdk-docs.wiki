@@ -375,7 +375,7 @@ _Read Digital Input State_
 +   `isInputOnly`: field tells you if the component is an input (sensor) only, and cannot output (not a light, actuator, nor indicator).
 
 _Control Digital Output_  
-`/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]
+`/sdk/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]
 +   name: `<component_id>`
 +   value: {True, False}
     
