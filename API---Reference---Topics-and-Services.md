@@ -91,7 +91,7 @@ _**Warning:** Advanced Control Mode._
 In Velocity Control Mode, users publish velocities for given joints and the joints will move at the specified velocity.
 
 _Switching Modes_  
-`/robot/limb/<side>/joint_command_mode` [\[\[`baxter_msgs/JointCommandMode`\]][baxter_msgs-JointCommandMode]  
+`/robot/limb/<side>/joint_command_mode` [\[`baxter_msgs/JointCommandMode`\]][baxter_msgs-JointCommandMode]  
 +   Publish a `JointCommandMode` message to the `joint_command_mode` topic for a given arm to set the arm into the desired control mode.
 +   Constants for each mode are defined in the `JointCommandMode` message type.
 
@@ -523,7 +523,7 @@ For information on displaying images to Baxter's LCD screen, see the [[Display I
 [baxter_msgs-AnalogOutputCommand]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1AnalogOutputCommand.html>
 [baxter_msgs-AssemblyState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1AssemblyState.html>
 [baxter_msgs-CalibrateArmEnable]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1CalibrateArmEnable.html>
-[baxter_msgs-igitalIOState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1DigitalIOState.html>
+[baxter_msgs-DigitalIOState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1DigitalIOState.html>
 [baxter_msgs-DigitalIOStates]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1DigitalIOStates.html>
 [baxter_msgs-DigitalOutputCommand]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1DigitalOutputCommand.html>
 [baxter_msgs-GripperCommand]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1GripperCommand.html>
