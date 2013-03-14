@@ -91,7 +91,7 @@ _**Warning:** Advanced Control Mode._
 In Velocity Control Mode, users publish velocities for given joints and the joints will move at the specified velocity.
 
 _Switching Modes_  
-`/robot/limb/<side>/joint_command_mode` [`baxter_msgs/JointCommandMode`]  
+`/robot/limb/<side>/joint_command_mode` [`baxter_msgs/JointCommandMode`](api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointCommandMode.html)  
 +   Publish a `JointCommandMode` message to the `joint_command_mode` topic for a given arm to set the arm into the desired control mode.
 +   Constants for each mode are defined in the `JointCommandMode` message type.
 
