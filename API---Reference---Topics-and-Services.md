@@ -47,7 +47,7 @@ Be sure that you 'Enable' the robot before attempting to control any of the moto
 - - -
 All joint states for both arms and the head are rolled up into one topic:
 
-`/robot/joint_states` [`sensor_msgs/JointState`]
+`/robot/joint_states` [\[`sensor_msgs/JointState`\]][sensor_msgs-JointState]
 
 where units of the position of the joint are in (rad or m), the velocity of the joint are in (rad/s or m/s) and  the effort that is applied in the joint is in (Nm or N).
 
@@ -62,7 +62,7 @@ For more information on joint control, see the [[Joint Pose Example]].
 `left_e0`, `left_e1`, `left_s0`, `left_s1`, `left_w0`, `left_w1`, `left_w2`, `right_e0`, `right_e1`, `right_s0`, `right_s1`, `right_w0`, `right_w1`, `right_w2`  
 
 ### Arm Joint States
-`/robot/joint_states` [`sensor_msgs/JointState`]
+`/robot/joint_states` [\[`sensor_msgs/JointState`\]][sensor_msgs-JointState]
 +   `name[i]`: '\<component\_id\>' of `i`-th joint in message value arrays.
 +   `position[i]`: position of joint `i` rad
 +   `velocity[i]`: velocity of joint `i` in rad/s
@@ -71,7 +71,7 @@ For more information on joint control, see the [[Joint Pose Example]].
 Joint states are published by the `robot_state_publisher` and are updated with information from the sensors for every cycle.
 
 _Set Joint State Publishing Rate_  
-`/robot/joint_state_publish_rate` [`std_msgs/UInt16`]  
+`/robot/joint_state_publish_rate` [\[`std_msgs/UInt16`\]][std_msgs-UInt16]  
 +   The rate at which the joints are published can be controlled by publishing a frequency on this topic.
 &nbsp;&nbsp;
 
@@ -91,7 +91,7 @@ _**Warning:** Advanced Control Mode._
 In Velocity Control Mode, users publish velocities for given joints and the joints will move at the specified velocity.
 
 _Switching Modes_  
-`/robot/limb/<side>/joint_command_mode` [`baxter_msgs/JointCommandMode`]  
+`/robot/limb/<side>/joint_command_mode` [\[`baxter_msgs/JointCommandMode`\]][baxter_msgs-JointCommandMode]  
 +   Publish a `JointCommandMode` message to the `joint_command_mode` topic for a given arm to set the arm into the desired control mode.
 +   Constants for each mode are defined in the `JointCommandMode` message type.
 
@@ -105,24 +105,24 @@ The head state topic will give you the current `pan` angle (side-to-side) of the
 `head_nod`, `head_pan` 
 
 _Head State_  
-`/sdk/robot/head/head_state` [`baxter_msgs/HeadState`]  
+`/sdk/robot/head/head_state` [\[`baxter_msgs/HeadState`\]][baxter_msgs-HeadState]  
 +   `pan` field gives you the current angle (radians) of the head.  0 is forward, `-pi` to Baxter's right, and `+pi` to Baxter's left.
 +   `isPanning` and `isNodding` are boolean fields that will switch to True while the robot is executing a command.  _Note: The `isPanning` field is initialized to True upon startup and will update thereafter._
 
 
 _Head (Joint) State_  
-`/robot/joint_states` [`sensor_msgs/JointState`]  
+`/robot/joint_states` [\[`sensor_msgs/JointState`\]][sensor_msgs-JointState]  
 +   The position of the head may also be determined from the `joint_state` message.  _Note: The 'nod' joint will never update, as it is only a binary state._  
 
 #### Head Movement Control
 _Pan Head_  
-`/sdk/robot/head/command_head_pan` [`baxter_msgs/HeadPanCommand`]
+`/sdk/robot/head/command_head_pan` [\[`baxter_msgs/HeadPanCommand`\]][baxter_msgs-HeadPanCommand]  
 +   `target` sets the target angle.  0.0 is straight ahead.
 +   `speed` is an integer from [0-100], 100 = max speed.
 +   Setting an angle in the command_head_pan topic does not gurantee the head will get to that position.  There is a small deband around the reference angle around the order of +/- 0.12 radians.
 
 _Nod Head_  
-`/robot/head/command_head_nod` [`std_msgs/Bool`]
+`/robot/head/command_head_nod` [\[`std_msgs/Bool`\]][std_msgs-Bool]
 +   Send True to nod!
 
   
@@ -151,7 +151,7 @@ Each hand has a 3-axis accelerometer located inside the cuff, in the same plane 
 `left_accelerometer`, `right_accelerometer`  
 
 _Read Linear Acceleration_  
-`/robot/accelerometer/<component_id>/state` [`sensor_msgs/Imu`]
+`/robot/accelerometer/<component_id>/state` [\[`sensor_msgs/Imu`\]][sensor_msgs-Imu]
 +   Acceleration values (in m/s^2) are published under `linear_acceleration` for the x, y, and z axes.  The force of gravity is NOT compensated for.
 +   Note: `linear_acceleration` is currently the only valid data in the message.  The sensor_msgs/Imu ROS message type is used for the sake of compatibility and standardization.
 
@@ -164,7 +164,7 @@ There are two IR Range sensors on each hand.  The sensor data is published on th
 `left_hand_range`, `right_hand_range`
 
 _Read Range Sensor Measurements_  
-`/robot/range/<component_id>` [`sensor_msgs/Range`]
+`/robot/range/<component_id>` [\[`sensor_msgs/Range`\]][sensor_msgs-Range]
 +   Range is published in meters in the `range` field.
 +   When the sensor goes beyond its max range, the invalid value of 65.5350036621(m) is published instead.  Users should check for valid measurements using the `min_range` and `max_range` fields.
 
@@ -180,7 +180,7 @@ Mounted in a ring around the head are 12 sonar distance sensors.  There is also 
 The sonar range measurements are published as a set of 3D coordinate points in space around Baxter, called a PointCloud.  This gives a "mapping" of detections in the workspace and is well-suited for occupancy-oriented reasoning in the robot's world.
 
 _Read Sonar Point Cloud_  
-`/robot/sonar/head_sonar/state` [`sensor_msgs/PointCloud`]
+`/robot/sonar/head_sonar/state` [\[`sensor_msgs/PointCloud`\]][sensor_msgs-PointCloud]
 +   The PointCloud message takes all the individual sonar range measurements and instead, uses the known locations of the sonar sensors on the robot, to map the readings into 'points' in 3D space that mark the location of detected objects.
 +   The points for all incoming, valid, current readings are collected each time and published as an array in the PointCloud message.
     -   Note: the result of this is that each published message contains measurements for only a subset of the sensors, not readings for all 12 sensors every time.
@@ -207,14 +207,14 @@ There are four Navigators on Baxter's body: two on each side of the torso and on
 <span id="Navigator Buttons">&nbsp;</span>
 #### Navigator Input Buttons
 _Read Button States_  
-`/sdk/robot/itb/<component_id>/state` [`baxter_msgs/ITB`]
+`/sdk/robot/itb/<component_id>/state` [\[`baxter_msgs/ITB`\]][baxter_msgs-ITB]  
 +   The states of the three push buttons are the first three values in the boolean `buttons[]` array.  A value of 'True' indicates the button is currently pushed down. The order is as follows:
     +   OK_BUTTON (`buttons[0]`):  The circular button in the middle of the Navigator.
     +   CANCEL_BUTTON (`buttons[1]`):  The button 'above' the OK_BUTTON, typically with a 'Back' arrow symbol.
     +   SHOW_BUTTON (`buttons[2]`):  The SHOW_BUTTON, or "Rethink Button", is 'below' the OK_BUTTON, and typically is labeled with the Rethink logo.
 
 _Read Wheel Index_  
-`/sdk/robot/itb/<component_id>/state` [`baxter_msgs/ITB`]
+`/sdk/robot/itb/<component_id>/state` [\[`baxter_msgs/ITB`\]][baxter_msgs-ITB]  
 +   The `wheel` field returns an integer between [0-255].  Each physical 'click' of the wheel corresponds to a +/-1 increment.  The value will loop when it goes above or below the bounds.  
 
 <span id="Navigator Lights">&nbsp;</span>
@@ -226,14 +226,14 @@ Inner Lights: `left_itb_light_inner`, `right_itb_light_inner`, `torso_left_itb_l
 Outer Lights: `left_itb_light_outer`, `right_itb_light_outer`, `torso_left_itb_light_outer`, `torso_right_itb_light_outer`  
 
 _Turn LEDs On/Off_  
-`/sdk/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]  
+`/sdk/robot/digital_io/command` [\[`baxter_msgs/DigitalOutputCommand`\]][baxter_msgs-DigitalOutputCommand]  
 +   name: `<navigator_component_id>_light_inner`, `<navigator_component_id>_light_outer`  
 +   value: {True, False}  
     
 +   Publish a DigitalOutputCommand message with the component id of the light as the `name` and a `value` of `True` or `False` to turn the LEDs On or Off, respectively.
 
 _Check State of LEDs_  
-`/sdk/robot/digital_io/<light_component_id>/state` [`baxter_msgs/DigitalIOState`]
+`/sdk/robot/digital_io/<light_component_id>/state` [\[`baxter_msgs/DigitalIOState`\]][baxter_msgs-DigitalIOState]  
 +   The `state` field will give you the current setting of the LED, ON(1) or OFF(0).
 
 
@@ -245,7 +245,7 @@ There are two shoulder buttons on the back of the torso, one on each side.  The 
 `left_shoulder_button`, `right_shoulder_button`
 
 _Read Button Pressed_  
-`/sdk/robot/digital_io/<side>_shoulder_button/state` [`baxter_msgs/DigitalIOState`]
+`/sdk/robot/digital_io/<side>_shoulder_button/state` [\[`baxter_msgs/DigitalIOState`\]][baxter_msgs-DigitalIOState]  
 +   The integer field `state` will read PRESSED (1) when the button is pressed down, and UNPRESSED (0) otherwise.
 
 
@@ -258,7 +258,7 @@ There are two buttons and one touch sensor in the cuff of each hand.  The state 
 `left_lower_cuff`, `right_lower_cuff`  
 
 _Read Cuff Squeezed_  
-`/sdk/robot/digital_io/<side>_lower_cuff/state` [`baxter_msgs/DigitalIOState`]
+`/sdk/robot/digital_io/<side>_lower_cuff/state` [\[`baxter_msgs/DigitalIOState`\]][baxter_msgs-DigitalIOState]  
 +   Integer `state` will read PRESSED (1) when the cuff sensor is squeezed, and UNPRESSED (0) otherwise.
 
 #### Cuff OK Button
@@ -267,7 +267,7 @@ This is the circular button on the cuff.
 `left_lower_button`, `right_lower_button`
 
 _Read OK Button Pressed_  
-`/sdk/robot/digital_io/<side>_lower_button/state` [`baxter_msgs/DigitalIOState`]
+`/sdk/robot/digital_io/<side>_lower_button/state` [\[`baxter_msgs/DigitalIOState`\]][baxter_msgs-DigitalIOState]  
 +   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
 
 #### Cuff Grasp Button
@@ -276,7 +276,7 @@ This is the long, thin button on the cuff.
 `left_upper_button`, `right_upper_button`
 
 _Read Grasp Button Pressed_  
-`/sdk/robot/digital_io/<side>_upper_button/state` [`baxter_msgs/DigitalIOState`]
+`/sdk/robot/digital_io/<side>_upper_button/state` [\[`baxter_msgs/DigitalIOState`\]][baxter_msgs-DigitalIOState]  
 +   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
 
 
@@ -294,13 +294,13 @@ _Read Grasp Button Pressed_
 The 'Halo' light is the red/green light at the top of Baxter's head.  The Halo is actually two separate lights - one for the red, one for the green - whose intensity levels can be independently controlled and mixed to produce a range of colors.
 
 _Control Light Brightness_  
-`/robot/sonar/set_red_level` [`std_msgs/Float32`]  
-`/robot/sonar/set_green_level` [`std_msgs/Float32`]
+`/robot/sonar/set_red_level` [\[`std_msgs/Float32`\]][std_msgs-Float32]  
+`/robot/sonar/set_green_level` [\[`std_msgs/Float32`\]][std_msgs-Float32]
 +   Set the brightness level of the red or green light using a value between 0.0 (full off) and 100.0 (full on).
 
 _Read Current Light Levels_  
-`/robot/sonar/head_sonar/lights/red_level` [`std_msgs/Float32`]  
-`/robot/sonar/head_sonar/lights/green_level` [`std_msgs/Float32`]
+`/robot/sonar/head_sonar/lights/red_level` [\[`std_msgs/Float32`\]][std_msgs-Float32]  
+`/robot/sonar/head_sonar/lights/green_level` [\[`std_msgs/Float32`\]][std_msgs-Float32]
 +   Brightness ranges from 0.0 (full off) to 100.0 (full on).
 
 
@@ -334,13 +334,13 @@ The yellow LEDs surrounding each sonar sensor on the head default to automatical
 ```
 
 _Control Lights_  
-`/robot/sonar/set_lights` [`std_msgs/UInt16`]
+`/robot/sonar/set_lights` [\[`std_msgs/UInt16`\]][std_msgs-UInt16]
 +   Set bit 15 to enable overrides, bits 0..11 to control individual channel LEDs.
 +   If bit 15 is zero, LEDs are controlled locally by Sonar.
 +   To use these flags, OR the OVERRIDE_ENABLE flag with the desired x_ON flags.
 
 _State of Lights_  
-`/robot/sonar/head_sonar/lights/state` [`std_msgs/UInt16`]
+`/robot/sonar/head_sonar/lights/state` [\[`std_msgs/UInt16`\]][std_msgs-UInt16]
 &nbsp;&nbsp;
 
 <span id="Navigator LEDs">&nbsp;</span>
@@ -355,13 +355,13 @@ In the torso is a set of workspace lighting LEDs that can be dimmed on or off.
 `torso_lighting`
 
 _Control Lights_  
-`/sdk/robot/analog_io/command` [`baxter_msgs/AnalogOutputCommand`]
+`/sdk/robot/analog_io/command` [\[`baxter_msgs/AnalogOutputCommand`\]][baxter_msgs-AnalogOutputCommand]  
 +   name: `'torso_lighting'`
 +   value: [0-100] integer for percent brightness to set the lights.  (0=Off, 100=Full-on)
 
 _State of Lights_  
-`/sdk/robot/analog_io/torso_lighting/state` [`baxter_msgs/AnalogIOState`]  
-<tag `/robot/analog_io/torso_lighting/value_uint32` [`std_msgs/UInt32`] />
+`/sdk/robot/analog_io/torso_lighting/state` [\[`baxter_msgs/AnalogIOState`\]][baxter_msgs-AnalogIOState]  
+<tag `/robot/analog_io/torso_lighting/value_uint32` [\[`std_msgs/UInt32`\]][std_msgs-UInt32] />
 +   `value`: Gives a floating point percent between [0.0-100.0] for the current brightness of the lights (going from off to full power).
 
 - - -
@@ -370,12 +370,12 @@ _State of Lights_
 ## Digital IO
 ---
 _Read Digital Input State_  
-`/sdk/robot/digital_io/<component_id>/state` [`baxter_msgs/DigitalIOState`]
+`/sdk/robot/digital_io/<component_id>/state` [\[`baxter_msgs/DigitalIOState`\]][baxter_msgs-DigitalIOState]  
 +   `state`: field will be 0 (for True, Pressed, On) or 1 (for False, Released, Off).  If the component is an output, then the `state` field will be the current setting of the output.
 +   `isInputOnly`: field tells you if the component is an input (sensor) only, and cannot output (not a light, actuator, nor indicator).
 
 _Control Digital Output_  
-`/sdk/robot/digital_io/command` [`baxter_msgs/DigitalOutputCommand`]
+`/sdk/robot/digital_io/command` [\[`baxter_msgs/DigitalOutputCommand`\]][baxter_msgs-DigitalOutputCommand]  
 +   name: `<component_id>`
 +   value: {True, False}
     
@@ -391,14 +391,14 @@ Baxter is equipped with a pneumatic valve system that can be controlled independ
 _Blow_  
 **Component IDs:**
 `left_blow`, `right_blow`  
-`/sdk/robot/digital_io/<side>_blow/state` [`baxter_msgs/DigitalIOState`]  
+`/sdk/robot/digital_io/<side>_blow/state` [\[`baxter_msgs/DigitalIOState`\]][baxter_msgs-DigitalIOState]  
 +   Use to switch on/off the suck *valve* -- (does not activate suction).
 +   Use this setting to grip objects in most cases.
 
 _Suck_  
 **Component IDs:**
 `left_suck`, `right_suck`  
-`/sdk/robot/digital_io/<side>_suck/state` [`baxter_msgs/DigitalIOState`]  
+`/sdk/robot/digital_io/<side>_suck/state` [\[`baxter_msgs/DigitalIOState`\]][baxter_msgs-DigitalIOState]  
 +   Use to switch off the blow *valve* -- (does not activate suction).
 +   Use this setting to release objects in most cases.
 
@@ -406,14 +406,14 @@ _Suck_
 _Turn On/Off Pneumatic Pressure/Airflow_  
 **Component IDs:**
 `left_pneumatic`, `right_pneumatic`  
-`/sdk/robot/digital_io/<side>_pneumatic/state` [`baxter_msgs/DigitalIOState`]  
+`/sdk/robot/digital_io/<side>_pneumatic/state` [\[`baxter_msgs/DigitalIOState`\]][baxter_msgs-DigitalIOState]  
 +   This is how to use the pneumatic message.
 +   (it seems to turn on the suction)
 
 ### Camera Power
 **Component IDs:**
 `left_hand_camera_power`, `right_hand_camera_power`, `torso_camera_power`  
-`/sdk/robot/digital_io/<location>_camera_power/state` [`baxter_msgs/DigitalIOState`]  
+`/sdk/robot/digital_io/<location>_camera_power/state` [\[`baxter_msgs/DigitalIOState`\]][baxter_msgs-DigitalIOState]  
 
 - - -
 - - -
@@ -422,11 +422,11 @@ _Turn On/Off Pneumatic Pressure/Airflow_
 ---
 
 _(Analog) Input State_  
-`/sdk/robot/analog_io/<component_id>/state` [`baxter_msgs/AnalogIOState`]  
+`/sdk/robot/analog_io/<component_id>/state` [\[`baxter_msgs/AnalogIOState`\]][baxter_msgs-AnalogIOState]  
 + `value`: is an integer often either rounded up from the hundreds decimal place or going from [0-100]  
 
 _(Analog) Output Control_  
-`/sdk/robot/analog_io/command` [`baxter_msgs/AnalogOutputCommand`]  
+`/sdk/robot/analog_io/command` [\[`baxter_msgs/AnalogOutputCommand`\]][baxter_msgs-AnalogOutputCommand]  
 +   name: `<component_id>`
 +   value: [0-65535] - (uint16)
     
@@ -438,12 +438,12 @@ _(Analog) Output Control_
 **Component IDs:**
 `torso_fan`  
 _Control Fan Speed_  
-`/sdk/robot/analog_io/command` [`baxter_msgs/AnalogOutputCommand`]  
+`/sdk/robot/analog_io/command` [\[`baxter_msgs/AnalogOutputCommand`\]][baxter_msgs-AnalogOutputCommand]  
 +   value: [0-100] power to the fan.  (0 = Off, 100 = Full-on)
 &nbsp;&nbsp;  
 
 _Fan State_  
-`/sdk/robot/analog_io/torso_fan/state` [`baxter_msgs/AnalogIOState`]  
+`/sdk/robot/analog_io/torso_fan/state` [\[`baxter_msgs/AnalogIOState`\]][baxter_msgs-AnalogIOState]  
 + `value`: Current fan setting [0.0-100.0]
 &nbsp;&nbsp;
 
@@ -453,17 +453,17 @@ Values are shifted by 3 decimal points (essentially in mm).
 `left_hand_range`, `right_hand_range`  
 
 _Standard Integer Value_  
-`/robot/analog_io/<side>_hand_range/value_uint32` [`std_msgs/UInt32`]  
+`/robot/analog_io/<side>_hand_range/value_uint32` [\[`std_msgs/UInt32`\]][std_msgs-UInt32]  
 _Analog Stamped State_  
-`/sdk/robot/analog_io/<side>_hand_range/state` [`baxter_msgs/AnalogIOState`]  
+`/sdk/robot/analog_io/<side>_hand_range/state` [\[`baxter_msgs/AnalogIOState`\]][baxter_msgs-AnalogIOState]  
 
 #### Vacuum Sensor
 **Component IDs:**
 `left_vacuum_sensor_analog`, `right_vacuum_sensor_analog`  
 _Standard Integer Value_  
-`/robot/analog_io/<side>_vacuum_sensor_analog/value_uint32` [`std_msgs/UInt32`]  
+`/robot/analog_io/<side>_vacuum_sensor_analog/value_uint32` [\[`std_msgs/UInt32`\]][std_msgs-UInt32]  
 _Analog Stamped State_  
-`/sdk/robot/analog_io/<side>_vacuum_sensor_analog/state` [`baxter_msgs/AnalogIOState`]  
+`/sdk/robot/analog_io/<side>_vacuum_sensor_analog/state` [\[`baxter_msgs/AnalogIOState`\]][baxter_msgs-AnalogIOState]  
 &nbsp;&nbsp;
 
 - - -
@@ -476,10 +476,10 @@ You can access Baxter's two hand cameras using the standard ROS image types and 
 `left_hand_camera`, `right_hand_camera`  
 
 _Raw Image_  
-`/cameras/<component_id>/image` [`sensor_msgs/Image`]  
+`/cameras/<component_id>/image` [\[`sensor_msgs/Image`\]][sensor_msgs-Image]  
 
 _Camera Intrinsics_  
-`/cameras/<component_id>/info` [`sensor_msgs/Image`]  
+`/cameras/<component_id>/info` [\[`sensor_msgs/Image`\]][sensor_msgs-Image]  
 
 
 <span id="End-Effectors">&nbsp;</span>
@@ -487,23 +487,23 @@ _Camera Intrinsics_
 For more information on using the grippers, see the [[Gripper Example Program|Gripper Example]].  
 
 _Gripper State_  
-+   `/sdk/robot/limb/<side>/accessory/gripper/state` [`baxter_msgs/GripperState.msg`]
-+   `/sdk/robot/limb/<side>/accessory/gripper/identity` [`baxter_msgs/GripperIdentity.msg`]
-+   `/sdk/robot/limb/<side>/accessory/gripper/properties` [`baxter_msgs/GripperProperties.msg`]
-+   `/robot/limb/<side>/accessory/gripper/set_enabled` [`std_msgs/Bool.msg`]
-+   `/robot/limb/<side>/accessory/gripper/set_reverse` [`std_msgs/Bool.msg`]
++   `/sdk/robot/limb/<side>/accessory/gripper/state` [\[`baxter_msgs/GripperState`\]][baxter_msgs-GripperState]  
++   `/sdk/robot/limb/<side>/accessory/gripper/identity` [\[`baxter_msgs/GripperIdentity`\]][baxter_msgs-GripperIdentity]  
++   `/sdk/robot/limb/<side>/accessory/gripper/properties` [\[`baxter_msgs/GripperProperties`\]][baxter_msgs-GripperProperties]  
++   `/robot/limb/<side>/accessory/gripper/set_enabled` [\[`std_msgs/Bool`\]][std_msgs-Bool]
++   `/robot/limb/<side>/accessory/gripper/set_reverse` [\[`std_msgs/Bool`\]][std_msgs-Bool]
 
 
 _Gripper Control_  
-+   `/robot/limb/<side>/accessory/gripper/command_reset` [`std_msgs/Bool.msg`]
-+   `/robot/limb/<side>/accessory/gripper/command_calibrate` [`std_msgs/Empty.msg`]
-+   `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` [`std_msgs/Empty.msg`]
-+   `/robot/limb/<side>/accessory/gripper/command_grip` [`std_msgs/Float32.msg`]
-+   `/robot/limb/<side>/accessory/gripper/command_release` [`std_msgs/Empty.msg`]
-+   `/robot/limb/<side>/accessory/gripper/command_goto` [`std_msgs/Float32.msg`]
-+   `/robot/limb/<side>/accessory/gripper/command_stop` [`std_msgs/Empty.msg`]
-+   `/robot/limb/<side>/accessory/gripper/command_grip` [`std_msgs/Float32.msg`]
-+   `/sdk/robot/limb/<side>/accessory/gripper/command_set` [`baxter_msgs/GripperCommand.msg`]
++   `/robot/limb/<side>/accessory/gripper/command_reset` [\[`std_msgs/Bool`\]][std_msgs-Bool]
++   `/robot/limb/<side>/accessory/gripper/command_calibrate` [\[`std_msgs/Empty`\]][std_msgs-Empty]
++   `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` [\[`std_msgs/Empty`\]][std_msgs-Empty]
++   `/robot/limb/<side>/accessory/gripper/command_grip` [\[`std_msgs/Float32`\]][std_msgs-Float32]
++   `/robot/limb/<side>/accessory/gripper/command_release` [\[`std_msgs/Empty`\]][std_msgs-Empty]
++   `/robot/limb/<side>/accessory/gripper/command_goto` [\[`std_msgs/Float32`\]][std_msgs-Float32]
++   `/robot/limb/<side>/accessory/gripper/command_stop` [\[`std_msgs/Empty`\]][std_msgs-Empty]
++   `/robot/limb/<side>/accessory/gripper/command_grip` [\[`std_msgs/Float32`\]][std_msgs-Float32]
++   `/sdk/robot/limb/<side>/accessory/gripper/command_set` [\[`baxter_msgs/GripperCommand`\]][baxter_msgs-GripperCommand]  
 
 
 - - -
@@ -516,3 +516,41 @@ For information on displaying images to Baxter's LCD screen, see the [[Display I
 ***
 
 ***
+
+<span id="Links">&nbsp;</span>
+[baxter_msgs-AnalogIOState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1AnalogIOState.html>
+[baxter_msgs-AnalogIOStates]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1AnalogIOStates.html>
+[baxter_msgs-AnalogOutputCommand]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1AnalogOutputCommand.html>
+[baxter_msgs-AssemblyState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1AssemblyState.html>
+[baxter_msgs-CalibrateArmEnable]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1CalibrateArmEnable.html>
+[baxter_msgs-DigitalIOState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1DigitalIOState.html>
+[baxter_msgs-DigitalIOStates]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1DigitalIOStates.html>
+[baxter_msgs-DigitalOutputCommand]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1DigitalOutputCommand.html>
+[baxter_msgs-GripperCommand]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1GripperCommand.html>
+[baxter_msgs-GripperIdentity]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1GripperIdentity.html>
+[baxter_msgs-GripperProperties]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1GripperProperties.html>
+[baxter_msgs-GripperState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1GripperState.html>
+[baxter_msgs-HeadPanCommand]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1HeadPanCommand.html>
+[baxter_msgs-HeadState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1HeadState.html>
+[baxter_msgs-ITB]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1ITB.html>
+[baxter_msgs-ITBStates]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1ITBStates.html>
+[baxter_msgs-JointCommandMode]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointCommandMode.html>
+[baxter_msgs-JointPositions]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointPositions.html>
+[baxter_msgs-JointTorques]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointTorques.html>
+[baxter_msgs-JointVelocities]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointVelocities.html>
+[baxter_msgs-RobustControllerStatus]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1RobustControllerStatus.html>
+[baxter_msgs-TareData]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1TareData.html>
+[baxter_msgs-TareEnable]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1TareEnable.html>
+
+
+[sensor_msgs-JointState]: http://www.ros.org/doc/api/sensor_msgs/html/msg/JointState.html
+[sensor_msgs-Imu]: http://www.ros.org/doc/api/sensor_msgs/html/msg/Imu.html
+[sensor_msgs-Range]: http://www.ros.org/doc/api/sensor_msgs/html/msg/Range.html
+[sensor_msgs-PointCloud]: http://www.ros.org/doc/api/sensor_msgs/html/msg/PointCloud.html
+[sensor_msgs-Image]: http://www.ros.org/doc/api/sensor_msgs/html/msg/Image.html
+[std_msgs-Bool]: http://www.ros.org/doc/api/std_msgs/html/msg/Bool.html
+[std_msgs-UInt16]: http://www.ros.org/doc/api/std_msgs/html/msg/UInt16.html
+[std_msgs-UInt32]: http://www.ros.org/doc/api/std_msgs/html/msg/UInt32.html
+[std_msgs-Float32]: http://www.ros.org/doc/api/std_msgs/html/msg/Float32.html
+[std_msgs-Empty]: http://www.ros.org/doc/api/std_msgs/html/msg/Empty.html
+
