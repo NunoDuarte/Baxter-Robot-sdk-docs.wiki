@@ -306,8 +306,9 @@ _Read Current Light Levels_
 
 <span id="Sonar LED Indicators">&nbsp;</span>
 ## Sonar LED Indicators
-The yellow LEDs surrounding each sonar sensor on the head default to automatically being turned on or off when something enters/leaves the respective sensor's range.  This behavior can be overridden by publishing on the control topic below.  The published value should be the bit-wise OR of the desired mode and state for the 12 individual LEDs.  The three modes are: Normal (sensor-based) operation, Off, or On.  See the definitions below.  **Note:** Make sure you constantly publish the values or the LEDs will timeout and revert to Normal operation.
+The yellow LEDs surrounding each sonar sensor on the head default to automatically being turned on or off when something enters/leaves the respective sensor's range.  This behavior can be overridden by publishing on the control topic below.  The published value should be the bit-wise OR of the desired mode and state for the 12 individual LEDs.  The two modes are Normal (sensor-based) operation, and Manual Override.  See the definitions below.  **Note:** Make sure you constantly publish the values at rate of at least 100Hz or the LEDs will timeout and revert to Normal operation.
 
+To set the LEDs, pick one of the 'Mode's and OR it with any of the individual LED States desired:
 ```
     # Mode
     DEFAULT_BEHAVIOR = 0x0000;
@@ -329,14 +330,12 @@ The yellow LEDs surrounding each sonar sensor on the head default to automatical
     LED_11_ON    0x0800
     LED_ALL_ON   0x8FFF
     LED_ALL_OFF  0x8000
-    LED_ENABLE   0x8000
-    LED_DISABLE  0
 ```
 
 _Control Lights_  
 `/robot/sonar/set_lights` ([`std_msgs/UInt16`][std_msgs-UInt16])  
-+   Set bit 15 to enable overrides, bits 0..11 to control individual channel LEDs.
 +   If bit 15 is zero, LEDs are controlled locally by Sonar.
++   Set bit 15 to enable overrides, bits 0-11 to control individual channel LEDs.
 +   To use these flags, OR the OVERRIDE_ENABLE flag with the desired x_ON flags.
 
 _State of Lights_  
