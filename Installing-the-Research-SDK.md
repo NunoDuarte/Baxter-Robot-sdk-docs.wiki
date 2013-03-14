@@ -32,6 +32,7 @@
 * Make sure you have the proper tag which is currently v0.5.1
     
    `git tag -l`
+
    `git checkout v0.5.1`
 
 * Run the init script and provide the robot hostname [Baxter Hostname] as an argument.
