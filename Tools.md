@@ -2,8 +2,8 @@ Operational
 - [[Enable Robot Example]]
 
 Maintenance
-- [[Calibration]]
 - [[Tare]]
+- [[Calibration]]
 
 Visualization
 - [rviz][rviz]
