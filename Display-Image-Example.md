@@ -3,7 +3,7 @@
 Use xdisplay_image to display an image to Baxter's head display.
 
 ## Overview
-Display an image (e.g. .png or .jpg) to Baxter's head display.
+Display an image (e.g. .png or .jpg) to Baxter's head display. Baxter display resolution is 1024 x 600 pixels.
 
 ## Usage
 Start xdisplay_image from an RSDK terminal session using:
