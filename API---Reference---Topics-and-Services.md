@@ -517,29 +517,31 @@ For information on displaying images to Baxter's LCD screen, see the [[Display I
 ***
 
 <span id="Links">&nbsp;</span>
-[baxter_msgs-AnalogIOState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1AnalogIOState.html>
-[baxter_msgs-AnalogIOStates]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1AnalogIOStates.html>
-[baxter_msgs-AnalogOutputCommand]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1AnalogOutputCommand.html>
-[baxter_msgs-AssemblyState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1AssemblyState.html>
-[baxter_msgs-CalibrateArmEnable]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1CalibrateArmEnable.html>
-[baxter_msgs-DigitalIOState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1DigitalIOState.html>
-[baxter_msgs-DigitalIOStates]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1DigitalIOStates.html>
-[baxter_msgs-DigitalOutputCommand]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1DigitalOutputCommand.html>
-[baxter_msgs-GripperCommand]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1GripperCommand.html>
-[baxter_msgs-GripperIdentity]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1GripperIdentity.html>
-[baxter_msgs-GripperProperties]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1GripperProperties.html>
-[baxter_msgs-GripperState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1GripperState.html>
-[baxter_msgs-HeadPanCommand]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1HeadPanCommand.html>
-[baxter_msgs-HeadState]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1HeadState.html>
-[baxter_msgs-ITB]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1ITB.html>
-[baxter_msgs-ITBStates]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1ITBStates.html>
-[baxter_msgs-JointCommandMode]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointCommandMode.html>
-[baxter_msgs-JointPositions]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointPositions.html>
-[baxter_msgs-JointTorques]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointTorques.html>
-[baxter_msgs-JointVelocities]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointVelocities.html>
-[baxter_msgs-RobustControllerStatus]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1RobustControllerStatus.html>
-[baxter_msgs-TareData]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1TareData.html>
-[baxter_msgs-TareEnable]: <api/doc/baxter_msgs/html/classbaxter__msgs_1_1TareEnable.html>
+[baxter_msgs-AnalogIOState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AnalogIOState.msg>
+[baxter_msgs-AnalogIOStates]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AnalogIOStates.msg>
+[baxter_msgs-AnalogOutputCommand]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AnalogOutputCommand.msg>
+[baxter_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AssemblyState.msg>
+[baxter_msgs-CalibrateArmEnable]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/CalibrateArmEnable.msg>
+[baxter_msgs-DigitalIOState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/DigitalIOState.msg>
+[baxter_msgs-DigitalIOStates]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/DigitalIOStates.msg>
+[baxter_msgs-DigitalOutputCommand]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/DigitalOutputCommand.msg>
+[baxter_msgs-GripperCommand]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/GripperCommand.msg>
+[baxter_msgs-GripperIdentity]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/GripperIdentity.msg>
+[baxter_msgs-GripperProperties]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/GripperProperties.msg>
+[baxter_msgs-GripperState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/GripperState.msg>
+[baxter_msgs-HeadPanCommand]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/HeadPanCommand.msg>
+[baxter_msgs-HeadState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/HeadState.msg>
+[baxter_msgs-ITB]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/ITB.msg>
+[baxter_msgs-ITBStates]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/ITBStates.msg>
+[baxter_msgs-JointCommandMode0]: </RethinkRobotics/sdk-docs/wiki/api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointCommandMode.html>
+[baxter_msgs-JointCommandMode1]: </RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointCommandMode.msg>
+[baxter_msgs-JointCommandMode]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointCommandMode.msg>
+[baxter_msgs-JointPositions]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointPositions.msg>
+[baxter_msgs-JointTorques]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointTorques.msg>
+[baxter_msgs-JointVelocities]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointVelocities.msg>
+[baxter_msgs-RobustControllerStatus]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/RobustControllerStatus.msg>
+[baxter_msgs-TareData]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/TareData.msg>
+[baxter_msgs-TareEnable]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/TareEnable.msg>
 
 
 [sensor_msgs-JointState]: http://www.ros.org/doc/api/sensor_msgs/html/msg/JointState.html
@@ -552,4 +554,3 @@ For information on displaying images to Baxter's LCD screen, see the [[Display I
 [std_msgs-UInt32]: http://www.ros.org/doc/api/std_msgs/html/msg/UInt32.html
 [std_msgs-Float32]: http://www.ros.org/doc/api/std_msgs/html/msg/Float32.html
 [std_msgs-Empty]: http://www.ros.org/doc/api/std_msgs/html/msg/Empty.html
-
