@@ -10,7 +10,7 @@ The following Baxter Example programs can be run from the development workstatio
 
 [[Wobbler Example]] (velocity control)
 
-[[I/O Example|Input Output Example]] (exercises navigator, cuff and indicator lights)
+[[I/O Example|Input Output Example]]
 
 [[View Cameras Example|image_view]]
 
