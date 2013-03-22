@@ -1,13 +1,17 @@
 It is sometimes convenient to view camera images outside of rviz.
 
-cd to the sdk examples directory on the development workstation
+1. cd to the sdk examples directory on the development workstation
 
-    cd ~/<BaseDir>/sdk-examples
+        $ cd ~/<BaseDir>/sdk-examples
 
-run init
+2. Run init
 
-    ./init.sh <baxter_hostname>
+        $ ./init.sh <baxter_hostname>
 
-run ros image_view on any available camera topic
+3. Run ros image_view on any available camera or image topic
 
-    rosrun image_view image_view image:=/cameras/left_hand_camera
+        $ rosrun image_view image_view image:=/cameras/left_hand_camera/image
+
+    The `image:=</image/topic/here` is remapping the ~image parameter to the desired image topic.  
+
+For more information on using image_view, see the ROS wiki page: <http://ros.org/wiki/image_view>
