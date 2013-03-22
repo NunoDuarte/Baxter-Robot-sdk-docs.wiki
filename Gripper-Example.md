@@ -8,7 +8,7 @@ Using the keyboard control Baxters grippers. Position, velocity, holding, and mo
 ## Usage
 Start gripper control from an RSDK terminal session using:
 
-    $ rosrun gripper_control keyboard
+    $ rosrun gripper_control keyboard.py
 
 Get a list of commands by entering '?'
 
