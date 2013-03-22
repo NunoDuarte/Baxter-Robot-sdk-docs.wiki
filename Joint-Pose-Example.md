@@ -8,7 +8,7 @@ The joint pose example uses joint position control of Baxter's arms. Either the 
 
 ## Start the example joint pose program using the keyboard to control Baxter:
 
-        $ rosrun joint_position keyboard
+        $ rosrun joint_position keyboard.py
 
         hit ? for help commands
         esc to exit example and disable the robot
@@ -25,7 +25,7 @@ If not run:
 
 To run the example:
 
-    $ rosrun joint_position joystick logitech
+    $ rosrun joint_position joystick.py logitech
 
 From another shell:
 
@@ -43,10 +43,10 @@ From another shell:
 
 ## You can start recording the joint positions at any time using:
 
-    $ rosrun joint_position recorder <filename>
+    $ rosrun joint_position recorder.py <filename>
 
 After you have finished recording, stop the joint_position program using <Ctrl-C> or hit one of the function 1 or 2 buttons on the game controller.
 
 ## You can now playback the recording using:
 
-    $ rosrun joint_position file_playback <filename>
+    $ rosrun joint_position file_playback.py <filename>
