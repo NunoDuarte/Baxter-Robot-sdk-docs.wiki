@@ -23,7 +23,7 @@ The organization of this page is by general functionality, then by component, an
     * [Analog IO](#Analog IO)
 * [Cameras](#Cameras)
 * [End-Effectors](#End-Effectors)
-* [LCD Screen (xdisplay)](#Screen (xdisplay)
+* [LCD Screen (xdisplay)](#Screen (xdisplay\))
 
 _Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.  
 ***
@@ -509,7 +509,17 @@ _Gripper Control_
 - - -
 <span id="Screen (xdisplay)">&nbsp;</span>
 ## Screen (xdisplay)
-For information on displaying images to Baxter's LCD screen, see the [[Display Image Example]].
+Images can be displayed on Baxter's LCD screen by publishing the image data as a ROS `sensor_msgs/Image`.  
+
+_Display Image_  
+`/sdk/xdisplay` ([`sensor_msgs/Image`][sensor_msgs-Image])  
++   Publish image data as a [ROS Image message](http://ros.org/wiki/sensor_msgs) to update the display.
++   The screen resolution is 1024 x 600.  Images smaller than this will appear in the top-left corner.  
++   There are dedicated ROS packages for working with and sending ROS Image messages, including [image_transport](http://ros.org/wiki/image_transport) and [image_pipeline](http://ros.org/wiki/image_pipeline).  
++   Useful tools for working with images in ROS include [[image_view]] and [republish](http://ros.org/wiki/image_transport#republish). Also see [camera_drivers](http://ros.org/wiki/camera_drivers) for assistance working with your own cameras.
+
+
+For more information on displaying images to Baxter's LCD screen, see the [[Display Image Example]].
 
 
 ***
