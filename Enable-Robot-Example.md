@@ -42,3 +42,32 @@ To get the current robot state use `-s`:
     estop_button: 0
     estop_source: 0
 
+The state output above indicates a normal (all-clear) status, as you would see after power-up.  Once you enable the robot to control the arms, you should see the same status but with `enabled: True`.
+
+#### Enable Robot
+Use `-e` to enable the robot.
+
+    $ rosrun tools enable_robot.py -e
+
+The robot state `enabled` field should then switch to True.
+
+#### Disable Robot
+Use `-d` to disable the robot.
+
+    $ rosrun tools enable_robot.py -d
+
+The robot state `enabled` field should then switch to False.
+
+#### Reset
+Use `-r` to reset the robot after an error (if the robot state gives `error: True`).
+
+    $ rosrun tools enable_robot.py -r
+
+This should clear the `error` field, setting it back to `error: False`.
+
+#### Stop
+Use `-S` (capital S) to stop the robot.  This is similar to a "software" E-Stop.
+
+    $ rosrun tools enable_robot.py -S
+
+This will disable the robot and also cause the `stopped` field and the `error` field to go True.  You will need to reset the robot before enabling it again.
