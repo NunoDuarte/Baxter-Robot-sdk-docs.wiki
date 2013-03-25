@@ -4,7 +4,7 @@ The following Baxter Example programs can be run from the development workstatio
 
 [[Joint Pose Example]]
 
-[[Wobbler Example]] (velocity control)
+[[Wobbler Example]] (Velocity Control)
 
 [[Gripper Example]]
 
