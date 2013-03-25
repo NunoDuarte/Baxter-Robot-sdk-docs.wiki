@@ -9,3 +9,15 @@ Following are the system requirements for installing, building, and running the 
    
 A list of Ubuntu certified hardware may be found <a href="http://www.ubuntu.com/certification/desktop/models/?release=10.04%20LTS&category=Desktop&category=Laptop&category=Netbook">here.</a>
 
+
+---
+### Known Setups
+Below is a list of some development machine setups from other users.
+
+| Hardware                | Software            | Works?   | Notes |
+| ----------------------- |:-------------------:|:--------:| ----- |
+| Lenovo ThinkPad X230t   | Ubuntu 10.04.04 LTS |          |       |
+| Lenovo ThinkPad W530    | Ubuntu 10.04.04 LTS | Well     |       |
+| Lenovo ThinkPad T410s   | Ubuntu 10.04.04 LTS | Okay     | _Lenovo Integrated Display needed to be turned off in the BIOS to get rviz to work._ |
+
+The outer pipes (|) are optional, and you don't need to make the raw Markdown line up prettily. You can also use inline Markdown.
