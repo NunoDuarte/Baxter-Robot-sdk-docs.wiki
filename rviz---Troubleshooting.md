@@ -1,4 +1,7 @@
 ### First Steps: Double-Check rviz setup
+
+**Setting up rviz:**  
+
 1. Make sure rviz is installed (and all dependencies)
     ```bash
     $ rospack find rviz
