@@ -39,6 +39,7 @@
 * If argparse is not installed on development workstation, install it with the following command:
         
    `sudo apt-get install python-argparse`
+
 ## Next Steps
 
 [[Connecting and Testing the Development Workstation]]
