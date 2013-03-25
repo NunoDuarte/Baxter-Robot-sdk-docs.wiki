@@ -1,14 +1,62 @@
-## Possible Issues:
+### First Steps: Double-Check rviz setup
+1. Make sure rviz is installed (and all dependencies)
+    ```bash
+    $ rospack find rviz
+    /opt/ros/electric/stacks/visualization/rviz
+    ```
+    If not, install rviz:
+    ```bash
+    $ sudo apt-get install ros-electric-visualization
+    ```
+2. Make sure you are on a system capable of running rviz.
+3. Make sure your RSDK system is setup, initialized and communicating properly.
+4. Make sure you are receiving all necessary ROS topics and parameters.
+
+---
+#### [Known Issues](#Known Issues)  
+1. [rviz flickering 3D or image view](#Issue_3D_flicker)  
+2. [Head Joints](#Head Joints)
+
+#### [Possible Issues](#Possible Issues)
+1. [Network Connectivity](#Issue_1)
+2. [Graphics context not supported (i.e. trying to run rviz in VM)](#Issue_2)
+3. [Global: Fixed Frame is broken on start  (set to /map by default)](#Issue_3)
+4. [Global: Fixed Frame is empty, as is drop-down](#Issue_4)
+5. [When you try to Add >> Display Types, the list is empty](#Issue_5)
+6. [RViz in VMWare (Add TROUBLESHOOTING)](#Issue_6)
+7. [Flickering 3D View](#Issue_7)
+8. [3D Hardware Acceleration](#Issue_8)
+
+## Known Issues
+<span id="Issue_3D_flicker">&nbsp;</span>
+1. Flickering in rviz 3D and camera views can occur with some graphics drivers (depends on computer and monitor).
+  - **Solution:** Unset the `LIBGL_ALWAYS_INDIRECT` environment variable.  
+        Right before starting rviz (or any gui program), check if the environment variable `LIBGL_ALWAYS_INDIRECT` is set.  
+        ```bash
+        $ env | grep LIBGL_ALWAYS_INDIRECT
+        LIBGL_ALWAYS_INDIRECT=1
+        ```
+        If so, unset the variable, then you can run rviz normally.
+        ```bash
+        $ unset LIBGL_ALWAYS_INDIRECT
+        ```
+
+## Possible Issues
+<span id="Issue_1">&nbsp;</span>
 1. Network Connectivity 
   
+<span id="Issue_2">&nbsp;</span>
 2. Graphics context not supported (i.e. trying to run rviz in VM)
   - (Ogre can’t make GL context) 
   
+<span id="Issue_3">&nbsp;</span>
 3. Global: Fixed Frame is broken on start  (set to /map by default)
   
+<span id="Issue_4">&nbsp;</span>
 4. Global: Fixed Frame is empty, as is drop-down
   - Try putting in an intentionally bad frame for Fixed Frame, then look under .Global Status at the error for it.  It will hopefully tell you that Fixed Frame is broken and your frame is bad, and then you will hopefully be able to click on the drop-down and see all the available frames. 
 
+<span id="Issue_5">&nbsp;</span>
 5. When you try to Add >> Display Types, the list is empty
   - seen this multiple times, I think on desktop machine and laptop
   - think I’ve seen this even when the Fixed Frame has worked
@@ -16,6 +64,7 @@
 
   NOTE: It is intermittent, restarting rviz made it work (this is after setting a proper frame in a previous rviz run, and then on this time it worked, the frame was blank at first, then appeared). 
 
+<span id="Issue_6">&nbsp;</span>
 6. RViz in VMWare (Add TROUBLESHOOTING) 
  - after making sure that my VM was using hardware acceleration, had mesa-utils installed (wasn’t by default, then I could run glxinfo, and glxgears; important information is glxinfo | grep direct --> giving: “direct rendering: Yes”), then I had to change the RTT Preferred Mode from PBuffer to Copy, by instead running rviz like this:  `$ OGRE_RTT_MODE=”Copy” rosrun rviz rviz &`
  - it would work intermittently (maybe not crash 1 out of 6 times)
@@ -43,17 +92,13 @@
          - so, to start rviz I run:  `$ OGRE_RTT_MODE=”Copy” rosrun rviz rviz &`
          - .. and it will work intermittently, though the rendering is a little wonky.
 
+<span id="Issue_7">&nbsp;</span>
 7. Flickering 3D View
  - make sure you have unset LIBGL_ALWAYS_INDIRECT
+<span id="Issue_8">&nbsp;</span>
 8. 3D Hardware Acceleration
     1. Installing/uninstalling graphics drivers
     2. VM / capability
     3. glxinfo
 
 ***
-
-## Known Problems:
-
-1. Range sensors are still off-axis on our ptwo1
-    - **TEST:** Is this a general trunk still not working thing, an our robot just running the wrong build thing, or an sdk version build thing?? 
- 
