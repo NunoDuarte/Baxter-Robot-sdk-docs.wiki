@@ -4,14 +4,15 @@ The following Baxter Example programs can be run from the development workstatio
 
 [[Joint Pose Example]]
 
+[[Wobbler Example]] (velocity control)
+
 [[Gripper Example]]
+
+[[View Cameras Example|image_view]]
 
 [[Display Image Example]]
 
-[[Wobbler Example]] (velocity control)
-
 [[I/O Example|Input Output Example]]
 
-[[View Cameras Example|image_view]]
 
 
