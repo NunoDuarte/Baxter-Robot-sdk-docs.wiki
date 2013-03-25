@@ -1,26 +1,35 @@
-# Visualize Robot with RViz
-This use case covers using the visualization tool rviz to view a 3D model of Baxter and visualize sensor data.  Basic start-up and adding a display for a simple sensor will be demonstrated.
+# Visualize Robot with rviz
+This use case covers using the visualization tool **rviz** to view a 3D model of Baxter and visualize sensor data.  Basic start-up and adding a display for a simple sensor will be demonstrated.
 
 ##### Preconditions:
-1. User has completed [Initial Setup]:  User has functioning RSDK setup, with full communication between Baxter and the development machine, and the RSDK is installed on their development machine.
-2. User has an RViz compatible environment and has setup their system so that they can run RViz independently (see: [[rviz Troubleshooting/Setting up rviz|rviz---Troubleshooting]]).
-
+1. User has completed the [[Getting Started]] setup, at least up through [[Installing the Research SDK]] and all prerequisites.
+2. User has an rviz compatible system and environment setup (see: [[rviz Troubleshooting/Setting up rviz|rviz---Troubleshooting]]).
 
 ##### Postconditions:
-1. User is able to run rviz and visualize Baxter’s state, including viewing the real-time 3D robot model and display a simple sensor.
+1. User is able to run rviz and visualize Baxter’s state, including viewing the real-time 3D robot model and displaying a range sensor.
 
 ***
 
-# Steps to get there
+# Steps
+### Run rviz
 1. From a fresh terminal, change into your RSDK checkout directory, and initialize your environment:
-
-        $ cd ~/baxter/sdk-examples/
-        $ ./init.sh
-
-1. Start Rviz:
-
+    ```bash
+    $ cd ~/baxter/sdk-examples/
+    $ ./init.sh robot_hostname
+    ```
+2. Make sure you have rviz installed.
+    ```bash
+    $ rospack find rviz
+    /opt/ros/electric/stacks/visualization/rviz
+    ```
+    If not, install rviz:
+    ```bash
+    $ sudo apt-get install ros-electric-visualization
+    ```
+3. Start Rviz:
+    ```bash
         $ rosrun rviz rviz
-
+    ```
 ### Configure rviz
 1. Set the Fixed Frame:
   1. Set your ‘Fixed Frame’, under ‘.Global Options’ on the left, to the reference tf frame ‘/world’
