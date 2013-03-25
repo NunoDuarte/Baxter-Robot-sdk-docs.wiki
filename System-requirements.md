@@ -14,8 +14,9 @@ A list of Ubuntu certified hardware may be found <a href="http://www.ubuntu.com/
 ### Known Setups
 Below is a list of some development machine setups from other users. ( **Note:** These are not recommendations, just here for reference.)
 
-| Hardware                | Software            | Works?   | Notes |
+| Hardware               . | Software            | Result   | Notes |
 | ----------------------- |:-------------------:|:--------:| ----- |
 | Lenovo ThinkPad X230t   | Ubuntu 10.04.04 LTS |          |       |
-| Lenovo ThinkPad W530    | Ubuntu 10.04.04 LTS | Well     |       |
+| Dell Optiplex 390       | Ubuntu 10.04.04 LTS | Good     |       |
+| Lenovo ThinkPad W530    | Ubuntu 10.04.04 LTS | Good     |       |
 | Lenovo ThinkPad T410s   | Ubuntu 10.04.04 LTS | Okay     | _Lenovo Integrated Display needed to be turned off in the BIOS to get rviz to work._ |
