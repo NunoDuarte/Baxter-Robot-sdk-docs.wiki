@@ -45,13 +45,15 @@ Be sure that you 'Enable' the robot before attempting to control any of the moto
 - - -
 # Joints
 - - -
-All joint states for both arms and the head are rolled up into one topic:
+Baxter has 7 joints (DoF) in each of its two arms and two more joints in its head (side-to-side panning, and binary, up-down nodding).  The control for the head is done separately from the arms; however, you can read the current joint states (position, velocity, and effort) for all the joints on both arms and head by subscribing to one topic:
 
 `/robot/joint_states` ([`sensor_msgs/JointState`][sensor_msgs-JointState])  
 
-where units of the position of the joint are in (rad or m), the velocity of the joint are in (rad/s or m/s) and  the effort that is applied in the joint is in (Nm or N).
+where the units for the position of a joint are in (rad or m), the units of velocity are in (rad/s or m/s) and the units of effort in each joint is in (Nm or N).
 
-For more information on joint control, see the [[Joint Pose Example]].  
+For additional information on joint control, see the [[Joint Pose Example]], [[Joint Velocity Example|Wobbler Example]], and [[Head Movement Example]].  
+
+The following sections cover the individual joint sensing and control in more detail:
 * [Arm Joints](#Arm Joints)
 * [Head Joints](#Head Joints)  
 
