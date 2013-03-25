@@ -10,13 +10,14 @@ rviz is a 3D visualizer for displaying sensor data and state information from RO
 ## Usage
 Start rviz from an RSDK terminal session using:
 
-    $ rosrun rviz rviz
+    $ rosrun rviz rviz &
 
 Use a 'Fixed Frame' of `/world`, and Add a `Robot Model` Display Type.  Reference the list below (Baxter Display Types) for more sensors.
 
 ## Documentation
-- [[Basic Use Case|rviz - Basic Use Case]]
-- [[Baxter Sensor Display Types|rviz - Baxter Sensor Displays]]
++ [[Basic Use Case|rviz - Basic Use Case]]
+  - [[Adding a Sensor Display|rviz - Basic Use Case#adding-displays]]
++ [[Baxter Sensor Display Types|rviz - Baxter Sensor Displays]]
 
 ## Troubleshooting
 For common issues specific to using rviz with Baxter, check out the [[Troubleshooting page|rviz - Troubleshooting]].
