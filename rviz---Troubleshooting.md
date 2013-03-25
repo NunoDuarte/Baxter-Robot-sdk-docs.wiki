@@ -13,6 +13,7 @@
 4. Make sure you are receiving all necessary ROS topics and parameters.
 
 ---
+### Second Step: Check known and possible issues
 #### [Known Issues](#Known Issues)  
 1. [rviz flickering 3D or image view](#Issue_3D_flicker)  
 2. [Head Joints](#Head Joints)
