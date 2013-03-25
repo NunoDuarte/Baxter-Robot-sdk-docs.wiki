@@ -29,7 +29,48 @@ To run the example:
 
     $ roslaunch joint_position joystick.launch joystick:=logitech
 
-**Note:** This method uses an included ROS launch file to start both joint pose example and joy_node using the roslaunch tool.
+**Note:** This method uses an included ROS launch file to start both joint pose example and joy_node using the roslaunch tool. You can exit the joint_position example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
+
+**Joystick button mappings are as follows**:
+
+rightTrigger: left gripper close
+
+rightTrigger: left gripper open
+
+leftTrigger: right gripper close
+
+leftTrigger: right gripper open
+
+leftStickHorz: right inc s0
+
+leftStickHorz: right dec s0
+
+rightStickHorz: left inc s0
+
+rightStickHorz: left dec s0
+
+leftStickVert: right inc s1
+
+leftStickVert: right dec s1
+
+rightStickVert: left inc s1
+
+rightStickVert: left dec s1
+
+rightBumper: left: cycle joint
+
+leftBumper: right: cycle joint
+
+btnRight: left calibrate
+
+btnLeft: right calibrate
+
+function1: help
+
+function2: help
+
+press any key to stop. 
+
 
 ### Alternative Manual Start
 Alternatively, you can run the joint pose example and the joy_node (joystick driver) independently in their own shells:
