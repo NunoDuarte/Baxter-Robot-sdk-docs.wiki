@@ -14,7 +14,7 @@ A list of Ubuntu certified hardware may be found <a href="http://www.ubuntu.com/
 ### Known Setups
 Below is a list of some development machine setups from other users. ( **Note:** These are not recommendations, just here for reference.)
 
-| Hardware               . | Software            | Result   | Notes |
+| Hardware                | Software            | Result   | Notes |
 | ----------------------- |:-------------------:|:--------:| ----- |
 | Lenovo ThinkPad X230t   | Ubuntu 10.04.04 LTS |          |       |
 | Dell Optiplex 390       | Ubuntu 10.04.04 LTS | Good     |       |
