@@ -30,6 +30,7 @@ This use case covers using the visualization tool **rviz** to view a 3D model of
     ```bash
         $ rosrun rviz rviz
     ```
+
 ### Configure rviz
 1. Set the Fixed Frame:
   1. Set your ‘Fixed Frame’, under ‘.Global Options’ on the left, to the reference tf frame ‘/world’
