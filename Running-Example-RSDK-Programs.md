@@ -14,13 +14,23 @@
 
 ## Steps
 
-* Build the example code:
+* Initialize your environment, (substitute your robot's hostname or IP address for `robot_hostname`):
 
-   `cd ~/git/sdk-examples/baxter`
+        $ cd ~/git/sdk-examples
+        $ ./init robot_hostname
+        $ export ROS_HOSTNAME=dev_machine_hostname
 
-   `rosmake --pre-clean`
+* Build all the example code:
+
+        $ rosmake baxter --pre-clean
+
 
 * Run any of the following example programs on the following page:
 
-[[Example-Programs]]
+    [[Example-Programs]]
+    
+    To run an example, use:
 
+        $ rosrun <example_package> <example_program> [optional arguments]
+
+    **Tip:** Package names for most of the examples can be found under the 'sdk-examples/baxter/examples' folder.  Use <Tab> to Auto-Complete names.
