@@ -5,19 +5,16 @@ Maintenance
 - [[Tare]]
 - [[Calibration]]
 
-Visualization
-- [rviz][rviz]
+Visualization & Data
+- [rviz][rviz] - view robot sensors and data
+- [[image_view]] - simple (camera) image viewer
+- [rxplot](http://ros.org/wiki/rxplot) - plot topics
+- [rxbag](http://ros.org/wiki/rxbag) - record ROS topics for playback
 
-rxtools:
+Debugging:
 - [[rxconsole|Tools---rxconsole]]
-
-Viewing cameras with image_view
-- [[image_view]]
-
-Debugging tools:
-- [[rxconsole|Tools---rxconsole]]
-- [[rxbag]]
 - [[robot_monitor|Tools - robot_monitor]]
+- [rxbag](http://ros.org/wiki/rxbag)
 
 
   [rviz]: rviz  "rviz Tool Documentation"
