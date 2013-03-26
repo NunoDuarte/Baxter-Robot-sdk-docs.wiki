@@ -4,11 +4,12 @@ This page serves as a lookup reference for all the hardware and functionality on
 
 The organization of this page is by general functionality, then by component, and finally, descriptions of individual ROS Topics and Message Types corresponding to each feature or control of a component.
 
-* [Robot Description (URDF)] (#Robot Description (URDF\))
 * [Enabling the Robot] (#Enable Robot)
+* [Robot Description (URDF)] (#Robot Description (URDF\))
 * [Joints](#Joints)
     * [Arm Joints](#Arm Joints)
     * [Head Joints](#Head Joints)
+* [Grippers (End-Effectors)](#Grippers (End-Effectors\))
 * [Sensors](#Sensors)
     * [Accelerometers](#Accelerometers)
     * [IR Range](#IR Range)
@@ -22,22 +23,21 @@ The organization of this page is by general functionality, then by component, an
     * [Digital IO](#Digital IO)
     * [Analog IO](#Analog IO)
 * [Cameras](#Cameras)
-* [Grippers (End-Effectors)](#Grippers (End-Effectors\))
 * [LCD Screen (xdisplay)](#Screen (xdisplay\))
 
 _Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.  
 ***
+
+<span id="Enable Robot">&nbsp;</span>
+## Enable Robot
+Be sure that you 'Enable' the robot before attempting to control any of the motors.  The easiest method for controlling the robot is to use the `enable_robot.py` ROS executable found in the following example.
+*   [[Enable Robot Example]]
 
 <span id="Robot Description (URDF)">&nbsp;</span>
 ## Robot Description (URDF)
 Baxter automatically builds an appropriate URDF (Unified Robot Description Format) on boot and loads it onto the ROS Parameter Server, under the ROS parameter name `/robot_description`.  From here, it is accessible by rviz, tf and other ROS utilities that use the URDF.  If you want to grab a copy of the actual URDF xml file yourself, see the [[How To's|HowTo - Main]].
 *   [[Robot Description]]
 *   [[Getting the URDF|HowTo - Main]]
-
-<span id="Enable Robot">&nbsp;</span>
-## Enable Robot
-Be sure that you 'Enable' the robot before attempting to control any of the motors.  The easiest method for controlling the robot is to use the `enable_robot.py` ROS executable found in the following example.
-*   [[Enable Robot Example]]
 
 
 <span id="Joints">&nbsp;</span>
@@ -137,6 +137,32 @@ Example:
     # Make head nod up-down:  
     $ rostopic pub /robot/head/command_head_nod std_msgs/Bool True
 ```
+
+- - -
+- - -
+<span id="Grippers (End-Effectors)">&nbsp;</span>
+## Grippers (End-Effectors)
+---
+For more information on using the grippers, see the [[Gripper Example Program|Gripper Example]].  
+
+_Gripper State_  
++   `/sdk/robot/limb/<side>/accessory/gripper/state` ([`baxter_msgs/GripperState`][baxter_msgs-GripperState])  
++   `/sdk/robot/limb/<side>/accessory/gripper/identity` ([`baxter_msgs/GripperIdentity`][baxter_msgs-GripperIdentity])  
++   `/sdk/robot/limb/<side>/accessory/gripper/properties` ([`baxter_msgs/GripperProperties`][baxter_msgs-GripperProperties])  
++   `/robot/limb/<side>/accessory/gripper/set_enabled` ([`std_msgs/Bool`][std_msgs-Bool])  
++   `/robot/limb/<side>/accessory/gripper/set_reverse` ([`std_msgs/Bool`][std_msgs-Bool])  
+
+
+_Gripper Control_  
++   `/robot/limb/<side>/accessory/gripper/command_reset` ([`std_msgs/Bool`][std_msgs-Bool])  
++   `/robot/limb/<side>/accessory/gripper/command_calibrate` ([`std_msgs/Empty`][std_msgs-Empty])  
++   `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` ([`std_msgs/Empty`][std_msgs-Empty])  
++   `/robot/limb/<side>/accessory/gripper/command_grip` ([`std_msgs/Float32`][std_msgs-Float32])  
++   `/robot/limb/<side>/accessory/gripper/command_release` ([`std_msgs/Empty`][std_msgs-Empty])  
++   `/robot/limb/<side>/accessory/gripper/command_goto` ([`std_msgs/Float32`][std_msgs-Float32])  
++   `/robot/limb/<side>/accessory/gripper/command_stop` ([`std_msgs/Empty`][std_msgs-Empty])  
++   `/robot/limb/<side>/accessory/gripper/command_grip` ([`std_msgs/Float32`][std_msgs-Float32])  
++   `/sdk/robot/limb/<side>/accessory/gripper/command_set` ([`baxter_msgs/GripperCommand`][baxter_msgs-GripperCommand])  
 
 
 - - -
@@ -467,6 +493,7 @@ _Analog Stamped State_
 `/sdk/robot/analog_io/<side>_vacuum_sensor_analog/state` ([`baxter_msgs/AnalogIOState`][baxter_msgs-AnalogIOState])  
 &nbsp;&nbsp;
 
+
 - - -
 - - -
 <span id="Cameras">&nbsp;</span>
@@ -482,33 +509,6 @@ _Raw Image_
 
 _Camera Intrinsics_  
 `/cameras/<component_id>/info` ([`sensor_msgs/Image`][sensor_msgs-Image])  
-
-
-- - -
-- - -
-<span id="Grippers (End-Effectors)">&nbsp;</span>
-## Grippers (End-Effectors)
----
-For more information on using the grippers, see the [[Gripper Example Program|Gripper Example]].  
-
-_Gripper State_  
-+   `/sdk/robot/limb/<side>/accessory/gripper/state` ([`baxter_msgs/GripperState`][baxter_msgs-GripperState])  
-+   `/sdk/robot/limb/<side>/accessory/gripper/identity` ([`baxter_msgs/GripperIdentity`][baxter_msgs-GripperIdentity])  
-+   `/sdk/robot/limb/<side>/accessory/gripper/properties` ([`baxter_msgs/GripperProperties`][baxter_msgs-GripperProperties])  
-+   `/robot/limb/<side>/accessory/gripper/set_enabled` ([`std_msgs/Bool`][std_msgs-Bool])  
-+   `/robot/limb/<side>/accessory/gripper/set_reverse` ([`std_msgs/Bool`][std_msgs-Bool])  
-
-
-_Gripper Control_  
-+   `/robot/limb/<side>/accessory/gripper/command_reset` ([`std_msgs/Bool`][std_msgs-Bool])  
-+   `/robot/limb/<side>/accessory/gripper/command_calibrate` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   `/robot/limb/<side>/accessory/gripper/command_grip` ([`std_msgs/Float32`][std_msgs-Float32])  
-+   `/robot/limb/<side>/accessory/gripper/command_release` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   `/robot/limb/<side>/accessory/gripper/command_goto` ([`std_msgs/Float32`][std_msgs-Float32])  
-+   `/robot/limb/<side>/accessory/gripper/command_stop` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   `/robot/limb/<side>/accessory/gripper/command_grip` ([`std_msgs/Float32`][std_msgs-Float32])  
-+   `/sdk/robot/limb/<side>/accessory/gripper/command_set` ([`baxter_msgs/GripperCommand`][baxter_msgs-GripperCommand])  
 
 
 - - -
