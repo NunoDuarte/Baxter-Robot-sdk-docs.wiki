@@ -22,7 +22,7 @@ The organization of this page is by general functionality, then by component, an
     * [Digital IO](#Digital IO)
     * [Analog IO](#Analog IO)
 * [Cameras](#Cameras)
-* [End-Effectors](#End-Effectors)
+* [Grippers (End-Effectors)](#Grippers (End-Effectors\))
 * [LCD Screen (xdisplay)](#Screen (xdisplay\))
 
 _Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.  
@@ -483,8 +483,8 @@ _Camera Intrinsics_
 `/cameras/<component_id>/info` ([`sensor_msgs/Image`][sensor_msgs-Image])  
 
 
-<span id="End-Effectors">&nbsp;</span>
-## End-Effectors
+<span id="Grippers (End-Effectors)">&nbsp;</span>
+## Grippers (End-Effectors)
 For more information on using the grippers, see the [[Gripper Example Program|Gripper Example]].  
 
 _Gripper State_  
