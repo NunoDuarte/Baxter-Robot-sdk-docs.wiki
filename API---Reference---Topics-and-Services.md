@@ -408,6 +408,20 @@ _Control Digital Output_
     
 +   Publish a DigitalOutputCommand message with the component id of the Output as the `name` and a `value` of `True` or `False` to turn the Output On or Off, respectively.
 
+**All Digital Component IDs:**  
+_Outputs:_  
+Inner Lights: `left_itb_light_inner`, `right_itb_light_inner`, `torso_left_itb_light_inner`, `torso_right_itb_light_inner`  
+Outer Lights: `left_itb_light_outer`, `right_itb_light_outer`, `torso_left_itb_light_outer`, `torso_right_itb_light_outer`  
+Configure Valves: `left_blow`, `right_blow`, `left_suck`, `right_suck`  
+Actuate Pneumatics: `left_pneumatic`, `right_pneumatic`  
+Camera Power: `left_hand_camera_power`, `right_hand_camera_power`, `torso_camera_power`  
+
+_Inputs:_  
+Back Shoulder Buttons: `left_shoulder_button`, `right_shoulder_button`  
+Cuff (Squeeze) Sensor: `left_lower_cuff`, `right_lower_cuff`  
+Cuff OK Button: `left_lower_button`, `right_lower_button`  
+Cuff Grasp Button: `left_upper_button`, `right_upper_button`  
+
 ---
 
 ### Pneumatics
@@ -457,7 +471,16 @@ _(Analog) Output Control_
 +   name: `<component_id>`
 +   value: [0-65535] - (uint16)
     
-+   Publish a AnalogOutputCommand message with the component id of the Output as the `name` and a uint16 `value` from *[0-65535]*.
++   Publish a AnalogOutputCommand message with the component id of the Output as the `name` and a uint16 `value` from [0-65535].
+
+**All Analog Component IDs:**  
+_Outputs:_  
+Workspace Lights: `torso_lighting`  
+Torso Fan: `torso_fan`  
+
+_Inputs:_  
+(Analog) Raw IR Range Values: `left_hand_range`, `right_hand_range`  
+Vacuum Sensor: `left_vacuum_sensor_analog`, `right_vacuum_sensor_analog`  
 
 ---
 
