@@ -471,6 +471,7 @@ _Analog Stamped State_
 - - -
 <span id="Cameras">&nbsp;</span>
 ## Cameras
+---
 You can access Baxter's two hand cameras using the standard ROS image types and image_transport mechanism listed below.  Useful tools for the cameras include [[rviz]] and the [[image_view]] program.
 
 **Component IDs:**
@@ -483,8 +484,11 @@ _Camera Intrinsics_
 `/cameras/<component_id>/info` ([`sensor_msgs/Image`][sensor_msgs-Image])  
 
 
+- - -
+- - -
 <span id="Grippers (End-Effectors)">&nbsp;</span>
 ## Grippers (End-Effectors)
+---
 For more information on using the grippers, see the [[Gripper Example Program|Gripper Example]].  
 
 _Gripper State_  
@@ -511,6 +515,7 @@ _Gripper Control_
 - - -
 <span id="Screen (xdisplay)">&nbsp;</span>
 ## Screen (xdisplay)
+---
 Images can be displayed on Baxter's LCD screen by publishing the image data as a ROS `sensor_msgs/Image`.  
 
 _Display Image_  
