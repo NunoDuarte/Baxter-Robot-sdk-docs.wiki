@@ -94,6 +94,78 @@ You can monitor the changes you are making using the following rostopics which y
 
     rostopic echo /sdk/robot/limb/right/accessory/gripper/command_set
 
+## Joystick Control
+To use the example gripper program using a joystick game controller to control the grippers:
+
+First ensure that joy drivers are installed. 
+
+    $ rospack find joy
+
+If not run:
+
+    $ sudo apt-get install ros-electric-joystick-drivers
+
+To run the example:
+
+    $ roslaunch gripper_control joystick.launch joystick:=logitech
+
+**Note:** This method uses an included ROS launch file to start both the gripper example and joy_node using the roslaunch tool. You can exit the gripper example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
+
+**Joystick button mappings are as follows**:
+
+press any key to stop...
+
+press any keyboard key to quit.
+
+button_down ['btnDown']: left: reset
+
+button_down ['btnLeft']: right: reset
+
+button_down ['btnRight']: left: calibrate
+
+button_down ['btnUp']: right: calibrate
+
+button_down ['rightTrigger']: left: close
+
+button_down ['leftTrigger']: right: close
+
+button_up ['rightTrigger']: left: open
+
+button_up ['leftTrigger']: right: open
+
+button_down ['rightBumper']: left: stop
+
+button_down ['leftBumper']: right: stop
+
+<lambda> ['rightStickHorz']: left:  decrease position
+
+<lambda> ['leftStickHorz']: right:  decrease position
+
+<lambda> ['rightStickHorz']: left:  increase position
+
+<lambda> ['leftStickHorz']: right:  increase position
+
+<lambda> ['rightStickVert']: left:  decrease holding force
+
+<lambda> ['leftStickVert']: right:  decrease holding force
+
+<lambda> ['rightStickVert']: left:  increase holding force
+
+<lambda> ['leftStickVert']: right:  increase holding force
+
+button_down ['dPadDown']: left:  decrease velocity
+
+button_down ['dPadLeft']: right:  decrease velocity
+
+button_down ['dPadRight']: left:  increase velocity
+
+button_down ['dPadUp']: right:  increase velocity
+
+button_down ['function1']: help
+
+button_down ['function2']: help
+
+
 ## Documentation
 - [[Basic Use Case|gripper_control - Basic Use Case]]
 
