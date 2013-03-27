@@ -180,7 +180,7 @@ _Stop Gripper_
 +   Publish on this message to halt the gripper (for instance, mid close).  This command sets the gripper velocity to 0%.
 
 #### Direct Gripper Control
-Use this command to control the gripper using velocity or force, or when you want finer control over position.
+Use this command to control the gripper using velocity or force, or when you want finer control over position.  
 _Direct Gripper Control_  
 `/sdk/robot/limb/<side>/accessory/gripper/command_set` ([`baxter_msgs/GripperCommand`][baxter_msgs-GripperCommand])  
 +   Set a desired gripper position or desired velocity in the GripperCommand message on this topic to command the gripper.
