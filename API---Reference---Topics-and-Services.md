@@ -165,7 +165,7 @@ _Gripper State_
 +   The `calibrated` field must be true (1) before you can control the gripper.  Use the command_calibrate topic to calibrate the gripper.
 +   The gripper state message will also give you the current `position`, `force`, and if the gripper is current `moving`.  Position is from [0.0-100.0] [close-open].
 
-#### Gripper Control
+#### Simple Gripper Control
 _Simple Gripper Close_  
 `/robot/limb/<side>/accessory/gripper/command_grip` ([`std_msgs/Float32`][std_msgs-Float32])  
 +   Publish a target percent to close to that position.  Position is from [0.0-100.0] [close-open].
@@ -175,9 +175,16 @@ _Simple Gripper Open_
 `/robot/limb/<side>/accessory/gripper/command_release` ([`std_msgs/Empty`][std_msgs-Empty])  
 +   Publish an Empty message on this topic to open to full 100.0 position.
 
+_Stop Gripper_  
+`/robot/limb/<side>/accessory/gripper/command_stop` ([`std_msgs/Empty`][std_msgs-Empty])  
++   Publish on this message to halt the gripper (for instance, mid close).  This command sets the gripper velocity to 0%.
+
+#### Direct Gripper Control
+Use this command to control the gripper using velocity or force, or when you want finer control over position.
 _Direct Gripper Control_  
 `/sdk/robot/limb/<side>/accessory/gripper/command_set` ([`baxter_msgs/GripperCommand`][baxter_msgs-GripperCommand])  
 +   Set a desired gripper position or desired velocity in the GripperCommand message on this topic to command the gripper.
+
 
 _Additional Gripper State_  
 +   `/sdk/robot/limb/<side>/accessory/gripper/identity` ([`baxter_msgs/GripperIdentity`][baxter_msgs-GripperIdentity])  
@@ -187,7 +194,6 @@ _Additional Gripper State_
 
 
 _Additional Gripper Control_  
-+   `/robot/limb/<side>/accessory/gripper/command_stop` ([`std_msgs/Empty`][std_msgs-Empty])  
 +   `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` ([`std_msgs/Empty`][std_msgs-Empty])  
 +   `/robot/limb/<side>/accessory/gripper/command_goto` ([`std_msgs/Float32`][std_msgs-Float32])  
 
