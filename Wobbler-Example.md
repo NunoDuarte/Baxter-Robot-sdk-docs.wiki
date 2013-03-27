@@ -3,7 +3,7 @@
 Use wobbler as an example of controlling Baxter using joint velocity control.
 
 ## Overview
-There are two modes of control for Baxter's arms, joint position and joint velocity control. This example uses joint velocity control and command each joint using sinusoidal values in a random fashion to give the overall wobbler effect.
+There are two modes of control for Baxter's arms, joint position and joint velocity control. This example 'wobbles' both arms by driving each joint's velocity according to a sinusoid around a neutral position. The example shows how to set velocity control mode and read joint states at 1000Hz
 
 ## Usage
 Start wobbler from an RSDK terminal session using:
