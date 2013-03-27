@@ -5,6 +5,7 @@ This page serves as a lookup reference for all the hardware and functionality on
 The organization of this page is by general functionality, then by component, and finally, descriptions of individual ROS Topics and Message Types corresponding to each feature or control of a component.
 
 * [Enabling the Robot] (#Enable Robot)
+* [Robot Calibration] (#Robot Calibration)
 * [Robot Description (URDF)] (#Robot Description (URDF\))
 * [Joints](#Joints)
     * [Arm Joints](#Arm Joints)
@@ -32,6 +33,12 @@ _Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.
 ## Enable Robot
 Be sure that you 'Enable' the robot before attempting to control any of the motors.  The easiest method for controlling the robot is to use the `enable_robot.py` ROS executable found in the following example.
 *   [[Enable Robot Example]]
+
+<span id="Robot Calibration">&nbsp;</span>
+## Robot Calibration
+There are two levels of calibration that can be run on Baxter to tune the joint state sensors from time to time.  The simpler procedure is Tare, and may be run weekly depending on use. The more thorough procedure is Calibration, which should be run approximately monthly.  The recommended way of running these procedures is using the provided Tools: 
+*   [[Tare]]
+*   [[Calibration]]
 
 <span id="Robot Description (URDF)">&nbsp;</span>
 ## Robot Description (URDF)
@@ -165,7 +172,7 @@ _Gripper State_
 +   The `calibrated` field must be true (1) before you can control the gripper.  Use the command_calibrate topic to calibrate the gripper.
 +   The gripper state message will also give you the current `position`, `force`, and if the gripper is current `moving`.  Position is from [0.0-100.0] [close-open].
 
-#### Gripper Control
+#### Simple Gripper Control
 _Simple Gripper Close_  
 `/robot/limb/<side>/accessory/gripper/command_grip` ([`std_msgs/Float32`][std_msgs-Float32])  
 +   Publish a target percent to close to that position.  Position is from [0.0-100.0] [close-open].
@@ -175,9 +182,16 @@ _Simple Gripper Open_
 `/robot/limb/<side>/accessory/gripper/command_release` ([`std_msgs/Empty`][std_msgs-Empty])  
 +   Publish an Empty message on this topic to open to full 100.0 position.
 
+_Stop Gripper_  
+`/robot/limb/<side>/accessory/gripper/command_stop` ([`std_msgs/Empty`][std_msgs-Empty])  
++   Publish on this message to halt the gripper (for instance, mid close).  This command sets the gripper velocity to 0%.
+
+#### Direct Gripper Control
+Use this command to control the gripper using velocity or force, or when you want finer control over position.  
 _Direct Gripper Control_  
 `/sdk/robot/limb/<side>/accessory/gripper/command_set` ([`baxter_msgs/GripperCommand`][baxter_msgs-GripperCommand])  
 +   Set a desired gripper position or desired velocity in the GripperCommand message on this topic to command the gripper.
+
 
 _Additional Gripper State_  
 +   `/sdk/robot/limb/<side>/accessory/gripper/identity` ([`baxter_msgs/GripperIdentity`][baxter_msgs-GripperIdentity])  
@@ -187,7 +201,6 @@ _Additional Gripper State_
 
 
 _Additional Gripper Control_  
-+   `/robot/limb/<side>/accessory/gripper/command_stop` ([`std_msgs/Empty`][std_msgs-Empty])  
 +   `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` ([`std_msgs/Empty`][std_msgs-Empty])  
 +   `/robot/limb/<side>/accessory/gripper/command_goto` ([`std_msgs/Float32`][std_msgs-Float32])  
 
