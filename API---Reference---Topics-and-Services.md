@@ -143,27 +143,53 @@ Example:
 <span id="Grippers (End-Effectors)">&nbsp;</span>
 ## Grippers (End-Effectors)
 ---
+Before using an End-Effector, or Gripper, you must first send the calibration command. You can check whether the gripper has been calibrated yet by echoing on the gripper state topic for that hand.  Once calibrated, grippers can be controlled using the simplified command_grip and command_release topics, or using the more direct command_set topic.
+
 For more information on using the grippers, see the [[Gripper Example Program|Gripper Example]].  
 
+#### Gripper Configuration
+_Calibrate Gripper_  
+`/robot/limb/<side>/accessory/gripper/command_calibrate` ([`std_msgs/Empty`][std_msgs-Empty])  
++   Publish an Empty message to calibrate a new gripper. Gripper should open and close once.
++   The `calibrated` field of the gripper state topic will also update to '1' after successful calibration.
++   Once calibrated, the gripper will not calibrate again unless the command_reset message is sent, or the robot is restarted.
+
+_Reset Gripper_  
+`/robot/limb/<side>/accessory/gripper/command_reset` ([`std_msgs/Bool`][std_msgs-Bool])  
++   Publish a value of True to reset the gripper state.
++   The `calibrated` field of the gripper state message will reset to '0'.
+
+#### Gripper State
 _Gripper State_  
-+   `/sdk/robot/limb/<side>/accessory/gripper/state` ([`baxter_msgs/GripperState`][baxter_msgs-GripperState])  
+`/sdk/robot/limb/<side>/accessory/gripper/state` ([`baxter_msgs/GripperState`][baxter_msgs-GripperState])  
++   The `calibrated` field must be true (1) before you can control the gripper.  Use the command_calibrate topic to calibrate the gripper.
++   The gripper state message will also give you the current `position`, `force`, and if the gripper is current `moving`.  Position is from [0.0-100.0] [close-open].
+
+#### Gripper Control
+_Simple Gripper Close_  
+`/robot/limb/<side>/accessory/gripper/command_grip` ([`std_msgs/Float32`][std_msgs-Float32])  
++   Publish a target percent to close to that position.  Position is from [0.0-100.0] [close-open].
++   You must publish on command_release to open the gripper before you can publish a new close position using this topic.
+
+_Simple Gripper Open_  
+`/robot/limb/<side>/accessory/gripper/command_release` ([`std_msgs/Empty`][std_msgs-Empty])  
++   Publish an Empty message on this topic to open to full 100.0 position.
+
+_Direct Gripper Control_  
+`/sdk/robot/limb/<side>/accessory/gripper/command_set` ([`baxter_msgs/GripperCommand`][baxter_msgs-GripperCommand])  
++   Set a desired gripper position or desired velocity in the GripperCommand message on this topic to command the gripper.
+
+_Additional Gripper State_  
 +   `/sdk/robot/limb/<side>/accessory/gripper/identity` ([`baxter_msgs/GripperIdentity`][baxter_msgs-GripperIdentity])  
 +   `/sdk/robot/limb/<side>/accessory/gripper/properties` ([`baxter_msgs/GripperProperties`][baxter_msgs-GripperProperties])  
 +   `/robot/limb/<side>/accessory/gripper/set_enabled` ([`std_msgs/Bool`][std_msgs-Bool])  
 +   `/robot/limb/<side>/accessory/gripper/set_reverse` ([`std_msgs/Bool`][std_msgs-Bool])  
 
 
-_Gripper Control_  
-+   `/robot/limb/<side>/accessory/gripper/command_reset` ([`std_msgs/Bool`][std_msgs-Bool])  
-+   `/robot/limb/<side>/accessory/gripper/command_calibrate` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   `/robot/limb/<side>/accessory/gripper/command_grip` ([`std_msgs/Float32`][std_msgs-Float32])  
-+   `/robot/limb/<side>/accessory/gripper/command_release` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   `/robot/limb/<side>/accessory/gripper/command_goto` ([`std_msgs/Float32`][std_msgs-Float32])  
+_Additional Gripper Control_  
 +   `/robot/limb/<side>/accessory/gripper/command_stop` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   `/robot/limb/<side>/accessory/gripper/command_grip` ([`std_msgs/Float32`][std_msgs-Float32])  
-+   `/sdk/robot/limb/<side>/accessory/gripper/command_set` ([`baxter_msgs/GripperCommand`][baxter_msgs-GripperCommand])  
-
++   `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` ([`std_msgs/Empty`][std_msgs-Empty])  
++   `/robot/limb/<side>/accessory/gripper/command_goto` ([`std_msgs/Float32`][std_msgs-Float32])  
 
 - - -
 - - -
