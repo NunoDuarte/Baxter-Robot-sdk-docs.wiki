@@ -18,7 +18,7 @@
 
 * Github will need your ssh public key. 
    * Navigate to your ~/.ssh directory and copy the full contents of the id_dsa.pub file to the clipboard.    
-      * If there is no id_dsa file in this folder, run “ssh-keygen -t dsa” to create one.  Simply hit enter when prompted without typing anything to create the files in the correct location.
+      * If there is no id_dsa.pub file in this folder, run “ssh-keygen -t dsa” to create one.  Simply hit enter when prompted without typing anything to create the files in the correct location.
    * Now go to Github and log in with your Rethink provided Github account. 
    * Go to Account settings (second icon from your account name on the top navigation bar of Github).
    * Navigate to the left panel, and click "SSH Keys". 
