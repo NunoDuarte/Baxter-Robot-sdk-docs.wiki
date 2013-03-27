@@ -3,7 +3,7 @@
 Use gripper control as an example of controlling Baxter's grippers.
 
 ## Overview
-Using the keyboard control Baxters grippers. Position, velocity, holding, and moving force can be controlled and sensed.
+Uses the keyboard or joystick to control Baxters grippers. Position, velocity, holding, and moving force can be controlled and sensed. Both logitech and xbox game controllers are supported.
 
 ## Usage
 Start gripper control from an RSDK terminal session using:
