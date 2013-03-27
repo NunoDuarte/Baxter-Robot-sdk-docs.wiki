@@ -5,6 +5,7 @@ This page serves as a lookup reference for all the hardware and functionality on
 The organization of this page is by general functionality, then by component, and finally, descriptions of individual ROS Topics and Message Types corresponding to each feature or control of a component.
 
 * [Enabling the Robot] (#Enable Robot)
+* [Robot Maintenance] (#Robot Maintenance)
 * [Robot Description (URDF)] (#Robot Description (URDF\))
 * [Joints](#Joints)
     * [Arm Joints](#Arm Joints)
@@ -32,6 +33,12 @@ _Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.
 ## Enable Robot
 Be sure that you 'Enable' the robot before attempting to control any of the motors.  The easiest method for controlling the robot is to use the `enable_robot.py` ROS executable found in the following example.
 *   [[Enable Robot Example]]
+
+<span id="Robot Maintenance">&nbsp;</span>
+## Robot Maintenance
+There are two levels of calibration that can be run on Baxter to tune the joint state sensors from time to time.  The simpler procedure is Tare, and may be run weekly depending on use. The more thorough procedure is Calibration, which should be run approximately monthly.  The recommended way of running these procedures is using the provided Tools: 
+*   [[Tare]]
+*   [[Calibration]]
 
 <span id="Robot Description (URDF)">&nbsp;</span>
 ## Robot Description (URDF)
