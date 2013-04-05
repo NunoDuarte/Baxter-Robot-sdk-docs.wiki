@@ -13,24 +13,25 @@
 * You have successfully commanded Baxter from a sample program running on the development workstation. Congratulations! You are off to the races!
 
 ## Steps
+### Initialize
+1. Initialize your environment:  
+For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/), substitute your *robot's* hostname or IP address for `<robot_hostname>`, and your development machine's in for `<your_computer_hostname>`:  
+    ```bash
+    $ cd ~/git/sdk-examples
+    $ ./init.sh <robot_hostname>
+    $ export ROS_HOSTNAME=<your_computer_hostname>
+    ```
 
-* Initialize your environment, (substitute your robot's hostname or IP address for `robot_hostname`):
+2. Build all the example code (only need to do this once):  
+    ```bash
+    $ rosmake baxter --pre-clean
+    ```
 
-        $ cd ~/git/sdk-examples
-        $ ./init robot_hostname
-        $ export ROS_HOSTNAME=dev_machine_hostname
-
-* Build all the example code:
-
-        $ rosmake baxter --pre-clean
-
-
-* Run any of the following example programs on the following page:
-
-    [[Example-Programs]]
+### Run a program!
+Pick from any of the examples on the [[Example Programs]] page.
     
-    To run an example, use:
-
-        $ rosrun <example_package> <example_program> [optional arguments]
-
-    **Tip:** Package names for most of the examples can be found under the 'sdk-examples/baxter/examples' folder.  Use <Tab> to Auto-Complete names.
+1. To run an example, use:
+    ```bash
+    $ rosrun <example_package> <example_program> [optional arguments]
+    ```
+    _**Tip:** Package names for most of the examples can be found under the 'sdk-examples/baxter/examples' folder.  Use \<Tab\> to Auto-Complete names._
