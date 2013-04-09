@@ -65,9 +65,9 @@ rightBumper: left: cycle joint
 
 leftBumper: right: cycle joint
 
-btnRight: left calibrate
+btnRight(B): left calibrate
 
-btnLeft: right calibrate
+btnLeft(X): right calibrate
 
 function1: help
 
