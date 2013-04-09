@@ -35,6 +35,8 @@ To run the example:
 
 **Joystick button mappings are as follows**:
 
+[[media/Joystick.jpg]]
+
 rightTrigger: left gripper close
 
 rightTrigger: left gripper open
@@ -73,6 +75,7 @@ function2: help
 
 press any key to stop. 
 
+**Note:**  The left and right bumper buttons will cycle through the joints that are controlled with the left and right stick.  The order the joints are cycled through is S0-S1-E0-E1-W0-W1-W2.
 
 ### Alternative Manual Start
 Alternatively, you can run the joint pose example and the joy_node (joystick driver) independently in their own shells:
