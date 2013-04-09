@@ -45,21 +45,21 @@ leftTrigger: right gripper close
 
 leftTrigger: right gripper open
 
-leftStickHorz: right inc s0
+leftStickHorz: right inc S0
 
-leftStickHorz: right dec s0
+leftStickHorz: right dec S0
 
-rightStickHorz: left inc s0
+rightStickHorz: left inc S0
 
-rightStickHorz: left dec s0
+rightStickHorz: left dec S0
 
-leftStickVert: right inc s1
+leftStickVert: right inc S1
 
-leftStickVert: right dec s1
+leftStickVert: right dec S1
 
-rightStickVert: left inc s1
+rightStickVert: left inc S1
 
-rightStickVert: left dec s1
+rightStickVert: left dec S1
 
 rightBumper: left: cycle joint
 
