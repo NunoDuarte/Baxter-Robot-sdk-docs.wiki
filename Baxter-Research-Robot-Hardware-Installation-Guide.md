@@ -16,7 +16,7 @@ These steps describe the setup of a Baxter Research Robot and any purchased acce
 
 ## Installation steps
 
-* Before you begin: make sure you read the [[Baxter Pre-Delivery Guide|BaxterPreDeliveryGuide.pdf]] to prepare the workspace for Baxter and to collect the tools needed to install Baxter.
+* Before you begin: make sure you read the [[Baxter Pre-Delivery Guide|resources/BaxterPreDeliveryGuide.pdf]] to prepare the workspace for Baxter and to collect the tools needed to install Baxter.
 * If using a pedestal, unpack that first, and follow the <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/PedestalInstallationGuide.pdf" target="_blank">provided instructions</a> to assemble the pedestal before unboxing the robot itself.
 * Unpack Baxter and follow the <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/BaxterInstallationGuide.pdf" target="_blank">provided instructions</a> to mount Baxter on a pedestal or on a table top with the provided bolts. 
 * Unpack gripper boxes (if using) and follow the provided instructions to mount grippers to the tool plate on Baxter.
@@ -30,3 +30,4 @@ Note that some of the product documentation is geared towards the Baxter Standar
 ## Next Steps
 
 [[Setting up your development workstation|Development Workstation Setup Instructions]]
+
