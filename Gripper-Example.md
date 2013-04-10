@@ -10,83 +10,36 @@ Start gripper control from an RSDK terminal session using:
 
     $ rosrun gripper_control keyboard.py
 
+
+**NOTE: You will have to calibrate both grippers before using any of the other commands using C/c commands:**  
+
+Once calibrated, future calibrate commands will not do anything unless you send a 'reset' first.
+
+
+### Key Bindings
 Get a list of commands by entering '?'
 
-key bindings:
+Key | Left | Key | Right
+--- | --- | --- | ---
+?| Help | Esc| Quit
+c| left: calibrate               |  C| right: calibrate
+q| left: close                   |  Q| right: close
+w| left: open                    |  W| right: open
+u| left:  decrease position      |  U| right:  decrease position
+i| left:  increase position      |  I| right:  increase position
+v| left:  decrease velocity      |  V| right:  decrease velocity
+b| left:  increase velocity      |  B| right:  increase velocity
+h| left:  decrease holding force |  H| right:  decrease holding force
+j| left:  increase holding force |  J| right:  increase holding force
+f| left:  decrease moving force  |  F| right:  decrease moving force
+g| left:  increase moving force  |  G| right:  increase moving force
+z| left: decrease dead band      |  Z| right: decrease dead band
+x| left: increase dead band      |  X| right: increase dead band
+[| left: set 100% velocity       |  {| right: set 100% velocity
+]| left: set 30% velocity        |  }| right: set 30% velocity
+r| left: reset                   |  R| right: reset
+s| left: stop                    |  S| right: stop
 
-  Esc: Quit
-  
-  h: left:  decrease holding force 
-
-  u: left:  decrease position
-
-  v: left:  decrease velocity
-
-  j: left:  increase holding force
-
-  g: left:  increase moving force
-
-  i: left:  increase position
-
-  b: left:  increase velocity
-
-  c: left: calibrate
-
-  q: left: close
-
-  z: left: decrease dead band
-
-  f: left: decrease moving force
-
-  x: left: increase dead band
-
-  w: left: open
-
-  r: left: reset
-
-  [: left: set 100% velocity
-
-  ]: left: set 30% velocity
-
-  s: left: stop
-
-  H: right:  decrease holding force
-
-  F: right:  decrease moving force
-
-  U: right:  decrease position
-
-  V: right:  decrease velocity
-
-  J: right:  increase holding force
-
-  G: right:  increase moving force
-
-  I: right:  increase position
-
-  B: right:  increase velocity
-
-  C: right: calibrate
-
-  Q: right: close
-
-  Z: right: decrease dead band
-
-  X: right: increase dead band
-
-  W: right: open
-
-  R: right: reset
-
-  {: right: set 100% velocity
-
-  }: right: set 30% velocity
-
-  S: right: stop
-
-**NOTE: You will have to calibrate both grippers before using any of the other commands using C/c commands:**
-
-Once calibrated, you will not see the gripper move to the closed and open positions unless you do a 'reset' first which will allow you to recalibrate.
 
 You can monitor the changes you are making using the following rostopics which you can monitor from a different shell:
 
@@ -111,7 +64,8 @@ To run the example:
 
 **Note:** This method uses an included ROS launch file to start both the gripper example and joy_node using the roslaunch tool. You can exit the gripper example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
 
-**Joystick button mappings are as follows**:
+**Joystick button mappings are as follows**:  
+_(Note: No, the 'joystick left <-> robot right' mappings are not typos; they assume the user is in front of the robot when using the joystick.)_
 
 press any key to stop...
 
@@ -164,10 +118,6 @@ button_down ['dPadUp']: right:  increase velocity
 button_down ['function1']: help
 
 button_down ['function2']: help
-
-
-## Documentation
-- [[Basic Use Case|gripper_control - Basic Use Case]]
 
 
 ## Troubleshooting
