@@ -10,7 +10,7 @@ Start gripper control from an RSDK terminal session using:
 
     $ rosrun gripper_control keyboard.py
 
-**NOTE: You will have to calibrate both grippers before using any of the other commands using C/c commands:**  
+**IMPORTANT: You will have to calibrate both grippers before using any of the other commands using C/c commands:**  
 
 Once calibrated, future calibrate commands will not do anything unless you send a 'reset' first.
 
