@@ -10,7 +10,6 @@ Start gripper control from an RSDK terminal session using:
 
     $ rosrun gripper_control keyboard.py
 
-
 **NOTE: You will have to calibrate both grippers before using any of the other commands using C/c commands:**  
 
 Once calibrated, future calibrate commands will not do anything unless you send a 'reset' first.
@@ -21,7 +20,7 @@ Get a list of commands by entering '?'
 
 Key | Left | Key | Right
 --- | --- | --- | ---
-?| Help | Esc| Quit
+?| Help | _Esc_ | Quit
 c| left: calibrate               |  C| right: calibrate
 q| left: close                   |  Q| right: close
 w| left: open                    |  W| right: open
@@ -64,61 +63,42 @@ To run the example:
 
 **Note:** This method uses an included ROS launch file to start both the gripper example and joy_node using the roslaunch tool. You can exit the gripper example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
 
-**Joystick button mappings are as follows**:  
-_(Note: No, the 'joystick left <-> robot right' mappings are not typos; they assume the user is in front of the robot when using the joystick.)_
+### Joystick Button Mappings
+**NOTE: Don't forget to calibrate each gripper first.**  
 
-press any key to stop...
 
-press any keyboard key to quit.
+Press any keyboard key to quit.  _(And no, the 'joystick left <-> robot right' mappings are not typos; they assume the user is in front of the robot when using the joystick.)_
 
-button_down ['btnDown']: left: reset
 
-button_down ['btnLeft']: right: reset
 
-button_down ['btnRight']: left: calibrate
+Buttons | Action                       | Buttons | Action
+--- | ---                              | --- | ---
+Function 1 or 2 _(e.g. Select/Select)_ | Help | _\<Any Keyboard key\>_ | Quit
+ |  |  | 
+Top Button     | right: calibrate      | Right Button   | left: calibrate
+Left Button    | right: reset          | Bottom Button  | left: reset
+ |  |  | 
+Left Trigger _[PRESS]_    | right: close  | Right Trigger _[PRESS]_    | left: close
+Left Trigger _[RELEASE]_  | right: open   | Right Trigger _[RELEASE]_  | left: open
+Left Bumper               | right: stop   | Right Bumper               | left: stop
 
-button_down ['btnUp']: right: calibrate
+Stick Axes | Action
+--- | --- 
+Left Stick Horizontal    | right:  increase/decrease position
+Right Stick Horizontal   | left:  increase/decrease position
+Left Stick Vertical    | right:  increase/decrease holding force
+Right Stick Vertical   | left:  increase/decrease holding force
 
-button_down ['rightTrigger']: left: close
 
-button_down ['leftTrigger']: right: close
+Directional Pad (D-Pad) | Action
+--- | ---
+dPadUp     | right:  increase velocity
+dPadRight  | left:  increase velocity
+dPadLeft   | right:  decrease velocity
+dPadDown   | left:  decrease velocity
 
-button_up ['rightTrigger']: left: open
 
-button_up ['leftTrigger']: right: open
-
-button_down ['rightBumper']: left: stop
-
-button_down ['leftBumper']: right: stop
-
-<lambda> ['rightStickHorz']: left:  decrease position
-
-<lambda> ['leftStickHorz']: right:  decrease position
-
-<lambda> ['rightStickHorz']: left:  increase position
-
-<lambda> ['leftStickHorz']: right:  increase position
-
-<lambda> ['rightStickVert']: left:  decrease holding force
-
-<lambda> ['leftStickVert']: right:  decrease holding force
-
-<lambda> ['rightStickVert']: left:  increase holding force
-
-<lambda> ['leftStickVert']: right:  increase holding force
-
-button_down ['dPadDown']: left:  decrease velocity
-
-button_down ['dPadLeft']: right:  decrease velocity
-
-button_down ['dPadRight']: left:  increase velocity
-
-button_down ['dPadUp']: right:  increase velocity
-
-button_down ['function1']: help
-
-button_down ['function2']: help
 
 
 ## Troubleshooting
-For common issues specific to using gripper_control with Baxter, check out the [[Troubleshooting page|gripper_control- Troubleshooting]].
+For common issues specific to using gripper_control with Baxter, check out the [[Troubleshooting page|Examples - Troubleshooting#gripper_control]].
