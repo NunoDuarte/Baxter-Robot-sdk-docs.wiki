@@ -6,4 +6,4 @@ Follow these steps to unpack your Baxter Research Robot, setup your Development 
 * [[Connecting and testing the Development Workstation]]
 * [[Setting up Github]]
 * [[Installing the Research SDK]]
-* [[Running example RSDK programs]]
+* [[Running Example Research SDK Programs]]
