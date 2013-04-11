@@ -6,7 +6,7 @@ Joint Position Control Example.
 ## Overview
 The joint pose example uses joint position control of Baxter's arms. Either the keyboard or a joystick can be used as a controller. Joint names are labeled below.
 
-[[joint_description.png|width=340px|height=386px]]
+[[media/joint_description.png|width=340px|height=386px]]
 
 ## Keyboard Control
 Start the example joint pose program using the keyboard to control Baxter:
@@ -99,7 +99,7 @@ You can start recording the joint positions at any time using:
 
     $ rosrun joint_position recorder.py <filename>
 
-After you have finished recording, stop the joint_position program using <Ctrl-C> or hit one of the function 1 or 2 buttons on the game controller.
+After you have finished recording, stop the joint_position program using \<Ctrl-C\> or hit one of the function 1 or 2 buttons on the game controller.
 
 ## Playback Recordings
 You can now playback the recording using:
