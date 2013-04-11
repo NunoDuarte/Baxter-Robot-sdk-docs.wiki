@@ -1,4 +1,4 @@
-Welcome to the Rethink Robotics Research SDK wiki!
+Welcome to the Rethink Robotics Baxter Research Robot wiki!
 
 * **[[Overview|Baxter Overview]]**
    * [[Baxter Overview]]
