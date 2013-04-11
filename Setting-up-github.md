@@ -31,7 +31,7 @@
 
    `$ git config --global user.email <user@company.com>`
 
-   `$ git config --global user.name <FirstName LastName>`
+   `$ git config --global user.name <firstName lastName>`
 
 ## Next Steps
 
