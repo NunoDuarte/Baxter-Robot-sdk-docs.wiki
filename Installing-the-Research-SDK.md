@@ -53,4 +53,4 @@
 
 ## Next Steps
 
-[[Running Example RSDK Programs]]
+[[Running Example Research SDK Programs]]
