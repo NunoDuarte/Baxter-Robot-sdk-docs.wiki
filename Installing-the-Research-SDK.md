@@ -37,7 +37,7 @@
 
 * Run the init script and provide the robot hostname [Baxter Hostname] as an argument.
 
-   `./init.sh [Baxter Hostname]`
+   `./init.sh <Baxter Hostname>`
 
 * go to the Baxter subdirectory
     
