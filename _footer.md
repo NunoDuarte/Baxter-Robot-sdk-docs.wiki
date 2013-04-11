@@ -1,2 +1,2 @@
-[[media/Logo.png|height=30px|align=right|float]]    
+[[media/Logo.png|float|align=right|height=30px]]    
 © 2008-2013 Rethink Robotics. All rights reserved.  
