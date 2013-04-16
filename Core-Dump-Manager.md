@@ -9,14 +9,6 @@ During normal operation, there should be no need to worry about these files.  Ho
 ## Usage
 Start tare from an RSDK terminal session using:
 ```bash
-[ros - http://baxter.local:11311] rsdk@devmachine:~/sdk-examples$ rosservice list /sdk/
-/sdk/core_mgr/ls
-/sdk/core_mgr/rm
-/sdk/robot/limb/left/solve_ik_position
-/sdk/robot/limb/right/solve_ik_position
-/sdk/robot/set_super_enable
-/sdk/robot/set_super_reset
-/sdk/robot/set_super_stop
 [ros - http://baxter.local:11311] rsdk@devmachine:~/sdk-examples$ rosservice list /sdk/core_mgr/
 /sdk/core_mgr/ls
 /sdk/core_mgr/rm
