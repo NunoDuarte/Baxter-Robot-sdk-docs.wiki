@@ -35,6 +35,10 @@
 
    `git checkout v0.5.2`
 
+* If using ROS Groovy: Copy in the latest init script.
+
+   `git checkout origin/development init.sh`
+
 * Run the init script and provide the robot hostname [Baxter Hostname] as an argument.
 
    `./init.sh <Baxter Hostname>`
