@@ -7,6 +7,7 @@ The organization of this page is by general functionality, then by component, an
 * [Enabling the Robot] (#Enable Robot)
 * [Robot Calibration] (#Robot Calibration)
 * [Robot Description (URDF)] (#Robot Description (URDF\))
+* [Core Dump Manager (Filesystem)] (#Core Dump Manager (Filesystem\))
 * [Joints](#Joints)
     * [Arm Joints](#Arm Joints)
     * [Head Joints](#Head Joints)
@@ -34,17 +35,68 @@ _Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.
 Be sure that you 'Enable' the robot before attempting to control any of the motors.  The easiest method for controlling the robot is to use the `enable_robot.py` ROS executable found in the following example.
 *   [[Enable Robot Example]]
 
+
 <span id="Robot Calibration">&nbsp;</span>
 ## Robot Calibration
 There are two levels of calibration that can be run on Baxter to tune the joint state sensors from time to time.  The simpler procedure is Tare, and may be run weekly depending on use. The more thorough procedure is Calibration, which should be run approximately monthly.  The recommended way of running these procedures is using the provided Tools: 
 *   [[Tare]]
 *   [[Calibration]]
 
+
 <span id="Robot Description (URDF)">&nbsp;</span>
 ## Robot Description (URDF)
 Baxter automatically builds an appropriate URDF (Unified Robot Description Format) on boot and loads it onto the ROS Parameter Server, under the ROS parameter name `/robot_description`.  From here, it is accessible by rviz, tf and other ROS utilities that use the URDF.  If you want to grab a copy of the actual URDF xml file yourself, see the [[How To's|HowTo - Main]].
 *   [[Robot Description]]
 *   [[Getting the URDF|HowTo - Main]]
+
+
+<span id="Core Dump Manager (Filesystem)">&nbsp;</span>
+## Core Dump Manager (Filesystem)
+Use the Core Manager services to remove old core dump files from the robot's harddrive.  
+See the [[Core Dump Manager]] wiki page for complete information.
+
+_List Cores Service_  **[ _srv_ ]**  
+`/sdk/core_mgr/ls` ([`baxter_msgs/LSCores`][baxter_msgs-LSCores])  
++   _Call:_  
+    ```bash
+    $ rosservice call /sdk/core_mgr/ls
+    ```
+    _Returns:_  
+    ```bash
+    cores: ['<core-file-name-1>', '<core-file-name-2>', ... '<core-file-name-3>']
+    ```
++   Returns string of core dump file names in `cores`.
++   Will return an empty array if there are no core dumps currently on the robot.
+
+
+_Remove Cores Service_  **[ _srv_ ]**  
+`/sdk/core_mgr/rm` ([`baxter_msgs/RMCores`][baxter_msgs-RMCores])  
++   _Call:_  
+    ```bash
+    $ rosservice call /sdk/core_mgr/rm <core-file-name>
+    ```
+    _Returns:_
+    ```bash
+    err: <error_number> # 0, for success
+    err_str: '<error_string>'
+    ```
++   Call this service with the `<core-file-name>` argument set to the name of the core dump file to delete (see List Cores Service above). 
++   Attempts to remove the specified core dump file from the robot's harddrive.
+  - If successful: Returns '0' in `err` field.
+  - Else: Returns non-zero, integer error-code in `err` field and error information in `err_str` field.
++   From the command line, the file name string can be given as an argument with or without quotes.
+
+
+###### Example:
+```bash
+    # List existing core dumps
+    $ rosservice call /sdk/core_mgr/ls
+    cores: ['core-filename-111', 'core-filename-222']
+    # Delete specified core dump
+    $ rosservice call /sdk/core_mgr/rm 'core-filename-111'
+    err: 0
+    err_str: ''
+```
 
 
 <span id="Joints">&nbsp;</span>
