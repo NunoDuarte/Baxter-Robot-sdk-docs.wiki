@@ -11,16 +11,19 @@ When a program crashes, it may create a [core dump](http://en.wikipedia.org/wiki
 
 During normal operation, there should be no need to worry about these files.  However, if a user does get core dumps and wishes to delete the sometimes large files, the RSDK provides two tools for doing so in the form of ROS Services.  The first service returns a list of core dump filenames if any exist currently on the robot.  The second service takes one of these filenames as an argument and removes (deletes) the core dump file off the robot.
 
-## Usage
+## Basic Use Case
+List existing core dumps:
 ```bash
 $ rosservice call /sdk/core_mgr/ls 
 cores: ['core-filename-111', 'core-filename-222']
-
+```
+Delete specified core dump:
+```bash
 $ rosservice call /sdk/core_mgr/rm 'core-filename-111'
 err: 0
 err_str: ''
 ```
-
+## Usage
 ```bash
 $ rosservice list /sdk/core_mgr/
 /sdk/core_mgr/ls
