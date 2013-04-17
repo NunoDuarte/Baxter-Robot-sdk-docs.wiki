@@ -401,7 +401,7 @@ _Read Grasp Button Pressed_
 
 <span id="Lights">&nbsp;</span>
 ## Lights 
-* LEDs <span id="Lights">&nbsp;</span>
+* LEDs <span id="LEDs">&nbsp;</span>
   - [Head Halo (Red, Green)](#Halo LEDs)
   - [Sonar Rings (Yellow)](#Sonar LED Indicators)
   - [Navigator LEDs (inner, outer)](#Navigator Lights)
