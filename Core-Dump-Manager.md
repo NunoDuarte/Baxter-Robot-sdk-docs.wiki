@@ -1,11 +1,11 @@
 ## Summary
 Use the Core Manager services to remove old core dump files from your robot's harddrive.
 
-* [Overview](#Overview)
-* [Quickstart](#quickstart)
-* [Usage](#Usage)
-* [Documentation](#Documentation)
-* [Troubleshooting](#Troubleshooting)
+* [[Overview|Core Dump Manager#overview]]
+* [[Quickstart|Core Dump Manager#quickstart]]
+* [[Usage|Core Dump Manager#usage]]
+* [[Documentation|Core Dump Manager#documentation]]
+* [[Troubleshooting|Core Dump Manager#troubleshooting]]
 
 ## Overview
 When a program crashes, it may create a [core dump](http://en.wikipedia.org/wiki/Core_dump) file to record the state of the machine at the time of the crash.  This should not happen very often, as it is usually a sign of an unexpected behavior or error in the system.  In the event a core dump does occur on Baxter, these files are stored in the `/sys-log/cores/` directory in Baxter's [[FTP Logs Server|Use FTP to View Baxter Log Files]].
