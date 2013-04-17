@@ -79,18 +79,18 @@ Upon a successful delete, the **Remove Cores** service will return with 0 in the
 List and remove a single core dump:
 ```bash
 $ rosservice call /sdk/core_mgr/ls 
-cores: ['core-cameras_publisher-5699-1366048394', 'core-cameras_publisher-445-1366045831', 'core-cameras_publisher-31334-1366045214']
+cores: ['core-cameras_publisher-5699-1366048394', 'core-cameras_publisher-445-1366045831']
 $ rosservice call /sdk/core_mgr/rm core-cameras_publisher-5699-1366048394
 err: 0
 err_str: ''
 $ rosservice call /sdk/core_mgr/ls
-cores: ['core-cameras_publisher-445-1366045831', 'core-cameras_publisher-31334-1366045214']
+cores: ['core-cameras_publisher-445-1366045831']
 ```
 
 Attempt to remove a non-existant core dump and fail:
 ```bash
 $ rosservice call /sdk/core_mgr/ls
-cores: ['core-cameras_publisher-445-1366045831', 'core-cameras_publisher-31334-1366045214']
+cores: ['core-cameras_publisher-445-1366045831']
 $ rosservice call /sdk/core_mgr/rm core-cameras_publisher-5699-1366048394
 err: 2
 err_str: [Errno 2] No such file or directory: '/var/log/cores/core-cameras_publisher-5699-1366048394'
