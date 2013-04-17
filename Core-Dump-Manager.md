@@ -97,7 +97,10 @@ err_str: [Errno 2] No such file or directory: '/var/log/cores/core-cameras_publi
 ```
 
 ## Documentation
+### View Core Files on FTP Server
+By looking on Baxter's FTP server, you can navigate to the 'sys-logs' >> 'cores' directory to see any current core dumps.  This view will additionally show you the size and (robot) time when the files were created.  Normally the directory will be empty; this is a good thing.
 
+[[media/core_mgr-ftp-scrshot.png|align=center]]
 
 ## Troubleshooting
 For common issues related to core dumps or files on Baxter, check out the [[Troubleshooting page|Robot Filesystem - Troubleshooting]].
