@@ -2,7 +2,7 @@
 Use the Core Manager services to remove old core dump files from your robot's harddrive.
 
 * [Overview](#Overview)
-* [Quickstart](#Quickstart)
+* [Quickstart](#quickstart)
 * [Usage](#Usage)
 * [Documentation](#Documentation)
 * [Troubleshooting](#Troubleshooting)
