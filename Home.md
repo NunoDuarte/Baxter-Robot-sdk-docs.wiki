@@ -13,7 +13,7 @@ Welcome to the Rethink Robotics Baxter Research Robot wiki!
 * **[[Running Example Research SDK Programs]]**
    * [[Examples|Example Programs]]
 * **[[Tools]]**
-* **[[API Reference|API - Reference - Topics-and-Services]]**
+* **[[API Reference|API-Reference]]**
 * **[[Support]]**
    * [[How To's|HowTo - Main]]
    * [[FAQ]]
