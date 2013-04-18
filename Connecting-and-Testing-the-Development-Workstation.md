@@ -11,7 +11,7 @@
 * User can ping Baxter from a connected Development Workstation - validating network connectivity
 * User can execute this command from a connected Development Workstation - validating that ROS messages work across the network connection
 
-   `rostopic echo /rosout`
+   `$  rostopic echo /rosout`
 
 ## Steps
 
@@ -25,25 +25,25 @@
 
 * Set up the ROS environment
 
-   `source /opt/ros/electric/setup.sh`
+   `$ source /opt/ros/electric/setup.sh`
 
 * Add the IP address of the robot (refered to as the [Baxter IP Address] on this page) to /etc/hosts on the Development Workstation.  The IP Address of the robot will be provided at the time of shipment.
 
 * Ping the robot from the development workstation to check for connectivity.
 
-   `ping [Baxter IP Address]`
+   `$ ping [Baxter IP Address]`
 
 * Set the ROS_MASTER_URI environment variable
 
-   `export ROS_MASTER_URI=http://<Baxter IP Address>:11311`
+   `$ export ROS_MASTER_URI=http://<Baxter IP Address>:11311`
 
 * List rostopics using the rostopic command
 
-   `rostopic list`
+   `$ rostopic list`
 
 * Show output on /rosout topic
 
-   `rostopic echo /rosout`
+   `$ rostopic echo /rosout`
 
 ## Next Steps
 
