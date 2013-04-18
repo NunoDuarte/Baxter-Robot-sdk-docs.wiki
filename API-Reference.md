@@ -187,7 +187,7 @@ _Nod Head_
 +   Send True to nod!
 
   
-Example:  
+###### Example:
 ```bash
     # Check head position/state:  
     $ rostopic echo /sdk/robot/head/head_state
