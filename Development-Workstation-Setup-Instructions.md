@@ -41,7 +41,13 @@
 
         $ sudo apt-get install python-argparse
 
-## Ubuntu 12.04 - ROS Groovy - Installation Steps
+
+## Next Steps
+[[Connecting and Testing the Development Workstation]]
+
+- - -
+
+## Alternative Install: Ubuntu 12.04 - ROS Groovy - Installation Steps
 
 * Install Ubuntu 12.04 LTS. You can find the appropriate image <a href="http://releases.ubuntu.com/precise/">here</a>.
 
