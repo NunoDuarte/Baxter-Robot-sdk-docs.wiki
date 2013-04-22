@@ -1,6 +1,6 @@
 # Using the [[COMPONENT]]
 
-## Overview (of Feature)
+## Overview _(of Feature)_
 _"Baxter has N blah-blahs." -- what we are talking about on this page._
 
 * [[Hardware Info / Specs | Using the TEMPLATE#Hardware-Info]]
