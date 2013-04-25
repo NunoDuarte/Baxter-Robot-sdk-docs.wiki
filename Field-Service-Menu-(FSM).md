@@ -52,7 +52,7 @@ After [[Activating the FSM|Field Service Menu (FSM)#accessing-the-fsm]], the top
 
 ### Configuration Menu
 This menu provides access to Baxter's hostname, timezone, and network configuration information.  Information here is useful for setting up Baxter on your [[Network|Networking]].  
-[[/media/fsm/fsm_config.png|align=right|float]]
+[[/media/fsm/fsm_config.png|align=center]]
 
 * **Hostname** - Rename your Baxter (i.e. change robot computer's hostname)
   - Changing the Hostname will also change Baxter's network identity name.
