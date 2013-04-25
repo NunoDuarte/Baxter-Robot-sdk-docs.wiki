@@ -9,6 +9,7 @@ The Field Service Menu (FSM) is a pre-boot configuration menu that allows the us
 * [[Documentation|Field Service Menu (FSM)#documentation]]
 * [[Troubleshooting|Field Service Menu (FSM)#troubleshooting]]  
 
+[[/media/block_spacer.gif|align=right]]
 
 ## Overview
 The primary purpose of the Field Service Menu (FSM) is to give the user access to low-level, computer configuration options on the robot, especially:
