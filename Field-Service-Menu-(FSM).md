@@ -1,13 +1,13 @@
-## Summary - Field Service Menu (FSM)
+## Summary
 The Field Service Menu (FSM) is a pre-boot configuration menu that allows the user to do advanced tasks such as check network interface information, change the robot computer's hostname, and run low-level hardware checks.
 
 [[/media/fsm/fsm_config.png|height=200px|align=right|float]]
 
-* [[Overview|FSM#overview]]
-* [[Quickstart|FSM#quickstart]]
-* [[Usage|FSM#usage]]
-* [[Documentation|FSM#documentation]]
-* [[Troubleshooting|FSM#troubleshooting]]  
+* [[Overview|Field Service Menu (FSM)#overview]]
+* [[Quickstart|Field Service Menu (FSM)#quickstart]]
+* [[Usage|Field Service Menu (FSM)#usage]]
+* [[Documentation|Field Service Menu (FSM)#documentation]]
+* [[Troubleshooting|Field Service Menu (FSM)#troubleshooting]]  
 
 
 ## Overview
@@ -44,11 +44,11 @@ To disable the FSM from reappearing next boot:
 1.  Select the 'Disable field service menu' option and hit Enter.  
     
     You should now see a line near the top saying: `On next boot FSM will be disabled`
-2.  You can now leave the FSM through any of the normal [[Exit Actions|FSM#exit-actions]], such as Reboot Robot.
+2.  You can now leave the FSM through any of the normal [[Exit Actions|Field Service Menu (FSM)#exit-actions]], such as Reboot Robot.
 
 
 ## Menu Functions
-After [[Activating the FSM|FSM#accessing-the-fsm]], the top level of the Field Service Menu provides access to three sub-menus and shutdown/reboot options.
+After [[Activating the FSM|Field Service Menu (FSM)#accessing-the-fsm]], the top level of the Field Service Menu provides access to three sub-menus and shutdown/reboot options.
 
 ### Configuration Menu
 This menu provides access to Baxter's hostname, timezone, and network configuration information.  Information here is useful for setting up Baxter on your [[Network|Networking]].  
@@ -91,4 +91,3 @@ _Note: You can also leave the FSM via the Applications menu to go directly to no
 
 ## Troubleshooting
 For common issues related to core dumps or files on Baxter, check out the [[Troubleshooting page|Robot Computer - Troubleshooting]].
-
