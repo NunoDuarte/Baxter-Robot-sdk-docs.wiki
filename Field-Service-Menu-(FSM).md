@@ -4,10 +4,9 @@ The Field Service Menu (FSM) is a pre-boot configuration menu that allows the us
 [[/media/fsm/fsm_config.png|height=200px|align=right|float]]
 
 * [[Overview|Field Service Menu (FSM)#overview]]
-* [[Quickstart|Field Service Menu (FSM)#quickstart]]
-* [[Usage|Field Service Menu (FSM)#usage]]
-* [[Documentation|Field Service Menu (FSM)#documentation]]
-* [[Troubleshooting|Field Service Menu (FSM)#troubleshooting]]  
+* [[Quickstart|Field Service Menu (FSM)#quickstart---fsm-activation--deactivation]]
+* [[Menu Functions|Field Service Menu (FSM)#menu-functions]]
+ * [[Troubleshooting|Field Service Menu (FSM)#troubleshooting]]  
 
 [[/media/block_spacer.gif|align=right]]
 
@@ -79,12 +78,12 @@ The Tests menu provides a number of low-level hardware tests that can be run to 
 * To run a test, select the test from the menu and follow the on-screen instructions.
 
 ### Exit Actions
-* Disable field service menu
+* **Disable field service menu**
   - Select to disable the FSM from appearing at boot-up.
   - _Note:_ By default, accessing the FSM will enable it for future boots.
-* Reboot Robot
+* **Reboot Robot**
   - Shuts down the robot computer and hardware, then restarts the robot, reflashing the controller boards and configurations if needed.
-* Shutdown Robot
+* **Shutdown Robot**
   - Shuts down the entire robot.  Use to power off the robot, or do a hard-restart of the robot to ensure new configurations or firmware are written to the hardware.
     
 _Note: You can also leave the FSM via the Applications menu to go directly to normal RSDK operation._
