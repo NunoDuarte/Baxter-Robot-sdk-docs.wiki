@@ -6,7 +6,7 @@ The Field Service Menu (FSM) is a pre-boot configuration menu that allows the us
 * [[Overview|Field Service Menu (FSM)#overview]]
 * [[Quickstart|Field Service Menu (FSM)#quickstart---fsm-activation--deactivation]]
 * [[Menu Functions|Field Service Menu (FSM)#menu-functions]]
- * [[Troubleshooting|Field Service Menu (FSM)#troubleshooting]]  
+* [[Troubleshooting|Field Service Menu (FSM)#troubleshooting]]  
 
 [[/media/block_spacer.gif|align=right]]
 
