@@ -4,5 +4,5 @@ Baxter comes in two variants.
 * The Baxter Manufacturing Robot comes preloaded with a manufacturing application that allows Baxter to work in a manufacturing setting with behavioral-based robotics.  The datasheet for the Baxter Standard Robot may be found [[here|resources/BaxterDataSheet.pdf]] - please note that while the hardware platform for this robot and the Baxter Research robot are similar, parts of the datasheet refer to the standard manufacturing software running on Baxter and do not apply to the Baxter Research Robot.  
 * The Baxter Research Robot loaded with the Research SDK allows researchers to develop their own custom applications on the robot, exploring areas such as human-robot interactions, collaborative robotics, planning, and more.
 
-[[media/Baxter.JPG|alt=Baxter|width=300px]]
+[[/media/Baxter.JPG|alt=Baxter|width=300px]]
 

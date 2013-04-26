@@ -8,7 +8,7 @@ From an init'ed environment, run the command:
 ```
 
 This will bring up the rxconsole interface and immediately start displaying log messages.  You can filter using the pattern matching rules at the bottom.  
-[[media/tools/rxconsole-err1.png]]
+[[/media/tools/rxconsole-err1.png|align=center]]
 
 **Note:** If there is a flood of error messages, as can happen when there is an actual hardware error, rxconsole has a tendency to easily get overrun and come to a stand-still.  This is why it is often useful to hit 'Pauste' on rxconsoole as soon as it comes up, then select your desired filter options.
 

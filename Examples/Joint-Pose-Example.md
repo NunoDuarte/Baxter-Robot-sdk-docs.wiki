@@ -14,7 +14,7 @@ The Joint Position Control Examples demonstrate how to use position control to m
 ## Overview
 The joint pose example uses joint position control of Baxter's arms. Either the keyboard or a joystick can be used as a controller. Joint names are labeled below.
 
-[[media/joint_description.png|width=340px|height=386px]]
+[[/media/joint_description.png|width=340px|height=386px]]
 
 _**Note:** For control of Head Joints, see the [[Head Wobbler Example|Head Movement Example]]._
 
@@ -48,7 +48,7 @@ $ roslaunch joint_position joystick.launch joystick:=logitech
 
 **Joystick button mappings are as follows**:
 
-[[media/Joystick.jpg]]
+[[/media/Joystick.jpg]]
 
 rightTrigger: left gripper close
 

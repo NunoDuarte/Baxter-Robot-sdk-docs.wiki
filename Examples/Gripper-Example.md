@@ -69,7 +69,7 @@ To run the example:
 
 Press any keyboard key to quit.  _(And no, the 'joystick left <-> robot right' mappings are not typos; they assume the user is in front of the robot when using the joystick.)_
 
-
+[[/media/Joystick.jpg]]
 
 Buttons | Action                       | Buttons | Action
 --- | ---                              | --- | ---
