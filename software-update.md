@@ -3,7 +3,7 @@
 Use software update to update SDK software when patches or updates are available.
 
 ## Overview
-When software updates are available, Rethink robotics software support will notify you, and you may update are you convenience. Update files must be put on a fat32 usb stick and inserted into your robot before running the following steps. Please contact support to get get update files.
+When software updates are available, Rethink robotics software support will notify you, and you may update at your convenience. Update files must be put on a fat32 usb stick and inserted into your robot before running the following steps. Please contact support to get the software update files.
 
 ## Usage
 Start software update from an RSDK terminal session using:
