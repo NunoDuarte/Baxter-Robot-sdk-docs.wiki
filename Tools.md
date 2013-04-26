@@ -15,6 +15,7 @@
 ### Maintenance
 - Software
   - [[Core Dump Management|Core Dump Manager]]
+  - [[Software version|software version]]
 - Hardware
   - [[Tare]] - Light arm re-zeroing
   - [[Calibration]] - Deep arm re-calibration
