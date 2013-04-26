@@ -14,6 +14,9 @@ The Baxter Research Robot uses ROS to communicate with the user's Development Wo
 ## Network Configurations
 
 
+[[/media/RSDK_Network1.png|width=600px|height=600px]]
+
+[[/media/RSDK_Network2.png|width=600px|height=600px]]
 
 ## Documentation
 
