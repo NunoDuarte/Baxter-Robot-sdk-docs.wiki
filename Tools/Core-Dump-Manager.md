@@ -8,7 +8,7 @@ Use the Core Manager services to remove old core dump files from your robot's ha
 * [[Troubleshooting|Core Dump Manager#troubleshooting]]
 
 ## Overview
-When a program crashes, it may create a [core dump](http://en.wikipedia.org/wiki/Core_dump) file to record the state of the machine at the time of the crash.  This should not happen very often, as it is usually a sign of an unexpected behavior or error in the system.  In the event a core dump does occur on Baxter, these files are stored in the `/sys-log/cores/` directory in Baxter's [[FTP Logs Server|Use FTP to View Baxter Log Files]].
+When a program crashes, it may create a [core dump](http://en.wikipedia.org/wiki/Core_dump) file to record the state of the machine at the time of the crash.  This should not happen very often, as it is usually a sign of an unexpected behavior or error in the system.  In the event a core dump does occur on Baxter, these files are stored in the `/sys-log/cores/` directory in Baxter's [[FTP Logs Server|FTP Log Files]].
 
 During normal operation, there should be no need to worry about these files.  However, if a user does get core dumps and wishes to delete the sometimes large files, the RSDK provides two tools for doing so in the form of ROS Services.  The first service returns a list of core dump file names if any exist currently on the robot.  The second service takes one of these file names as an argument and removes (deletes) the core dump file off the robot.
 
@@ -35,7 +35,7 @@ Remove core dump files with the Core Manager in two steps:
 
 You can call the two [ROS Services](http://www.ros.org/wiki/Services) from the command-line using the standard [rosservice](http://www.ros.org/wiki/rosservice) tool, e.g:  `$ rosservice call <service_name> [arguments]`.  The service Type will show you the arguments (if any) and the format of the return values.
 
-_**Tip:** You can also easily identify core dumps using the [[Baxter FTP Server|Use FTP to View Baxter Log Files]], looking under the `/sys-log/cores` directory._
+_**Tip:** You can also easily identify core dumps using the [[Baxter FTP Server|FTP Log Files]], looking under the `/sys-log/cores` directory._
 
 ### List Cores Service
 Call this service to return a list of core dump files currently on Baxter.  There are no arguments and the file names are returned as an array of strings.
