@@ -17,8 +17,8 @@ What to do when something is just not right?  Here are some starter steps you ca
     - [[Robot Monitor|Tools - robot_monitor]]
     - [[rviz]]
     - [[rxconsole|Tools - rxconsole]]
-    - [[rxbag  (rosbag)|Tools - rxbag]]
-    - [[rxplot|Tools - rxplot]]
+    - [rxbag (rosbag)](http://ros.org/wiki/rxbag) - Record, view, and playback ROS topics ([Command-line reference](http://ros.org/wiki/rxbag/Commandline))
+    - [rxplot](http://ros.org/wiki/rxplot) - Plot ROS topics data on a simple graph (Numerical and boolean data)
 
 ---
 <span id="Understanding the Problem">&nbsp;</span>
@@ -32,7 +32,7 @@ The first question is determining if you are facing a Hardware problem or a Soft
 If you face a Hardware problem, you will want to contact your customer service representative and start working with them to further diagnose the issue, and possibly schedule a service call.
 
 #### Software Issues
-If your problem doesn't seem to be related to a physical component of the robot, then you'll need to figure out if the issue is in the Software - and furthermore, _which_ Software. The three major players in the software system will be ROS, the Research SDK (both on-robot and on-development machine), and of course, your own code. ROS introspection features and the Topic/Service based communication help out to easily inspect what's going on when debugging your code.  Useful tools include [[rviz]] and [[rxbag (rosbag)|Tools - rxbag]].
+If your problem doesn't seem to be related to a physical component of the robot, then you'll need to figure out if the issue is in the Software - and furthermore, _which_ Software. The three major players in the software system will be ROS, the Research SDK (both on-robot and on-development machine), and of course, your own code. ROS introspection features and the Topic/Service based communication help out to easily inspect what's going on when debugging your code.  Useful tools include [[rviz]] and [rxbag (rosbag)](http://ros.org/wiki/rxbag).
 
 If you think you're having a software problem, checkout some of the other tools on the wiki and also the ROS documentation.  If you've found a bug in the software, you can also see if it's in our GitHub tickting system, and if not, please add it! =)
 
