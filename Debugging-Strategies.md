@@ -10,6 +10,8 @@ What to do when something is just not right?  Here are some starter steps you ca
 * ROS Topics and Messages
     - /rosout  (/rosout_agg)
     - /diagnostics  (/diagnostics_agg)
+* Robot Log Files
+  - [[FTP Log File Server|FTP Log Files]]
 * ROS Logs & Bags
 * Tools
     - [[Robot Monitor|Tools - robot_monitor]]
@@ -43,4 +45,3 @@ One of the first steps in diagnosing any problem is gathering more information. 
 
 <span id="Diagnostics">&nbsp;</span>
 ### Diagnostics
-
