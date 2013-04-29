@@ -1,42 +1,36 @@
 ## Summary
-The Head "Wobbler" Example randomly moves the head to demonstrate using the head pan and nod interfaces.
+The IK Test example shows the very basics of calling the on-robot Inverse-Kinematics (IK) Service to obtain a joint angles solution for a given endpoint Cartesian point & orientation.
 
-* [[Quickstart|Head Movement Example#quickstart]]
-* [[Overview|Head Movement Example#overview]]
-* [[Interfaces|Head Movement Example#interfaces]]
-  - [[ROS APIs|Head Movement Example#ros-apis]]
-  - [[baxter_interface APIs|Head Movement Example#baxter_interface-APIs]]
-* [[Troubleshooting|Head Movement Example#troubleshooting]]
+* [[Quickstart|IK Service Example#quickstart]]
+* [[Overview|IK Service Example#overview]]
+* [[Interfaces|IK Service Example#interfaces]]
+  - [[ROS APIs|IK Service Example#ros-apis]]
+  - [[baxter_interface APIs|IK Service Example#baxter_interface-APIs]]
+* [[Troubleshooting|IK Service Example#troubleshooting]]
 
 ## Quickstart
-From an [[RSDK shell]], run the **wobbler.py** demo from the head_control package:  
+From an [[RSDK shell]], run the **ik_test.py** demo from the inverse_kinematics package, with an argument of 'left' or 'right' arm, Ex:  
     ```bash
-    $ rosrun head_control wobbler.py  
+    $ rosrun inverse_kinematics ik_test.py left
     ```
-Baxter's head will nod and begin panning left and right to random angles.
+The test will call the IK Service for a hard-coded Cartesian [Pose](http://ros.org/doc/api/geometry_msgs/html/msg/Pose.html) for the given arm. The response will then be printed to the screen with the found joint solution and a True/False if the solution is a valid configuration for Baxter's arm.
 
 ## Overview
-IK Example [#6809]  
-There is a new example in the sdk called ‘inverse_kinematics’. It is an example of how to communicate with a robot-side ros node that provides an IK service. This node is the same as a node we use in production; the interface was not created for the SDK.  
-The example script simply calls the service for a canonical cartesian point + orientation for either the left or right arm and as such merely provides the most basic example of how to call this service. Note that we provide this service just to have some out of the box method for IK without having to port a bunch of our robot code to the SDK side, or reimplement sdk-side IK some other way. For anything needing high-performance IK, it makes a lot more sense to implement it on the dev machine
+The 'inverse_kinematics' test code is an example of how to communicate with a robot-side ROS node that provides an Inverse-Kinematics (IK) service.  Normal arm control is done using joint angles or states; for instance, [[position joint control|Joint Pose Example]] allows the user to set the position in radians for each shoulder, elbow, and wrist joint. Often in robotics manipulation, it can be useful to work in the Cartesian space of the arm's endpoint.  [Inverse Kinematics](http://en.wikipedia.org/wiki/Inverse_kinematics) is used to convert between the Cartesian (x,y,z, roll, pitch, yaw) space representation, to actual controllable 7-DOF joint states.  
 
+The example script simply calls the service for a canonical Cartesian point + orientation for either the left or right arm and as such merely provides the most basic example of how to use this service. Note that we provide this service just to have some out of the box method for IK.  The complicated nature of 7-DOF Inverse Kinematics control, usually means the best IK implementations are customized for a specific use case.  The node is not a complete Cartesian control solution, just a rudimentary solver exposed for convenience in elementary situations.
 
-Baxter's head can move up and down in a _nod_ motion, and rotate left-to-right in a _pan_ motion.  The head nod motion is a single action that can be triggered to run, but cannot be set to a specific angle.  The pan motion swings Baxter's 'face' (a.k.a. screen) to a settable angle, rotating around the vertical axes of the head.
+For anything needing high-performance IK, it makes a lot more sense to implement it on the development machine.
 
-The head wobbler example is intented to be a simple demo whose code can be examined to learn how to use the head and demonstrate the use of the [[baxter_interface|Baxter Interface]] Head class.  The non-interactive demo calls the `command_nod()` function and then sets the head pan to a few randomly generated angles, waiting in between each in order to give enough time for the head to move there.
-
-For more information on Baxter's head, see [[Using the Head]].
+For more information on Arm Control, see [[Using the Arms]].
 
 ## Interfaces
 ### ROS APIs
-_See the [[API Reference|API Reference#head-joints]] page for details._  
-* Nod Head: `/sdk/robot/head/command_head_nod`  
-* Pan Head: `/sdk/robot/head/command_head_pan`  
+_See the [[API Reference|API Reference#arm-joints]] page for details._  
+* IK Solver Service: `/sdk/robot/limb/<limb>/solve_ik_position`  
 
 ### baxter_interface APIs
-* Head class: `head.py`
-  - `command_nod()`
-  - `set_pan( <angle> )`
+_None used._
 
 ## Troubleshooting
-For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
+For common issues using examples with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
