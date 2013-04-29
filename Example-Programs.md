@@ -1,18 +1,25 @@
 The following Baxter Example programs can be run from the development workstation.
 
-[[Enable Robot Example]]
+[[Enable Robot Example]]  _(Start Here)_ -  Fundamental tool for Enabling Baxter before use and checking state.
 
-[[Joint Pose Example]]
+#### Movement
+[[Joint Pose Example]] - Joystick and Keyboard control for the grippers.
 
-[[Wobbler Example]] (Velocity Control)
+[[Wobbler Example]] (Velocity Control) - Simple demo that moves the arm with sinusoidal joint velocities.
 
-[[Gripper Example]]
+[[IK Service Example]] - Basic use of Inverse Kinematics solver service.
 
-[[View Cameras Example|image_view]]
+[[Head Movement Example]] - Simple demo moving and nodding the head.
 
-[[Display Image Example]]
+[[Gripper Example]] - Joystick and Keyboard control for the grippers.
 
-[[I/O Example|Input Output Example]]
+
+### Input and Output
+[[View Cameras Example|image_view]] - Simple tool for viewing camera feed on development machine.
+
+[[Screen Display|Display Image Example]] - Example tool for displaying image files (png, jpeg) on the Head Screen.
+
+[[I/O Example|Input Output Example]] - Flash the lights on the digital outputs.
 
 
 
