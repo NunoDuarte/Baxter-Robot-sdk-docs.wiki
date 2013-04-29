@@ -5,7 +5,7 @@ The IK Test example shows the very basics of calling the on-robot Inverse-Kinema
 * [[Overview|IK Service Example#overview]]
 * [[Interfaces|IK Service Example#interfaces]]
   - [[ROS APIs|IK Service Example#ros-apis]]
-  - [[baxter_interface APIs|IK Service Example#baxter_interface-APIs]]
+* [[Using the IK Solution to Move the Arms|IK Service Example#using-the-ik-solution-response]]
 * [[Troubleshooting|IK Service Example#troubleshooting]]
 
 ## Quickstart
@@ -32,5 +32,40 @@ _See the [[API Reference|API Reference#arm-joints]] page for details._
 ### baxter_interface APIs
 _None used._
 
+## Using the IK Solution Response
+The format of the SolvePositionIK Service Response is an array of [`baxter_msgs/JointPositions`][baxter_msgs-JointPositions] solutions and a boolean array that return if the solution is valid.  To use the SolvePositionIK response to control the arm joints, you can use the values returned in the JointPositions ROS message to command the arm via the Limb interface.
+
+As a rudimentary learning example, try building off the inverse_kinematics python example by adding a Limb interface and using the `set_positions()` function.  By extracting the arrays of joint names and positions into a dictionary, you can pass in the found angles to `set_positions()` to move the arm joints to the desired solution, with something along the lines of:
+
+```python
+    ...
+    ikreq.pose_stamp.append(poses[limb])
+    try:
+        resp = iksvc(ikreq)
+    ...
+    # reformat the solution arrays into a dictionary
+    joint_solution = dict(zip(resp.joints[0].names, resp.joints[0].angles))
+    # set arm joint positions to solution
+    arm = baxter_interface.Limb(limb)
+    while not rospy.is_shutdown():
+        arm.set_positions(joint_solution)
+        rospy.sleep(0.01)
+```
+
+_**Note:** This is not a complete solution, as you will also need to add code to enable the robot, as is done in other arm control examples.  Check out the main function of the 'joint_positions' `file_playback.py` example for reference._
+
 ## Troubleshooting
 For common issues using examples with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
+
+
+<span id="Links">&nbsp;</span>
+[baxter_msgs-JointCommandMode0]: </RethinkRobotics/sdk-docs/wiki/api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointCommandMode.html>
+[baxter_msgs-JointCommandMode1]: </RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointCommandMode.msg>
+[baxter_msgs-JointCommandMode]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointCommandMode.msg>
+[baxter_msgs-JointPositions]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointPositions.msg>
+[baxter_msgs-JointTorques]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointTorques.msg>
+[baxter_msgs-JointVelocities]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointVelocities.msg>
+[baxter_msgs-LSCores]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_msgs/srv/LSCores.srv>
+[baxter_msgs-RMCores]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_msgs/srv/RMCores.srv>
+
+[sensor_msgs-JointState]: http://www.ros.org/doc/api/sensor_msgs/html/msg/JointState.html
