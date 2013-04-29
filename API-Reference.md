@@ -11,6 +11,7 @@ The organization of this page is by general functionality, then by component, an
 * [Joints](#Joints)
     * [Arm Joints](#Arm Joints)
     * [Head Joints](#Head Joints)
+* [Cartesian](#Cartesian)
 * [Grippers (End-Effectors)](#Grippers (End-Effectors\))
 * [Sensors](#Sensors)
     * [Accelerometers](#Accelerometers)
@@ -196,6 +197,18 @@ _Nod Head_
     # Make head nod up-down:  
     $ rostopic pub /robot/head/command_head_nod std_msgs/Bool True
 ```
+
+- - -
+- - -
+<span id="Cartesian">&nbsp;</span>
+## Cartesian (Endpoint State)
+---
+Published at 100 Hz, the endpoint state topic provides the current Cartesian Position, Velocity and Effort at the endpoint for either limb.
+
+#### Endpoint State
+_Endpoint State_  
+`/sdk/robot/limb/<side>/endpoint/state` ([`baxter_msgs/EndpointState`][baxter_msgs-EndpointState]) 
++   The endpoint state message provides the current `position/orientation pose`, `linear/angular velocity`, and `force/torque effort` of the robot end-effector at 100 Hz. Pose is in Meters, Velocity in m/s, Effort in Nm.
 
 - - -
 - - -
@@ -675,6 +688,7 @@ For more information on displaying images to Baxter's LCD screen, see the [[Disp
 [baxter_msgs-RobustControllerStatus]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/RobustControllerStatus.msg>
 [baxter_msgs-TareData]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/TareData.msg>
 [baxter_msgs-TareEnable]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/TareEnable.msg>
+[baxter_msgs-EndpointState]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_msgs/msg/EndpointState.msg>
 
 
 [sensor_msgs-JointState]: http://www.ros.org/doc/api/sensor_msgs/html/msg/JointState.html
