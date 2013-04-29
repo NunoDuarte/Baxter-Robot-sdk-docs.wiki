@@ -11,7 +11,7 @@ The organization of this page is by general functionality, then by component, an
 * [Joints](#Joints)
     * [Arm Joints](#Arm Joints)
     * [Head Joints](#Head Joints)
-* [Cartesian](#Cartesian)
+* [Cartesian (Endpoint State)](#Cartesian)
 * [Grippers (End-Effectors)](#Grippers (End-Effectors\))
 * [Sensors](#Sensors)
     * [Accelerometers](#Accelerometers)
@@ -261,13 +261,12 @@ _Direct Gripper Control_
 _Additional Gripper State_  
 +   `/sdk/robot/limb/<side>/accessory/gripper/identity` ([`baxter_msgs/GripperIdentity`][baxter_msgs-GripperIdentity])  
 +   `/sdk/robot/limb/<side>/accessory/gripper/properties` ([`baxter_msgs/GripperProperties`][baxter_msgs-GripperProperties])  
-+   `/robot/limb/<side>/accessory/gripper/set_enabled` ([`std_msgs/Bool`][std_msgs-Bool])  
-+   `/robot/limb/<side>/accessory/gripper/set_reverse` ([`std_msgs/Bool`][std_msgs-Bool])  
-
 
 _Additional Gripper Control_  
 +   `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` ([`std_msgs/Empty`][std_msgs-Empty])  
 +   `/robot/limb/<side>/accessory/gripper/command_goto` ([`std_msgs/Float32`][std_msgs-Float32])  
++   `/robot/limb/<side>/accessory/gripper/set_reverse` ([`std_msgs/Bool`][std_msgs-Bool])  
++   `/robot/limb/<side>/accessory/gripper/set_enabled` ([`std_msgs/Bool`][std_msgs-Bool])  
 
 - - -
 - - -
