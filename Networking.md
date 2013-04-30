@@ -64,6 +64,12 @@ The recommended network configuration is to connect your development workstation
 
 [[/media/RSDK_Network2.png|width=600px|height=600px]]
 
+### Connect Directly To Corporate Or University Network
+
+Another viable networking configuration is to connect Baxter directly to your corporate or university network. Here you need to make sure that a DHCP server is available, and that your name server can resolve baxter's hostname to an IP address. If you plan on using DHCP reservation using Baxter's MAC address, you can get the MAC address by using the [[Field Service Menu (FSM)]].
+
+Configuring Baxter to use a static IP address is not possible at this time.
+
 ## Documentation
 
 ## Troubleshooting
