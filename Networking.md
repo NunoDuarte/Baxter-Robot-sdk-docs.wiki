@@ -1,5 +1,5 @@
 ## Summary
-The Baxter Research Robot uses ROS to communicate with the user's Development Workstation.  This requires a network to be established between Baxter and the Workstation with full bi-directional connectivity.  If you have trouble connecting to your Baxter, see this page for our Recommended Network Setup and other common network debugging steps.
+The Baxter Research Robot uses ROS to communicate with the user's Development Workstation.  This requires an ethernet network to be established between Baxter and the Workstation with full bi-directional connectivity.  If you have trouble connecting to your Baxter, see this page for our Recommended Network Setup and other common network debugging steps.
 
 * [[Overview|Networking#overview]]
 * [[Basic Requirements|Networking#Basic-Requirements]]
@@ -15,15 +15,15 @@ The Baxter Research Robot uses ROS to communicate with the user's Development Wo
 
 ### Simple Network Configuration
 
-If you do not have a DHCP server and other networking infrastructure, or would just rather prefer to connect your development workstation directly to Baxter, you can do so using the following network configuration and steps.
+If you do not have a DHCP server or other networking infrastructure, or would just prefer to connect your development workstation directly to Baxter, you can do so using the following network configuration and steps.
 
 
 [[/media/RSDK_Network1.png|width=600px|height=600px]]
 
 * Shutdown Baxter and disconnect ethernet cable.
-* Connect the laptop to Baxter using a Category 5 ethernet cable.
+* Connect the laptop/workstation to Baxter using a Category 5 ethernet cable.
 * Power up Baxter.
-* Disable firewall on laptop:
+* Disable firewall on laptop if necessary:
 
      $ sudo ufw disable
 
@@ -54,7 +54,7 @@ $ avahi-browse -a -r
 
 ### Recommended Network Configuration
 
-The recommended network configuration is to connect both your development workstation and your Baxter to an all in one SOHO router/firewall similar to the Linksys EA-Series routers. This type of router provides DHCP and other networking services that you can use, and has the benefit of keeping the network traffic off of your main network. It also allows the development workstation access to the Rethink Robotics github repo for code and documentation.
+The recommended network configuration is to connect your development workstation and your Baxter to an all in one SOHO router/firewall similar to the Linksys EA-Series routers. This type of router provides DHCP and other networking services, and has the benefit of keeping the network traffic off of your main network. It also allows the development workstation access to internet in particular, the Rethink Robotics github repo for code and documentation.
 
 [[/media/RSDK_Network2.png|width=600px|height=600px]]
 
