@@ -2,6 +2,12 @@
 ## Summary
 Use gripper control as an example of controlling Baxter's grippers.
 
+* [[Overview|Gripper Example#overview]]
+* _Running the Example:_
+   * [[Usage (Keyboard Control)|Gripper Example#keyboard-control]]
+   * [[Joystick Control|Gripper Example#joystick-control]]
+* [[Troubleshooting|Gripper Example#troubleshooting]]
+
 ## Overview
 Uses the keyboard or joystick to control Baxters grippers. Position, velocity, holding, and moving force can be controlled and sensed. Both logitech and xbox game controllers are supported.
 
