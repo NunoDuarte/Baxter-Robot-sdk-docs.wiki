@@ -13,8 +13,48 @@ The Baxter Research Robot uses ROS to communicate with the user's Development Wo
 
 ## Network Configurations
 
+### Simple Network Configuration
+
+If you do not have a DHCP server and other networking infrastructure, or would just rather prefer to connect your development workstation directly to Baxter, you can do so using the following network configuration and steps.
+
 
 [[/media/RSDK_Network1.png|width=600px|height=600px]]
+
+* Shutdown Baxter and disconnect ethernet cable.
+* Connect the laptop to Baxter using a Category 5 ethernet cable.
+* Power up Baxter.
+* Disable firewall on laptop:
+
+     $ sudo ufw disable
+
+* Check status of eth0:
+
+     $ ifconfig eth0
+
+* Shutdown the ethernet connection on eth0:
+
+     $ sudo ifconfig eth0 down
+
+* Use Avahi to designate an IP address to eth0 (do not close the terminal after running avahi-autoipd):
+
+     $ sudo avahi-autoipd eth0
+
+* Make sure an IP address is successfully claimed. eg:
+
+Found user 'avahi-autoipd' (UID 104) and group 'avahi-autoipd' (GID 111).
+Successfully called chroot().
+Successfully dropped root privileges.
+Starting with address 169.254.8.16
+Callout BIND, address 169.254.8.16 on interface eth0
+Successfully claimed IP address 169.254.8.16
+
+* Find the local hostname of the robot by running avahi-browse:
+
+$ avahi-browse -a -r
+
+### Recommended Network Configuration
+
+The recommended network configuration is to connect both your development workstation and your Baxter to an all in one SOHO router/firewall similar to the Linksys EA-Series routers. This type of router provides DHCP and other networking services that you can use, and has the benefit of keeping the network traffic off of your main network. It also allows the development workstation access to the Rethink Robotics github repo for code and documentation.
 
 [[/media/RSDK_Network2.png|width=600px|height=600px]]
 
