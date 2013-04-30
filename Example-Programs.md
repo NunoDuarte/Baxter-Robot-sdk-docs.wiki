@@ -13,6 +13,7 @@ The following Baxter Example programs can be run from the development workstatio
 
 [[Gripper Example]] - Joystick and Keyboard control for the grippers.
 
+[[Puppet Example]] - (Velocity Control) - Simple demo which mirrors moves of one arm on the other in 0 G.
 
 ### Input and Output
 [[View Cameras Example|image_view]] - Simple tool for viewing camera feed on development machine.
