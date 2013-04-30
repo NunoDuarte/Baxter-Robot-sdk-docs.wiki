@@ -23,6 +23,8 @@
 
    * Connect the Developer Machine to the ethernet switch with a second ethernet cable
 
+Additional network setup details can be found here. [[Networking]]
+
 * Set up the ROS environment
 
    `$ source /opt/ros/electric/setup.sh`
