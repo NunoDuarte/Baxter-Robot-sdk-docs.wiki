@@ -46,8 +46,6 @@ $ roslaunch joint_position joystick.launch joystick:=logitech
 
 **Note:** This method uses an included ROS launch file to start both joint pose example and joy_node using the roslaunch tool. You can exit the joint_position example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
 
-------
----
 ### Joystick Button Mappings
 **NOTE: Don't forget to calibrate each gripper before using gripper open/close.**  
 
