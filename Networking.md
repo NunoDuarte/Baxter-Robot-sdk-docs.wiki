@@ -13,7 +13,7 @@ The Baxter Research Robot uses ROS to communicate with the user's Development Wo
 
 Baxter must be connected to a development workstation which uses ROS over an ethernet network to communicate bi-directionally.
 
-Baxter's hostname can be configured using the field service menu if you do not like the one given out at the factory which matches its serial number.
+Baxter's hostname can be configured using the [[Field Service Menu (FSM)]] if you do not like the one given out at the factory which matches its serial number.
 
 Also, the MAC address of Baxter can be found with the same field service menu.
 
