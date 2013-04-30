@@ -157,6 +157,14 @@ _Switching Modes_
 +   Publish a `JointCommandMode` message to the `joint_command_mode` topic for a given arm to set the arm into the desired control mode.
 +   Constants for each mode are defined in the `JointCommandMode` message type.
 
+### Collision Avoidance
+_**Warning:** Potentially Dangerous Control Mode._  
+In certain situations, collision avoidance (forces applied to the joints to avoid self collision) are undesirable.  
+
+_Torso Collision Avoidance_  
+`/robot/limb/right/CollisionAvoidance/suppress_body_avoidance` ([`std_msgs/Empty`][std_msgs-Empty]) 
++   To disable torso self collision avoidance, a std_msgs/Empty message must be published at a rate greater than 5 Hz.
+&nbsp;&nbsp;
 
 <span id="Head Joints">&nbsp;</span>
 ## Head Joints
