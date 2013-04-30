@@ -46,49 +46,37 @@ $ roslaunch joint_position joystick.launch joystick:=logitech
 
 **Note:** This method uses an included ROS launch file to start both joint pose example and joy_node using the roslaunch tool. You can exit the joint_position example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
 
-**Joystick button mappings are as follows**:
+------
+---
+### Joystick Button Mappings
+**NOTE: Don't forget to calibrate each gripper before using gripper open/close.**  
+
+
+_(And no, the 'joystick left <-> robot right' mappings are not typos; they assume the user is in front of the robot when using the joystick.)_
 
 [[/media/Joystick.jpg]]
 
-rightTrigger: left gripper close
+Buttons | Action                       | Buttons | Action
+--- | ---                              | --- | ---
+Function 1 or 2 _(e.g. Select/Select)_ | Help | _\<Any Keyboard key\>_ | Quit
+ |  |  | 
+Left Button (X)     | right: gripper calibrate      | Right Button (B)   | left: gripper calibrate
+Top Button (Y)    |           | Bottom Button (A)  | 
+ |  |  | 
+Left Trigger _[PRESS]_    | right: gripper close  | Right Trigger _[PRESS]_    | left: gripper close
+Left Trigger _[RELEASE]_  | right: gripper open   | Right Trigger _[RELEASE]_  | left: gripper open
+Left Bumper               | right: cycle `<current joints> +1`   | Right Bumper               | left: cycle `<current joints> +1`
 
-rightTrigger: left gripper open
+Stick Axes | Action
+--- | --- 
+Left Stick Horizontal    | right:  increase/decrease `<current joint 1>` (s0)
+Left Stick Vertical    | right:  increase/decrease `<current joint 2>` (s1)
+Right Stick Horizontal   | left:  increase/decrease `<current joint 1>` (s0)
+Right Stick Vertical   | left:  increase/decrease `<current joint 2>` (s1)
 
-leftTrigger: right gripper close
+Press any keyboard key to quit.  
 
-leftTrigger: right gripper open
-
-leftStickHorz: right inc S0
-
-leftStickHorz: right dec S0
-
-rightStickHorz: left inc S0
-
-rightStickHorz: left dec S0
-
-leftStickVert: right inc S1
-
-leftStickVert: right dec S1
-
-rightStickVert: left inc S1
-
-rightStickVert: left dec S1
-
-rightBumper: left: cycle joint
-
-leftBumper: right: cycle joint
-
-btnRight(B): left calibrate
-
-btnLeft(X): right calibrate
-
-function1: help
-
-function2: help
-
-press any key to stop. 
-
-**Note:**  The left and right bumper buttons will cycle through the joints that are controlled with the left and right stick.  The order the joints are cycled through is S0-S1-E0-E1-W0-W1-W2.
+**Note:**  The left and right bumper buttons will cycle through the joints that are controlled with the left and right stick (`<current joint 1>` and `<current joint 2>`).  The order the joints are cycled through is S0-S1-E0-E1-W0-W1-W2.
 
 ### Alternative Manual Start
 Alternatively, you can run the joint pose **example** and the **joy_node** (joystick driver) independently in their own shells:
