@@ -1,6 +1,6 @@
 ## Prerequisites
 
-* You have completed all of the [[Getting Started - Setup|Getting Started]] instructions for setting up your robot and development machine.
+* You have completed all of the [[Getting Started - Setup Guide|Setup Guide]] instructions for setting up your robot and development machine.
 *  This includes all steps through [[Installing the RSDK| Installing the Research SDK]] on your computer.
 
 ## Outcome of this step

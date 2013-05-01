@@ -2,7 +2,7 @@
 This use case covers using the visualization tool **rviz** to view a 3D model of Baxter and visualize sensor data.  Basic start-up and adding a display for a simple sensor will be demonstrated.
 
 ##### Preconditions:
-1. User has completed the [[Getting Started]] setup, at least up through [[Installing the Research SDK]] and all prerequisites.
+1. User has completed the [[RSDK Setup Guide|Setup Guide]] setup, at least up through [[Installing the Research SDK]] and all prerequisites.
 2. User has an rviz compatible system and environment setup (see: [[rviz Troubleshooting/Setting up rviz|rviz---Troubleshooting]]).
 
 ##### Postconditions:

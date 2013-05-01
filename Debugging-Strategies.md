@@ -38,7 +38,7 @@ If you think you're having a software problem, checkout some of the other tools 
 
 
 #### Network & Environment Issues
-If your problems seem to be dipping into the area of communication issues, there's a good chance that checking into your Network configuration and Environment settings is a very worthwhile step.  See the [[Getting Started]] guide to make sure your settings match the recommended environment.  ROS and various network setups sometimes take a bit of TLC.  Thankfully there is a great little checklist you can run through over at the [ROS wiki](http://www.ros.org/wiki/ROS/NetworkSetup) that will help you sort out many of the possible issues.
+If your problems seem to be dipping into the area of communication issues, there's a good chance that checking into your Network configuration and Environment settings is a very worthwhile step.  See the [[Getting Started - Setup Guide|Setup Guide]] and the [[Networking]] page to make sure your settings match the recommended environment.  ROS and various network setups sometimes take a bit of TLC.  Thankfully there is a great little checklist you can run through over at the [ROS wiki](http://www.ros.org/wiki/ROS/NetworkSetup) that will help you sort out many of the possible issues.
 
 ### Viewing Data
 One of the first steps in diagnosing any problem is gathering more information.  In this case, that breaks down into diagnostics (primarily hardware issues) and robot 
