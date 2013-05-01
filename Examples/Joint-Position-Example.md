@@ -1,7 +1,7 @@
 # Running Example Joint Position Program:
 
 ## Summary
-The Joint Position Control Examples demonstrate how to use position control to move and sense the arm based on joint angles.  Examples include keyboard or joystick based user control of arm angles, along with complementary example programs to record and playback poses.
+The Joint Position Control Examples demonstrate how to use position control to move and sense the arm based on joint angles.  Examples include keyboard or joystick based user control of arm angles, along with complementary example programs to record and playback joint positions.
 
 * [[Overview|Joint Position Example#overview]]
 * _Running the Example:_
@@ -12,14 +12,14 @@ The Joint Position Control Examples demonstrate how to use position control to m
 * [[Playback Recordings|Joint Position Example#playback-recordings]]
 
 ## Overview
-The joint pose example uses joint position control of Baxter's arms. Either the keyboard or a joystick can be used as a controller. Joint names are labeled below.
+The joint_position example allows control of Baxter's arm in joint position mode. Either the keyboard or a joystick can be used as a controller. Joint names are labeled below.
 
 [[/media/joint_description.png|width=340px|height=386px]]
 
 _**Note:** For control of Head Joints, see the [[Head Wobbler Example|Head Movement Example]]._
 
 ## Keyboard Control
-Start the example joint pose program using the keyboard to control Baxter:
+Start the example joint_position program using the keyboard to control Baxter:
 ```bash
 $ rosrun joint_position keyboard.py
 ```
@@ -29,7 +29,7 @@ $ rosrun joint_position keyboard.py
 ```
 
 ## Joystick Control
-To use the example joint pose program using a joystick game controller to control the joints:
+To run the example joint_position program using a joystick game controller to control the joints:
 
 First ensure that joy drivers are installed. 
 
@@ -44,7 +44,7 @@ To run the example:
 $ roslaunch joint_position joystick.launch joystick:=logitech
 ```
 
-**Note:** This method uses an included ROS launch file to start both joint pose example and joy_node using the roslaunch tool. You can exit the joint_position example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
+**Note:** This method uses an included ROS launch file to start both joint_position example and joy_node using the roslaunch tool. You can exit the joint_position example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
 
 ### Joystick Button Mappings
 **NOTE: Don't forget to calibrate each gripper before using gripper open/close.**  
@@ -77,7 +77,7 @@ Press any keyboard key to quit.
 **Note:**  The left and right bumper buttons will cycle through the joints that are controlled with the left and right stick (`<current joint 1>` and `<current joint 2>`).  The order the joints are cycled through is S0-S1-E0-E1-W0-W1-W2.
 
 ### Alternative Manual Start
-Alternatively, you can run the joint pose **example** and the **joy_node** (joystick driver) independently in their own shells:
+Alternatively, you can run the joint_position **example** and the **joy_node** (joystick driver) independently in their own shells:
 
 1. Initialize an environment and run the `joy_node`:
 ```bash
