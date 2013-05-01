@@ -12,6 +12,8 @@ Welcome to the Rethink Robotics Baxter Research Robot wiki!
    * [[Installing the Research SDK]]
 * **[[Running Example Research SDK Programs]]**
    * [[Examples|Example Programs]]
+* **[[Using the Robot]]**
+   * [[User Guides]]: [[Using the Arms]], [[Using the Cameras]], _and [[More ...|User Guides]]_
 * **[[Tools]]**
 * **[[API Reference|API-Reference]]**
 * **[[Support]]**
