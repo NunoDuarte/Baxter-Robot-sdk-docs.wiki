@@ -1,20 +1,19 @@
-## Pre-requisites
+### Prerequisites
 
-* The Baxter Research Robot has been set up in its workspace and any purchased accessories have been installed.  Instructions for hardware installation may be found <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Baxter-Research-Robot-Hardware-Installation-Guide" target="_blank">here</a>.
-* A developer workstation meeting the <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/System-requirements" target ="_blank">minimum system requirements</a> is available for use.
+* A developer workstation meeting the [[minimum system requirements|System requirements]] is available for use.
 
-## Outcome of this step
+### Outcome of this step
 
-* Development workstation running stock ROS Electric
-* Experimental: Development workstation running stock ROS Groovy
+* Development workstation running stock ROS Electric  
+    _(Experimental: Development workstation running stock ROS Groovy)_
 
 ## Ubuntu 10.04 - ROS Electric - Installation Steps
 
-* Install Ubuntu 10.04 LTS. You can find the appropriate image <a href="http://releases.ubuntu.com/lucid/">here</a>.
+* Install Ubuntu 10.04 LTS. You can find the appropriate image here: [Ubuntu Release - Lucid](http://releases.ubuntu.com/lucid/).
 
-* Install ROS Electric for Ubuntu 10.04. Detailed instructions may be found <a href="http://www.ros.org/wiki/electric/Installation/Ubuntu">here</a>.  Following is a short list of what you need to do to get ready for the Baxter Research SDK.
+* Install ROS Electric for Ubuntu 10.04. Detailed instructions may be found on the ROS wiki [here](http://www.ros.org/wiki/electric/Installation/Ubuntu).  Following is a short list of what you need to do to get ready for the Baxter Research SDK.
 
-* Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse." You can follow the Ubuntu guide <a href="https://help.ubuntu.com/community/Repositories/Ubuntu">here</a> for instructions on doing this. 
+* Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse." You can follow the Ubuntu guide [here](https://help.ubuntu.com/community/Repositories/Ubuntu) for instructions on doing this. 
 
 * Set up your sources.list
 
@@ -43,7 +42,7 @@
 
 
 ## Next Steps
-[[Connecting and Testing the Development Workstation]]
+[[Setting up github]]
 
 - - -
 
@@ -82,4 +81,4 @@
 
 ## Next Steps
 
-[[Connecting and Testing the Development Workstation]]
+[[Setting up github]]

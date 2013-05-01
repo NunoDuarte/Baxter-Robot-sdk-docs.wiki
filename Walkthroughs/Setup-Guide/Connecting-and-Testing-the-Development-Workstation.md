@@ -1,8 +1,8 @@
 ## Prerequisites
 
-* Baxter Research Robot has been set up - instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Baxter-Research-Robot-Hardware-Installation-Guide" target="_blank">here</a>.
-* The Development Workstation has been set up with Ubuntu 10.04LTS and ROS Electric - instructions <a href="https://github.com/RethinkRobotics/sdk-docs/wiki/Development-Workstation-Setup-Instructions" target="_blank">here</a>
-* The following list of hardware is available
+* The Baxter Research Robot has been set up in its workspace and any purchased accessories have been installed.  Instructions for hardware installation may be found [[here|Baxter Research Robot Hardware Installation Guide]]  
+* The Development Workstation has been set up with Ubuntu 10.04LTS and ROS Electric - [[instructions here|Development Workstation Setup Instructions]]
+* The following list of hardware is available:
    * 1 Ethernet switch
    * 2 Ethernet cables
 

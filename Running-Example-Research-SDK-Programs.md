@@ -1,13 +1,15 @@
-## Prerequisites
+### Prerequisites
 
 * You have completed all of the [[Getting Started - Setup Guide|Setup Guide]] instructions for setting up your robot and development machine.
-*  This includes all steps through [[Installing the RSDK| Installing the Research SDK]] on your computer.
+* This includes all steps through [[Installing the RSDK| Installing the Research SDK]] on your computer.
+* The developer workstation has been connected to Baxter and connectivity has been validated - [[instructions here|Connecting and Testing the Development Workstation]].
 
-## Outcome of this step
 
-* You have successfully commanded Baxter from a sample program running on the development workstation. Congratulations! You are off to the races!
+### Outcome of this step
 
-## Steps
+* You have successfully commanded Baxter from a sample program running on the development workstation. Congratulations!
+
+## Running Examples with the RSDK
 ### Initialize
 1. Initialize your environment:  
 For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/), substitute your *robot's* hostname or IP address for `<robot_hostname>`, and your development machine's in for `<your_computer_hostname>`:  
