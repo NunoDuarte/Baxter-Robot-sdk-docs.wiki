@@ -24,5 +24,18 @@ a list of pairs, update version and update uuid.
 ## Documentation
 - [[Basic Use Case|software- Basic Use Case]]
 
+1.  Allow robot to fully boot.
+2.  Plug in FAT32 formatted drive with the update files in the root of the
+drive (i.e. not a sub directory).
+3.  Wait ~30 seconds for the system to recognize the drive.
+4.  use -l to get the update uuid
+5.  use -u [UUID] to start the update.
+
+This starts the verification and unpacking of the update payload.  Status
+will be printed out as it goes through the required steps.
+
+The last step informs the user that the system will now reboot to finish
+updating.   The screen will show a bunch of text while this is happening.
+Once finished, it reboots to the new software and finalizes the update.
 ## Troubleshooting
 For common issues specific to using software update with Baxter, check out the [[Troubleshooting page|software update- Troubleshooting]].
