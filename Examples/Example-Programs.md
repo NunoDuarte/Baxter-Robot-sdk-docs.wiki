@@ -11,7 +11,7 @@ The following Baxter Example programs can be run from the development workstatio
 
 [[IK Service Example]] - Basic use of Inverse Kinematics solver service.
 
-[[Joint Trajectory Example]] - Simple demo of the joint trajectory interface.
+[[Joint Trajectory Example]] - Simple demo using the joint trajectory interface.
 
 [[Head Movement Example]] - Simple demo moving and nodding the head.
 
