@@ -1,15 +1,15 @@
-# Running Example Joint Pose Program:
+# Running Example Joint Position Program:
 
 ## Summary
 The Joint Position Control Examples demonstrate how to use position control to move and sense the arm based on joint angles.  Examples include keyboard or joystick based user control of arm angles, along with complementary example programs to record and playback poses.
 
-* [[Overview|Joint Pose Example#overview]]
+* [[Overview|Joint Position Example#overview]]
 * _Running the Example:_
-   * [[Keyboard Control|Joint Pose Example#keyboard-control]]
-   * [[Joystick Control|Joint Pose Example#joystick-control]]
-      * [[(Alternative) Manual Start|Joint Pose Example#alternative-manual-start]]
-* [[Recording Joint Positions|Joint Pose Example#recording-joint-positions]]
-* [[Playback Recordings|Joint Pose Example#playback-recordings]]
+   * [[Keyboard Control|Joint Position Example#keyboard-control]]
+   * [[Joystick Control|Joint Position Example#joystick-control]]
+      * [[(Alternative) Manual Start|Joint Position Example#alternative-manual-start]]
+* [[Recording Joint Positions|Joint Position Example#recording-joint-positions]]
+* [[Playback Recordings|Joint Position Example#playback-recordings]]
 
 ## Overview
 The joint pose example uses joint position control of Baxter's arms. Either the keyboard or a joystick can be used as a controller. Joint names are labeled below.

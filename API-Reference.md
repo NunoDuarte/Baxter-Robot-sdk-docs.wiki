@@ -111,7 +111,7 @@ Baxter has 7 joints (DoF) in each of its two arms and two more joints in its hea
 
 where the units for the position of a joint are in (rad or m), the units of velocity are in (rad/s or m/s) and the units of effort in each joint is in (Nm or N).
 
-For additional information on joint control, see the [[Joint Pose Example]], [[Joint Velocity Example|Wobbler Example]], and [[Head Movement Example]].  
+For additional information on joint control, see the [[Joint Position Example]], [[Joint Velocity Example|Wobbler Example]], and [[Head Movement Example]].  
 
 The following sections cover the individual joint sensing and control in more detail:
 * [Arm Joints](#Arm Joints)
@@ -140,7 +140,7 @@ _Set Joint State Publishing Rate_
 ### Arm Joint Control
 There are currently two modes for controlling the arms: Position Mode and Velocity Mode.
 
-For more information on joint control, see the [[Joint Pose Example]].  
+For more information on joint control, see the [[Joint Position Example]].  
 
 #### Joint Control Mode
 Each arm can be in independent control modes by publishing the desired control mode to the topic for the appropriate arm.
