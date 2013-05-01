@@ -7,13 +7,13 @@ The following Baxter Example programs can be run from the development workstatio
 
 [[Wobbler Example]] (Velocity Control) - Simple demo that moves the arm with sinusoidal joint velocities.
 
+[[Puppet Example]] - (Velocity Control) - Simple demo which mirrors moves of one arm on the other in 0 G.
+
 [[IK Service Example]] - Basic use of Inverse Kinematics solver service.
 
 [[Head Movement Example]] - Simple demo moving and nodding the head.
 
 [[Gripper Example]] - Joystick and Keyboard control for the grippers.
-
-[[Puppet Example]] - (Velocity Control) - Simple demo which mirrors moves of one arm on the other in 0 G.
 
 ### Input and Output
 [[View Cameras Example|image_view]] - Simple tool for viewing camera feed on development machine.
