@@ -16,12 +16,12 @@ These steps describe the setup of a Baxter Research Robot and any purchased acce
 
 ## Installation steps
 
-* Before you begin: make sure you read the [[Baxter Pre-Delivery Guide|resources/BaxterPreDeliveryGuide.pdf]] to prepare the workspace for Baxter and to collect the tools needed to install Baxter.
-* If using a pedestal, unpack that first, and follow the [[provided instructions|resources/PedestalInstallationGuide.pdf]] to assemble the pedestal before unboxing the robot itself.
-* Unpack Baxter and follow the [[provided instructions|resources/BaxterInstallationGuide.pdf]] to mount Baxter on a pedestal or on a table top with the provided bolts. 
+* Before you begin: make sure you read the [[Baxter Pre-Delivery Guide|/resources/BaxterPreDeliveryGuide.pdf]] to prepare the workspace for Baxter and to collect the tools needed to install Baxter.
+* If using a pedestal, unpack that first, and follow the [[provided instructions|/resources/PedestalInstallationGuide.pdf]] to assemble the pedestal before unboxing the robot itself.
+* Unpack Baxter and follow the [[provided instructions|/resources/BaxterInstallationGuide.pdf]] to mount Baxter on a pedestal or on a table top with the provided bolts. 
 * Unpack gripper boxes (if using) and follow the provided instructions to mount grippers to the tool plate on Baxter.
-   * Instructions for the linear electric gripper may be found [[here|resources/ParallelGripperInstallationGuide.pdf]].
-   * Instructions for the vacuum gripper may be found [[here|resources/VacuumGripperInstallationGuide.pdf]].
+   * Instructions for the linear electric gripper may be found [[here|/resources/ParallelGripperInstallationGuide.pdf]].
+   * Instructions for the vacuum gripper may be found [[here|/resources/VacuumGripperInstallationGuide.pdf]].
 * Connect power to Baxter.  
 * Turn Baxter on by pressing the power button on the back panel.
 
