@@ -1,17 +1,14 @@
-## Prerequisites
+### Prerequisites
 
-* The Baxter Research Robot has been set up in its workspace and any purchased accessories have been installed.  Instructions for hardware installation may be found [[here|Baxter Research Robot Hardware Installation Guide]].
-* A developer workstation meeting the [[minimum system requirements|System-requirements]] is available for use.
-* The developer workstation has been set up successfully - instructions [[here|Development Workstation Setup Instructions]].
-* The developer workstation has been connected to Baxter and connectivity has been validated - instructions [[here|Connecting and Testing the Development Workstation]].
-* You have received your Github credentials from Rethink Robotics. This is available when the Baxter Research Robot is delivered.
-* You have set up your Development Workstation to access Github. Instructions [[here|Setting up github]].
+* A developer workstation meeting the [[minimum system requirements|System requirements]] is available for use.
+* The developer workstation has been set up successfully with Ubuntu and ROS - [[instructions here|Development Workstation Setup Instructions]].
+* You have configured your Development Workstation to access Github. [[Instructions here|Setting up github]].
 
-## Outcome of this step
+### Outcome of this step
 
-* You have installed the Rethink RSDK on the Development Workstation and are ready to run the robot using a sample program.
+* You have installed the Rethink RSDK on the Development Workstation.
 
-## Steps
+## Installing the Research SDK
 
 * Open a bash shell on the Development Workstation and create a directory for git in a location of your choice
 
@@ -49,12 +46,11 @@
 
 * Build the examples
 
-   `$ rosmake`
+   `$ rosmake baxter`
 
-* **Note: if the development workstation hostname is not resolvable to an IP address from the robot, then you will have to set ROS_IP environment variable. Our example uses 192.168.1.100 but please substitute your IP address for your development workstation. Use 'ifconfig' to get this ip address.**
+* **Note: if the development workstation hostname is not resolvable to an IP address from the robot, then you will have to set ROS_IP environment variable. Our example uses 192.168.1.100 but please substitute your IP address for your development workstation. Use 'ifconfig' to get this [IP address](http://www.howtogeek.com/howto/17012/how-to-find-your-ip-address-in-ubuntu/).**
 
    `$ export ROS_IP=192.168.1.100`
 
 ## Next Steps
-
-[[Running Example Research SDK Programs]]
+[[Baxter Research Robot Hardware Installation Guide]]
