@@ -28,7 +28,7 @@ See the [[API Reference Page | API Reference#head-joints]] for information on th
 Head interface class (`head.py`)
 
 ### Examples
-+ **`head_control`** - (`wobbler.py`)
++ **head_control** (`wobbler.py`)
    * [[Head Movement Example]]
   
 ### Tools
