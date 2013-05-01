@@ -3,7 +3,7 @@ The following Baxter Example programs can be run from the development workstatio
 [[Enable Robot Example]]  _(Start Here)_ -  Fundamental tool for Enabling Baxter before use and checking state.
 
 #### Movement
-[[Joint Pose Example]] - Joystick and Keyboard control for the grippers.
+[[Joint Position Example]] - Joystick and Keyboard control for the grippers.
 
 [[Wobbler Example]] (Velocity Control) - Simple demo that moves the arm with sinusoidal joint velocities.
 

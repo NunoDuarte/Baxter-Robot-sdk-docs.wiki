@@ -27,7 +27,7 @@ Limb interface class (`limb.py`)
 
 ### Examples
 + **`joint_position/`**  
-  * [[Joint Pose Example]] (Joint Position Control)  
+  * [[Joint Position Example]] (Joint Position Control)  
     The joint position examples demonstrate how to move the arms using joint angles.  There are multiple variants of the joint position example included:
      + Keyboard Arm Control -- Move Baxter's arms around with your keyboard
      + Joystick Arm Control -- Move Baxter's arms around with a joystick
