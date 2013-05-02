@@ -75,6 +75,7 @@ This page serves as a lookup reference for all the hardware and functionality on
 
 The organization of this page is by general functionality, then by component, and finally, descriptions of individual ROS Topics and Message Types corresponding to each feature or control of a component.
 
+<!-- BELOW COMMENTED SECTION IS FOR EASY LINK CREATION -->
 <!--
 * [Enabling the Robot] (#Enable Robot)
 * [Robot Calibration] (#Robot Calibration)
