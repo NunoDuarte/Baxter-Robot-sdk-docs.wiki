@@ -1,0 +1,70 @@
+# Joint Trajectory Example
+## Summary
+Enable the robot joint trajectory interface and send a joint trajectory for Baxter to follow.
+
+* [[Quickstart|Joint trajectory example#quickstart]]
+* [[Overview|Joint trajectory example#overview]]
+* [[Interfaces|Joint trajectory example#interfaces]]
+  - [[ROS APIs|Joint trajectory example#ros-apis]]
+  - [[baxter_interface APIs|Joint trajectory example#baxter_interface-APIs]]
+* [[Troubleshooting|Joint trajectory example#troubleshooting]]
+
+## Quickstart
+Start the joint trajectory controller from an [[RSDK terminal session|RSDK shell]], ex:
+```bash
+    $ rosrun baxter_interface trajectory_controller.py
+```
+In another [[RSDK terminal session|RSDK shell]], Run the joint trajectory example program, specifying `left` or `right` arm to send the joint trajectory to, ex:
+```bash
+    $ rosrun joint_trajectory trajectory_test.py right
+```
+The arm (right in this case) will then be commanded along a joint trajectory created between the robots current joint positions and the goal positions.
+
+## Overview
+A commonly used ROS method for robot arm motion control is the joint trajectory action interface. The trajectory_controller and it's corresponding joint trajectory action server is the baxter_interface implementation to support this action interface.
+
+For more information on Baxter's arms, see [[Using the Arms]].
+
+## Usage
+_See the trajectory controller's usage on the command line by passing trajectory_controller.py the `-h`, help argument:_
+```bash
+    $ rosrun baxter_interface trajectory_controller.py -h
+```
+
+**Usage:**
+```bash
+trajectory_controller.py [-h] [-l LIMB]
+```
+
+_Optional Arguments_  
+`-h, --help `   - Show this help message and exit  
+`-l LIMB, --limb LIMB`   - trajectory controller limb [both | left | right].
+
+***
+_See the trajectory test example's usage on the command line by passing trajectory_test.py the '-h', help argument:_
+```bash
+    $ rosrun joint_trajectory trajectory_test.py -h
+```
+
+**Usage:**
+```bash
+trajectory_test.py [-h] -l LIMB
+```
+
+_Required Arguments_  
+`-l LIMB, --limb LIMB`   - send joint trajectory to which limb [left | right]
+
+_Optional Arguments_  
+`-h, --help `   - Show this help message and exit  
+
+## Interfaces
+### ROS APIs
+_See the [[API Reference|API Reference#arm-joints]] page for details._  
+* Joint Trajectory Action Server - /sdk/robot/limb/right/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
+* Joint Trajectory Action Server - /sdk/robot/limb/left/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
+
+### baxter_interface APIs
+* FJTAS class: `fjtas.py`
+
+## Troubleshooting
+For common issues specific to using joint_trajectory example with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
