@@ -2,7 +2,8 @@
 The Baxter Research Robot's Serial Number is your individual Baxter's unique identifier.  It is also the default hostname that can be used to connect with Baxter without configuration.
 
 ## Finding the Serial Number
-[[/media/serial_number.png]]
+[[/media/serial_number.png|align=center]]
+You can find your Baxter's Serial Number (S/N) on the label on the back of Baxter's waist, near the power button, as shown in the above picture.  The serial number, as highlighted in green above, would be '011304P0026'.
 
 ## Default Robot Hostname
 Each Baxter Research Robot comes with the robot computer's hostname set to the serial number of the robot.  Baxter can be addressed out of the box using this hostname via [Avahi (Link-Local) addressing](http://en.wikipedia.org/wiki/Link-local_address).  
