@@ -23,7 +23,8 @@ _Basics of "what you need to know to use the arms".  (continued in more detail l
 See the [[API Reference Page | API Reference#arm-joints]] for information on the ROS Interface to the Arms.
 
 ### Python API (`baxter_interface`)
-Limb interface class (`limb.py`) 
+Limb interface class (`limb.py`)   
+Joint trajectory action interface class (`fjtas.py`) 
 
 ### Examples
 + **`joint_position/`**  
@@ -40,7 +41,9 @@ Limb interface class (`limb.py`)
 + **`inverse_kinematics/`**  
   * [[IK Service Example]]
      - Basic use of Inverse Kinematics solver service.
-
++ **`joint_trajectory/`**  
+  * [[Joint Trajectory Example]] (Joint Trajectory Control)
+     - Enable the robot joint trajectory interface and send a joint trajectory for Baxter to follow.
 
 ### Tools
 * [[Enable Robot Tool|Enable Robot Example]]
@@ -65,4 +68,3 @@ _“Methods”_
 <Related Pages/Topics>
 ## See Also
 - [[Using the Head]], [[Joysticks]]
-
