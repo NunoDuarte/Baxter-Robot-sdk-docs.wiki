@@ -21,7 +21,7 @@ In another [[RSDK terminal session|RSDK shell]], Run the joint trajectory exampl
 The arm (right in this case) will then be commanded along a joint trajectory created between the robots current joint positions and the goal positions.
 
 ## Overview
-A commonly used ROS method for robot arm motion control is the joint trajectory action interface. The trajectory_controller and it's corresponding joint trajectory action server is the baxter_interface implementation to support this action interface.
+A commonly used ROS method for robot arm motion control is the joint trajectory action interface. The trajectory_controller and it's corresponding joint trajectory action server is the baxter_interface implementation to support this action interface. This example shows usage for launching the joint trajectory action server, creating a client of this action server, and commanding a simple joint trajectory.
 
 For more information on Baxter's arms, see [[Using the Arms]].
 
