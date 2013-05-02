@@ -2,8 +2,80 @@
 ## Overview
 This page serves as a lookup reference for all the hardware and functionality on the Baxter Research SDK robot. The main interface of the Baxter RSDK is via ROS Topics and Services, which you will find listed and described below along with other core information needed to interface with Baxter.
 
+
+==========
+
+<table style="vertical-align:top">
+<thead>
+<th>Robot</th>
+<th>Movement</th>
+<th>Sensors+</th>
+<th>I/O</th>
+</thead>
+<tbody>
+<tr>
+<td valign="top">
+  <ul>
+    <li><b>[[Enabling the Robot|API Reference#enable-robot]]</b></li>
+    <li><a href="#wiki-Robot%20Description%20(URDF)">Robot Description (URDF)</a></li>
+    <li><a href="#wiki-Robot%20Calibration">Robot Calibration</a></li>
+    <li><a href="#wiki-Core%20Dump%20Manager%20(Filesystem)">Core Dump Manager (Filesystem)</a></li>
+  </ul>
+</td>
+<td valign="top">
+  <ul>
+    <li><a href="#wiki-Joints">Joints</a>
+    <ul>
+      <li><a href="#wiki-Arm%20Joints">Arm Joints</a></li>
+      <li><a href="#wiki-Head%20Joints">Head Joints</a></li>
+    </ul>
+    </li>
+    <li><a href="#wiki-Cartesian">Cartesian (Endpoint State)</a></li>
+    <li><a href="#wiki-Grippers%20(End-Effectors)">Grippers (End-Effectors)</a></li>
+  </ul>
+</td>
+<td valign="top">
+  <ul>
+    <li><a href="#wiki-Sensors">Sensors</a>
+      <ul>
+        <li><a href="#wiki-Accelerometers">Accelerometers</a></li>
+        <li><a href="#wiki-IR%20Range">IR Range</a></li>
+        <li><a href="#wiki-Sonar">Sonar</a></li>
+      </ul>
+    </li>
+
+    <li><a href="#wiki-Cameras">Cameras</a></li>
+    <li><a href="#wiki-Screen%20(xdisplay)">LCD Screen (xdisplay)</a></li>
+
+  </ul>
+</td>
+<td valign="top">
+  <ul>
+    <li><a href="#wiki-Inputs%20and%20Outputs">Inputs and Outputs</a>
+      <ul>
+        <li><a href="#wiki-Navigators">Navigators</a></li>
+        <li><a href="#wiki-Cuff%20Buttons">Cuff Buttons</a></li>
+        <li><a href="#wiki-Lights">Lights</a>
+          <ul>
+            <li><a href="#wiki-LEDs">LEDs</a></li>
+            <li><a href="#wiki-Workspace%20Lights">Lighting</a></li>
+          </ul>
+        </li>
+        <li><a href="#wiki-Digital%20IO">Digital IO</a></li>
+        <li><a href="#wiki-Analog%20IO">Analog IO</a></li>
+      </ul>
+    </li>
+  </ul>
+</td>
+
+</tr>
+</tbody></table>
+
+==========
+
 The organization of this page is by general functionality, then by component, and finally, descriptions of individual ROS Topics and Message Types corresponding to each feature or control of a component.
 
+<!--
 * [Enabling the Robot] (#Enable Robot)
 * [Robot Calibration] (#Robot Calibration)
 * [Robot Description (URDF)] (#Robot Description (URDF\))
@@ -27,6 +99,7 @@ The organization of this page is by general functionality, then by component, an
     * [Analog IO](#Analog IO)
 * [Cameras](#Cameras)
 * [LCD Screen (xdisplay)](#Screen (xdisplay\))
+-->
 
 _Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.  
 ***
