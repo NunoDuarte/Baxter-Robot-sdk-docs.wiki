@@ -15,7 +15,7 @@ Baxter must be connected to a development workstation which uses ROS over an eth
 
 Baxter's hostname can be configured using the [[Field Service Menu (FSM)]] if you do not like the one given out at the factory which matches its serial number.
 
-Also, the MAC address of Baxter can be found with the same field service menu.
+Also, the MAC address of Baxter can be found with the same Field Service Menu.
 
 ## Network Configurations
 
