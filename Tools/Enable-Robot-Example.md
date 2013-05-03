@@ -1,5 +1,11 @@
 The enable robot example program will allow you to enable/disable/reset/stop the robot. You can also get the robot's current state.  The robot must be enabled in order to control the motors.
 
+
+* [[Basic Usage|Enable Robot Example#basic-usage]]
+* [[Overview|Enable Robot Example#overview]]
+* [[Functions|Enable Robot Example#functions]]
+* [[Troubleshooting|Enable Robot Example#troubleshooting]]
+
 ## Basic Usage
 To **Enable** the robot:
     
@@ -8,6 +14,7 @@ To **Enable** the robot:
 To **Disable** the robot:
 
     $ rosrun tools enable_robot.py -d
+
 
 ## Overview
 In order to control Baxter's arms, the robot must be put in the 'Enabled' state.  Enabling the robot provides power to the joint motors, which are initially in the 'Disabled' state on start-up or after a serious error, such as an E-Stop (Emergency-Stop).  The robot's 'State' can be checked with the enable_robot tool.
@@ -71,3 +78,27 @@ Use `-S` (capital S) to stop the robot.  This is similar to a "software" E-Stop.
     $ rosrun tools enable_robot.py -S
 
 This will disable the robot and also cause the `stopped` field and the `error` field to go True.  You will need to reset the robot before enabling it again.
+
+
+## Troubleshooting
+#### Robot fails to enable or reset
+If your robot "fails to reset" when you run robot enable, the first thing to check is if the E-Stop is engaged:
+```bash
+$ rosrun tools enable_robot -s
+enabled: False
+stopped: True
+error: True
+estop_button: 1
+estop_source: 1  
+```
+If the `estop_button:` field says '`1`', it means the E-Stop is engaged (from [`baxter_msgs/AssemblyState`][baxter_msgs-AssemblyState] message: `uint8 ESTOP_BUTTON_PRESSED=1`).  
+Disengage the E-Stop by twisting the red top until it 'pops'-up, then try resetting the robot.
+```bash
+$ rosrun tools enable_robot -r
+$ rosrun tools enable_robot -e  
+```
+
+
+
+<span id="rr_Links">&nbsp;</span>
+[baxter_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AssemblyState.msg>
