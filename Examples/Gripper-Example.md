@@ -63,11 +63,18 @@ If not run:
 
     $ sudo apt-get install ros-electric-joystick-drivers
 
-To run the example:
+_**For Beta Version:**_ To run the example:
+```bash
+$ rosrun gripper_control joystart <joystick_type>  
+```
+Where `<joystick_type>` is 'xbox', 'logitech', or 'ps3'.  
+_(If using a ps3, make sure you run the node from the ROS ps3joy package in a separate sudo terminal.  See instructions here: [ps3joy](http://www.ros.org/wiki/ps3joy/Tutorials/PairingJoystickAndBluetoothDongle) )_
 
-    $ roslaunch gripper_control joystick.launch joystick:=logitech
-
-**Note:** This method uses an included ROS launch file to start both the gripper example and joy_node using the roslaunch tool. You can exit the gripper example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
+> _**For Alpha Version:**_ To run the example:
+>
+>     $ roslaunch gripper_control joystick.launch joystick:=logitech
+>
+>**Note:** This method uses an included ROS launch file to start both the gripper example and joy_node using the roslaunch tool. You can exit the gripper example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
 
 ### Joystick Button Mappings
 **NOTE: Don't forget to calibrate each gripper first.**  
