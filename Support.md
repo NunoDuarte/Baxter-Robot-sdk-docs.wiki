@@ -2,6 +2,7 @@
 
 [[Getting Started]]  
 - [[Setup Guide]]
+- [[Networking]]
 
 [[Debugging Strategies]]
 
