@@ -16,7 +16,7 @@ Start the joint trajectory controller from an [[RSDK terminal session|RSDK shell
 ```
 In another [[RSDK terminal session|RSDK shell]], Run the joint trajectory example program, specifying `left` or `right` arm to send the joint trajectory to, ex:
 ```bash
-    $ rosrun joint_trajectory trajectory_test.py right
+    $ rosrun joint_trajectory trajectory_test.py -l right
 ```
 The arm (right in this case) will then be commanded along a joint trajectory created between the robots current joint positions and the goal positions.
 
