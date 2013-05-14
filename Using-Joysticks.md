@@ -10,11 +10,45 @@ A number of examples in the RSDK use game controllers, or joysticks, to interact
 * [[Playback Recordings|Joint Position Example#playback-recordings]]
 
 ## Overview
-* Examples that use joysticks
+
+### Installing ROS Joystick Drivers
+First ensure that the joy drivers are installed. 
+```bash
+$ rospack find joy  
+```
+If not run:
+```bash
+$ sudo apt-get install ros-electric-joystick-drivers  
+```
+_Substitute the appropriate ROS 'distro' for `electric` if you are running 'groovy' or other ROS versions._
+
+
+### Examples using joysticks
+There are a couple [[RSDK examples|Example Programs]] already setup to use the joysticks to control Baxter.  These can often be run in parallel with other tasks and programs and make it easier to position and coordinate Baxter while using the RSDK.  Joystick examples include:  
+* [[Joint Position Example]]
+* [[Gripper Example]]
+
+
+### Starting Joystick Example Programs
+Examples that offer joystick integration will also include a start script specifically for starting up the joystick drivers
+
+### Using the PS3 Joystick
+The PS3 SIXAXIS or DUALSHOCK3 joysticks require an additional component to run in order to support the bluetooth and special features of the joysticks.  These drivers are thankfully taken care of in the ROS [ps3joy](http://www.ros.org/wiki/ps3joy) package (included in the `ros-<distro>-joystick-drivers` install).  To use the PS3 joystick, first you need to pair the joystick,
+
 * joystart
+* how it works, joy_node
 * Supported joysticks
 * Python support joystick.py
 + Python Integration 
+
+
+
+
+
+
+
+
+
 
 [[/media/joint_description.png|width=340px|height=386px]]
 
