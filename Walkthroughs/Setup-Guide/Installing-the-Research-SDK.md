@@ -18,7 +18,7 @@
 
    `$ cd git`
 
-* Clone the new repo: 
+* Clone the new repo:
 
    `$ git clone git@github.com:RethinkRobotics/sdk-examples.git`
 
@@ -26,19 +26,15 @@
     
    `$ cd sdk-examples`
 
-* Make sure you have the proper tag which is currently **v0.5.2**
+* Make sure you have the proper tag which is currently **v0.6.0**
     
    `$ git tag -l`
 
-   `$ git checkout v0.5.2`
+   `$ git checkout v0.6.0`
 
-* *(Alternative Install Only)* If using ROS Groovy: Copy in the latest init script.
+* Run the init script and provide the robot hostname [Baxter Hostname] as an argument. Optionally, provide the ROS distribution you wish to use (defaults to latest deb installed version).
 
-   `$ git checkout origin/development init.sh`
-
-* Run the init script and provide the robot hostname [Baxter Hostname] as an argument.
-
-   `$ ./init.sh <Baxter Hostname>`
+   `$ ./init.sh <Baxter Hostname> [ROS Distro]`
 
 * go to the Baxter subdirectory
     
