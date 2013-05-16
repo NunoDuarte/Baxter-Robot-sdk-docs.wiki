@@ -6,11 +6,9 @@ Welcome to the Rethink Robotics Baxter Research Robot wiki!
 * **[[Getting Started]]**
    * [[Setup Guide]]
    * [[System Requirements]]
-   * [[Installing the Baxter Research Robot and its accessories|Baxter Research Robot Hardware Installation Guide]]
-   * [[Setting up your development workstation|Development Workstation Setup Instructions]]
-   * [[Connecting and testing the development workstation]]
-   * [[Setting up Github]]
-   * [[Installing the Research SDK]]
+   * [[Setting up your Development Workstation|Development Workstation Setup Instructions]]
+   * [[Baxter Hardware Installation Guide|Baxter Research Robot Hardware Installation Guide]]
+   * [[Connecting your Development Workstation to Baxter|Connecting and testing the development workstation]]
 * **[[Running Example Research SDK Programs]]**
    * [[Examples|Example Programs]]
 * **[[User Guides]]**
