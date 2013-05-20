@@ -251,7 +251,7 @@ The head state topic will give you the current `pan` angle (side-to-side) of the
 
 _Head State_  
 `/sdk/robot/head/head_state` ([`baxter_msgs/HeadState`][baxter_msgs-HeadState])  
-+   `pan` field gives you the current angle (radians) of the head.  0 is forward, `-pi` to Baxter's right, and `+pi` to Baxter's left.
++   `pan` field gives you the current angle (radians) of the head.  0 is forward, `-pi/2` to Baxter's right, and `+pi/2` to Baxter's left.
 +   `isPanning` and `isNodding` are boolean fields that will switch to True while the robot is executing a command.  _Note: The `isPanning` field is initialized to True upon startup and will update thereafter._
 
 
