@@ -20,7 +20,7 @@
    * Now go to Github and log in with your Rethink provided Github account. 
    * Go to Account settings (second icon from your account name on the top navigation bar of Github).
    * Navigate to the left panel, and click "SSH Keys". 
-   * Now click the "Add SSH key" botton on the upper right of the SSH Keys page.
+   * Now click the "Add SSH key" button in the upper right of the SSH Keys page.
    * Enter a name for the key and paste the contents of your clipboard into the "Key" section, then save the key.
 
 * Now make a new dir called "git" somewhere on your system outside of any other pre-existing respository directories.  Make sure you are not in any init shell for any systems. 
