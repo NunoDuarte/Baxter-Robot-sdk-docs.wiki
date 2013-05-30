@@ -12,7 +12,7 @@
 ## Running Examples with the RSDK
 ### Initialize
 1. Initialize your environment:  
-For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/), substitute your *robot's* hostname or IP address for `<robot_hostname>`, and your development machine's in for `<your_computer_hostname>`:  
+For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/), substitute your *robot's* [[hostname|Robot Hostname]] or IP address for `<robot_hostname>`, and your development machine's in for `<your_computer_hostname>`:  
     ```bash
     $ cd ~/git/sdk-examples
     $ ./init.sh <robot_hostname>
