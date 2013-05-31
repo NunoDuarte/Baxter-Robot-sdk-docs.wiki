@@ -39,38 +39,22 @@ _See the camera controller's usage on the command line by passing camera_control
 
 **Usage:**
 ```bash
-trajectory_controller.py [-h] [-l LIMB]
+camera_control.py [-h] [-o CAMERA] [-c CAMERA] [-r RESOLUTION'XxY'] [-l]
 ```
 
 _Optional Arguments_  
-`-h, --help `   - Show this help message and exit  
-`-l LIMB, --limb LIMB`   - trajectory controller limb [both | left | right].
-
-***
-_See the trajectory test example's usage on the command line by passing trajectory_test.py the '-h', help argument:_
-```bash
-    $ rosrun joint_trajectory trajectory_test.py -h
-```
-
-**Usage:**
-```bash
-trajectory_test.py [-h] -l LIMB
-```
-
-_Required Arguments_  
-`-l LIMB, --limb LIMB`   - send joint trajectory to which limb [left | right]
-
-_Optional Arguments_  
-`-h, --help `   - Show this help message and exit  
+  `-h, --help  `                This screen
+  `-o, --open [CAMERA] `        Open specified camera
+  `-c, --close [CAMERA]  `      Close specified camera
+  `-r, --resolution [X]x[Y] `   Set camera resolution
+  `-l, --list `                 List available cameras
 
 ## Interfaces
 ### ROS APIs
-_See the [[API Reference|API Reference#arm-joints]] page for details._  
-* Joint Trajectory Action Server - /sdk/robot/limb/right/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
-* Joint Trajectory Action Server - /sdk/robot/limb/left/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
+_See the [[API Reference|API Reference#cameras]] page for details._  
 
 ### baxter_interface APIs
-* FJTAS class: `fjtas.py`
+* CameraController class: `camera.py`
 
 ## Troubleshooting
-For common issues specific to using joint_trajectory example with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
+For common issues specific to using the camera control example with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
