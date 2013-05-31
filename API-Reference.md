@@ -708,16 +708,89 @@ _Analog Stamped State_
 <span id="Cameras">&nbsp;</span>
 ## Cameras
 ---
-You can access Baxter's two hand cameras using the standard ROS image types and image_transport mechanism listed below.  Useful tools for the cameras include [[rviz]] and the [[image_view]] program.
+You can access Baxter's two hand cameras and the head camera using the standard ROS image types and image_transport mechanism listed below.  You can use the ROS Services to open, close, and configure each of the cameras.  See the [[Camera Control Example]] and [[Using the Cameras]] for more information on using the cameras.  Useful tools for using cameras in ROS include [[rviz]] and the [[image_view]] program.  
+**IMPORTANT:** You can only have two cameras open at a time at standard resolutions, due to bandwidth limitations.  The hand cameras are opened by default at boot-time, 
 
 **Component IDs:**
-`left_hand_camera`, `right_hand_camera`  
+`left_hand_camera`, `right_hand_camera`, `head_camera`  
 
+#### Camera Published Topics
 _Raw Image_  
 `/cameras/<component_id>/image` ([`sensor_msgs/Image`][sensor_msgs-Image])  
 
 _Camera Intrinsics_  
-`/cameras/<component_id>/info` ([`sensor_msgs/Image`][sensor_msgs-Image])  
+`/cameras/<component_id>/camera_info` ([`sensor_msgs/CameraInfo`][sensor_msgs-CameraInfo])  
+
+_Standardized Camera Intrinsics_  
+`/cameras/<component_id>/camera_info_std` ([`sensor_msgs/CameraInfo`][sensor_msgs-CameraInfo])  
+
+#### Camera Control Services
+_List Cameras Service_  **[ _srv_ ]**  
+`/cameras/list` ([`baxter_msgs/ListCameras`][baxter_msgs-ListCameras])  
++   _Call:_  
+    ```bash
+    $ rosservice call /cameras/list
+    ```
+    _Returns:_  
+    ```bash
+    cameras: ['<camera_name-1>', ... '<camera_name-n>']
+    ```
++   Returns list of camera names.
+
+_Close Camera_  **[ _srv_ ]**  
+`/cameras/close` ([`baxter_msgs/CloseCamera`][baxter_msgs-CloseCamera])  
++   _Call:_  
+    ```bash
+    $ rosservice call /cameras/close <camera_name>
+    ```
+    _Returns:_
+    ```bash
+    err: <error_number> # 0, for success
+    ```
++   Call this service with the `<camera_name>` argument set to the name of the camera to close (see List Cameras Service above). 
++   Closes the specified camera.
+  - If successful: Returns '0' in `err` field.
+  - Else: Returns non-zero, integer error-code in `err` field.
++   From the command line, the camera name string can be given as an argument with or without quotes.
+
+_Open Camera_  **[ _srv_ ]**  
+`/cameras/open` ([`baxter_msgs/OpenCamera`][baxter_msgs-OpenCamera])  
++   _Call:_  
+    ```bash
+    $ rosservice call /cameras/open '{name: <camera_name>, settings: {<optional settings>}}''
+    ```
+    _Returns:_
+    ```bash
+    err: <error_number> # 0, for success
+    ```
++   Call this service with at least the `name:` field set to `<camera_name>` (see List Cameras Service above). 
++   Opens the specified camera, with the optional `settings` parameters if given (see service type for more info on options).
+  - If successful: Returns '0' in `err` field.
+  - Else: Returns non-zero, integer error-code in `err` field.
++   From the command line, the camera name string can be given as an argument with or without quotes.
++   Currently available resolutions are: MODES = [(1280, 800); (960, 600); (640, 400); (480, 300); (384, 240); (320, 200)]  
+
+
+###### Example:
+```bash
+    # List available cameras
+    $ rosservice call /cameras/list
+    cameras: ['head_camera', 'left_hand_camera', 'right_hand_camera']
+    # Close open camera
+    $ rosservice call /cameras/close left_hand_camera
+    err: 0
+    # Open head camera with optional resolution
+    $ rosservice call /cameras/open '{name: right_hand_camera, settings: {width: 960, height: 600 }}'
+    err: 0
+    # View now open camera topics
+    $ rostopic list /cameras
+    /cameras/head_camera/camera_info
+    /cameras/head_camera/camera_info_std
+    /cameras/head_camera/image
+    /cameras/right_hand_camera/camera_info
+    /cameras/right_hand_camera/camera_info_std
+    /cameras/right_hand_camera/image  
+```
 
 
 - - -
@@ -771,13 +844,16 @@ For more information on displaying images to Baxter's LCD screen, see the [[Disp
 [baxter_msgs-TareData]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/TareData.msg>
 [baxter_msgs-TareEnable]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/TareEnable.msg>
 [baxter_msgs-EndpointState]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_msgs/msg/EndpointState.msg>
-
+[baxter_msgs-ListCameras]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/srv/ListCameras.srv>
+[baxter_msgs-CloseCamera]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/srv/CloseCamera.srv>
+[baxter_msgs-OpenCamera]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/srv/OpenCamera.srv>
 
 [sensor_msgs-JointState]: http://www.ros.org/doc/api/sensor_msgs/html/msg/JointState.html
 [sensor_msgs-Imu]: http://www.ros.org/doc/api/sensor_msgs/html/msg/Imu.html
 [sensor_msgs-Range]: http://www.ros.org/doc/api/sensor_msgs/html/msg/Range.html
 [sensor_msgs-PointCloud]: http://www.ros.org/doc/api/sensor_msgs/html/msg/PointCloud.html
 [sensor_msgs-Image]: http://www.ros.org/doc/api/sensor_msgs/html/msg/Image.html
+[sensor_msgs-CameraInfo]: http://www.ros.org/doc/api/sensor_msgs/html/msg/CameraInfo.html
 [std_msgs-Bool]: http://www.ros.org/doc/api/std_msgs/html/msg/Bool.html
 [std_msgs-UInt16]: http://www.ros.org/doc/api/std_msgs/html/msg/UInt16.html
 [std_msgs-UInt32]: http://www.ros.org/doc/api/std_msgs/html/msg/UInt32.html
