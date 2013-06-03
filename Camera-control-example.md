@@ -59,11 +59,11 @@ camera_control.py [-h] [-o CAMERA] [-c CAMERA] [-r RESOLUTION XxY] [-l]
 ```
 
 _Optional Arguments_  
-  `-h, --help  `                This screen
-  `-o, --open [CAMERA] `        Open specified camera
-  `-c, --close [CAMERA]  `      Close specified camera
-  `-r, --resolution [X]x[Y] `   Set camera resolution
-  `-l, --list `                 List available cameras
+  `-h, --help  `                This screen    
+  `-o, --open [CAMERA] `        Open specified camera    
+  `-c, --close [CAMERA]  `      Close specified camera    
+  `-r, --resolution [X]x[Y] `   Set camera resolution    
+  `-l, --list `                 List available cameras    
 
 ## Interfaces
 ### ROS APIs
