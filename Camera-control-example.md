@@ -4,10 +4,10 @@ Open, display and close each of the three available cameras [left_hand_camera, r
 
 * [[Quickstart|Camera control example#quickstart]]
 * [[Overview|Camera control example#overview]]
-* [[Detailed Walkthrough|Camera control example#detailed-walkthrough]]
 * [[Interfaces|Camera control example#interfaces]]
   - [[ROS APIs|Camera control example#ros-apis]]
   - [[baxter_interface APIs|Camera control example#baxter_interface-APIs]]
+* [[Detailed Walkthrough|Camera control example#detailed-walkthrough]]
 * [[Troubleshooting|Camera control example#troubleshooting]]
 
 ## Quickstart
@@ -46,7 +46,6 @@ If given an unsupported frame size, this example will exit with the ValueError: 
 
 For more information on Baxter's cameras, see [[Using the Cameras]].
 
-## Overview
 
 ## Usage
 _See the camera controller's usage on the command line by passing camera_controller.py the `-h`, help argument:_
@@ -75,6 +74,78 @@ _See the [[API Reference|API Reference#cameras]] page for details._
 
 ### baxter_interface APIs
 * CameraController class: `camera.py`
+
+## Detailed Walkthrough
+This section will described in more detail the usage of the Camera Control Example.
+
+Verify that all cameras are closed from an [[RSDK terminal session|RSDK shell]], ex:
+```bash
+    $ rosrun input_output camera_control.py -c left_hand_camera
+    $ rosrun input_output camera_control.py -c right_hand_camera
+    $ rosrun input_output camera_control.py -c head_camera
+```
+the reason that we are closing all of the cameras is to avoid the above important note describing the constraint that only two cameras can be operated simultaneously.
+
+List all of the available cameras:
+```bash
+    $ rosrun input_output camera_control.py -l
+```
+The output should show all of Baxter's cameras:
+```
+Cameras:
+head_camera
+left_hand_camera
+right_hand_camera
+```
+Now lets open one of these cameras with default settings:
+```bash
+    $ rosrun input_output camera_control.py -o right_hand_camera
+```
+Verify that our camera has opened using the image_view tool:
+```bash
+    $ rosrun image_view image_view image:=/cameras/right_hand_camera/image
+```
+You should see the right_hand_camera operating at a frame size of 1280x800.
+
+Echo the describing camera_info topic:
+```bash
+    $ rostopic echo /cameras/right_hand_camera/camera_info
+```
+This topic is used by tools such as rviz. It contains camera calibration and operational parameters. Because of discrepancies between [rviz](http://www.ros.org/wiki/rviz) and other camera tools such as [image_proc](http://www.ros.org/wiki/image_proc) regarding the format of the camera_info topic, we have created descriptions satisfying both formats. 
+`camera_info` - rviz expected format
+`camera_info_std` - image pipeline expected format.
+
+View the camera feed in rviz:
+```bash
+    $ rosrun rviz rviz
+```
+* Select 'Add' in the displays tab of rviz.
+* Select 'Camera' display topic.
+* The 'Camera' Topic will now be displayed in a new embedded window.
+* Under the 'Camera' tab on the left display window, choose the 'Image Topic': `/cameras/right_hand_camera/image`
+You should now see the right_hand_camera image in the embedded camera window. Other data displayed in this rviz will also be projected onto this image (ie. turning on the 'RobotModel' display, and moving the right arm to point at the left arm will display the 'RobotModel' over your live video feed).
+
+Close the right_hand_camera:
+```bash
+    $ rosrun input_output camera_control.py -c right_hand_camera
+```
+
+Open the image_view tool as we prepare to open the left_hand_camera at different resolutions:
+```bash
+    $ rosrun image_view image_view image:=/cameras/left_hand_camera/image
+```
+
+Create a second [[RSDK terminal session|RSDK shell]] in another tab or window, and open the left_hand_camera at a different supported resolution:
+```bash
+    $ rosrun input_output camera_control.py -o left_hand_camera -r 1280x800
+```
+You should now see the live camera feed in your image_view display.
+Change to different resolutions:
+```bash
+    $ rosrun input_output camera_control.py -o left_hand_camera -r 640x400
+    $ rosrun input_output camera_control.py -o left_hand_camera -r 320x200
+    $ rosrun input_output camera_control.py -o left_hand_camera -r 960x600 
+```
 
 ## Troubleshooting
 For common issues specific to using the camera control example with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
