@@ -84,7 +84,7 @@ Verify that all cameras are closed from an [[RSDK terminal session|RSDK shell]],
     $ rosrun input_output camera_control.py -c right_hand_camera
     $ rosrun input_output camera_control.py -c head_camera
 ```
-the reason that we are closing all of the cameras is to avoid the above important note describing the constraint that only two cameras can be operated simultaneously.
+The reason that we are closing all of the cameras is to avoid the above important note above describing the constraint that only two cameras can be operated simultaneously.
 
 List all of the available cameras:
 ```bash
@@ -111,14 +111,15 @@ Echo the describing camera_info topic:
 ```bash
     $ rostopic echo /cameras/right_hand_camera/camera_info
 ```
-This topic is used by tools such as rviz. It contains camera calibration and operational parameters. Because of discrepancies between [rviz](http://www.ros.org/wiki/rviz) and other camera tools such as [image_proc](http://www.ros.org/wiki/image_proc) regarding the format of the camera_info topic, we have created descriptions satisfying both formats. 
-`camera_info` - rviz expected format
-`camera_info_std` - image pipeline expected format.
+This topic is used by tools such as [rviz](http://www.ros.org/wiki/rviz). It contains camera calibration and operational parameters. Because of discrepancies between [rviz](http://www.ros.org/wiki/rviz) and other camera tools such as [image_proc](http://www.ros.org/wiki/image_proc) regarding the format of the camera_info topic, we have created descriptions satisfying both formats.    
+`camera_info` - rviz expected format    
+`camera_info_std` - image pipeline expected format.    
 
 View the camera feed in rviz:
 ```bash
     $ rosrun rviz rviz
 ```
+* Under the displays tab on the left hand side of rviz, change the 'Global Option - Fixed Frame' from '/map' to '/base'.
 * Select 'Add' in the displays tab of rviz.
 * Select 'Camera' display topic.
 * The 'Camera' Topic will now be displayed in a new embedded window.
