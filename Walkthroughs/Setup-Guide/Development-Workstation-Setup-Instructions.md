@@ -88,7 +88,17 @@ Install ROS Electric for Ubuntu 10.04. Detailed instructions may be found on the
 
         $ sudo apt-get install ros-groovy-desktop-full
 
-* Set up the ROS environment so that the ROS environment variables are automatically added to your bash session every time a new shell is launched
+* Install 3rd-Party libraries:  
+    Install additional ROS packages:
+
+        $ sudo apt-get install ros-groovy-control ros-groovy-joystick-drivers
+
+    If argparse is not installed on the development workstation, install it with the following command:
+
+        $ sudo apt-get install python-argparse
+
+
+* _(Optional)_ Set up the ROS environment so that the ROS environment variables are automatically added to your bash session every time a new shell is launched
 
         $ echo "source /opt/ros/groovy/setup.bash" >> ~/.bashrc 
         $ . ~/.bashrc  
@@ -100,16 +110,6 @@ Install ROS Electric for Ubuntu 10.04. Detailed instructions may be found on the
 
         $ source /opt/ros/<ros-distro>/setup.bash
 
-
-
-* Install 3rd-Party libraries:  
-    Install additional ROS packages:
-
-        $ sudo apt-get install ros-groovy-control ros-groovy-joystick-drivers
-
-    If argparse is not installed on the development workstation, install it with the following command:
-
-        $ sudo apt-get install python-argparse
 
 ## Next Steps
 
