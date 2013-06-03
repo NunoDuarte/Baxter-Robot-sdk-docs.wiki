@@ -37,6 +37,10 @@ Install ROS Electric for Ubuntu 10.04. Detailed instructions may be found on the
     ```
 
 * Install 3rd-Party libraries:  
+    Install additional ROS packages:
+
+        $ sudo apt-get install ros-electric-control ros-electric-joystick-drivers ros-electric-geometry
+
     If argparse is not installed on the development workstation, install it with the following command:
 
         $ sudo apt-get install python-argparse
@@ -98,7 +102,12 @@ Install ROS Electric for Ubuntu 10.04. Detailed instructions may be found on the
 
 
 
-* If argparse is not installed on the development workstation, install it with the following command:
+* Install 3rd-Party libraries:  
+    Install additional ROS packages:
+
+        $ sudo apt-get install ros-groovy-control ros-groovy-joystick-drivers
+
+    If argparse is not installed on the development workstation, install it with the following command:
 
         $ sudo apt-get install python-argparse
 
