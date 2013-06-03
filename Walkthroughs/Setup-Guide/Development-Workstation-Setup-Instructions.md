@@ -87,8 +87,16 @@ Install ROS Electric for Ubuntu 10.04. Detailed instructions may be found on the
 * Set up the ROS environment so that the ROS environment variables are automatically added to your bash session every time a new shell is launched
 
         $ echo "source /opt/ros/groovy/setup.bash" >> ~/.bashrc 
-        $ . ~/.bashrc
-        $ source /opt/ros/groovy/setup.bash  
+        $ . ~/.bashrc  
+
+
+    _Note:_ If you have more than one ROS distribution installed, `~/.bashrc` must only source the `setup.bash` for the version you are currently using.  
+    
+    To change your current environment (e.g. substituting `<ros-distro>`=`groovy`):
+
+        $ source /opt/ros/<ros-distro>/setup.bash
+
+
 
 * If argparse is not installed on the development workstation, install it with the following command:
 
