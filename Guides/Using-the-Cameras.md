@@ -54,7 +54,8 @@ CameraController class: [camera.py](https://github.com/RethinkRobotics/sdk-examp
 
 ### Examples
 ### Input and Output
-[[Camera Control Example|Camera control example]] - Demonstrates usage for listing, opening, and closing the available cameras.
+* [[Camera Control Example|Camera control example]]    
+  - Demonstrates usage for listing, opening, and closing the available cameras.
 * [[View Cameras Example | image_view]]  
   - Use this simple ROS program from the command line to view the image stream from a camera.  The example shows you how to use the 'image_view' tool with the Baxter camera topics.
   
