@@ -18,6 +18,8 @@ The following Baxter Example programs can be run from the development workstatio
 [[Gripper Example]] - Joystick and Keyboard control for the grippers.
 
 ### Input and Output
+[[Camera Control Example|Camera control example]] - Demonstrates usage for listing, opening, and closing all the available cameras at different resolutions, frame rates, etc.
+
 [[View Cameras Example|image_view]] - Simple tool for viewing camera feed on development machine.
 
 [[Screen Display|Display Image Example]] - Example tool for displaying image files (png, jpeg) on the Head Screen.
