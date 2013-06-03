@@ -1,6 +1,6 @@
 # Camera Control Example
 ## Summary
-Open, display and close each of the three available cameras (left_hand_camera, right_hand_camera, and head_camera) with various settings.
+Open, display and close each of the three available cameras [left_hand_camera, right_hand_camera, head_camera] with various settings.
 
 * [[Quickstart|Camera control example#quickstart]]
 * [[Overview|Camera control example#overview]]
@@ -39,7 +39,7 @@ _See the camera controller's usage on the command line by passing camera_control
 
 **Usage:**
 ```bash
-camera_control.py [-h] [-o CAMERA] [-c CAMERA] [-r RESOLUTION'XxY'] [-l]
+camera_control.py [-h] [-o CAMERA] [-c CAMERA] [-r RESOLUTION XxY] [-l]
 ```
 
 _Optional Arguments_  
@@ -51,7 +51,10 @@ _Optional Arguments_
 
 ## Interfaces
 ### ROS APIs
-_See the [[API Reference|API Reference#cameras]] page for details._  
+_See the [[API Reference|API Reference#cameras]] page for details._ 
+* List Available Cameras Service: `/cameras/list`
+* Open a Specified Camera Service : `/cameras/open {name: <camera_name>, settings: {<optional settings>}}`
+* Close a Specified Camera Service: `/cameras/close <camera_name>`
 
 ### baxter_interface APIs
 * CameraController class: `camera.py`
