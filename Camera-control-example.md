@@ -73,7 +73,7 @@ _See the [[API Reference|API Reference#cameras]] page for details._
 * Close a Specified Camera Service: `/cameras/close <camera_name>`
 
 ### baxter_interface APIs
-* CameraController class: `camera.py`
+* CameraController class: [camera.py](https://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_interface/src/baxter_interface/camera.py)
 
 ## Detailed Walkthrough
 This section will described in more detail the usage of the Camera Control Example.
