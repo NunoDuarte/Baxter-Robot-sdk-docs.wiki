@@ -4,6 +4,7 @@ Open, display and close each of the three available cameras [left_hand_camera, r
 
 * [[Quickstart|Camera control example#quickstart]]
 * [[Overview|Camera control example#overview]]
+* [[Detailed Walkthrough|Camera control example#detailed-walkthrough]]
 * [[Interfaces|Camera control example#interfaces]]
   - [[ROS APIs|Camera control example#ros-apis]]
   - [[baxter_interface APIs|Camera control example#baxter_interface-APIs]]
@@ -29,7 +30,23 @@ The left_hand_camera will then be displayed using the image_view tool.
 ## Overview
 There are three cameras available local to Baxter. A single camera is located in either Baxter's hands, the 'left_hand_camera' and the 'right_hand_camera'. A third camera is available on Baxter's head, described as 'head_camera'. This example shows usage for listing available cameras, opening each of the three cameras with various parameters, and closing the cameras.
 
+**Important Note:** Due to limited bandwidth capabilities **only two** cameras can be operating simultaneously. Starting a camera while both of the other cameras are in operation will result in an error, and the camera will not open.
+
+**Important Note:** Default behavior on Baxter startup is for both of the hand cameras to be in operation at a resolution of 320x200 at a framerate of 25 fps.
+
+**Supported Frame Size Modes:** Frame sizes at which the cameras will operate.
+* 1280x800
+* 960x600
+* 640x400
+* 480x300
+* 384x240
+* 320x200
+
+If given an unsupported frame size, this example will exit with the ValueError: Invalid Camera mode.
+
 For more information on Baxter's cameras, see [[Using the Cameras]].
+
+## Overview
 
 ## Usage
 _See the camera controller's usage on the command line by passing camera_controller.py the `-h`, help argument:_
