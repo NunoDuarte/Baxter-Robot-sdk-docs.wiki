@@ -122,9 +122,9 @@ View the camera feed in rviz:
 * Under the displays tab on the left hand side of rviz, change the 'Global Option - Fixed Frame' from '/map' to '/base'.
 * Select 'Add' in the displays tab of rviz.
 * Select 'Camera' display topic.
-* The 'Camera' Topic will now be displayed in a new embedded window.
+* The 'Camera' topic will now be displayed in a new embedded window.
 * Under the 'Camera' tab on the left display window, choose the 'Image Topic': `/cameras/right_hand_camera/image`
-You should now see the right_hand_camera image in the embedded camera window. Other data displayed in this rviz will also be projected onto this image (ie. turning on the 'RobotModel' display, and moving the right arm to point at the left arm will display the 'RobotModel' over your live video feed).
+You should now see the right_hand_camera image in the embedded camera window. Other data displayed in rviz will also be projected onto this image accordingly (ie. turning on the 'RobotModel' display, and moving the right arm to point at the left arm will display the 'RobotModel' overlaid on your live video feed).
 
 Close the right_hand_camera:
 ```bash
