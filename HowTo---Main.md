@@ -2,7 +2,7 @@ General How To's, Tips, Tricks, etc.
 
 
 ## URDF & more
-#### Getting a Static Copy of the URDF
+#### Getting a Copy of the URDF Dynamically
 Baxter generates the URDF dynamically on initialization, based on the attached arms.  In some cases, users may want to get the current URDF off the robot.  
 From a working Baxter RSDK environment, export the URDF from the `/robot_description` parameter on the ROS parameter server where it is stored, to a file of your choice (ex: `baxter_urdf.xml`):
 
