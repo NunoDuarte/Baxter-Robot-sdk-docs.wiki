@@ -55,12 +55,7 @@ This page serves as a lookup reference for all the hardware and functionality on
       <ul>
         <li><a href="#wiki-Navigators">Navigators</a></li>
         <li><a href="#wiki-Cuff%20Buttons">Cuff Buttons</a></li>
-        <li><a href="#wiki-Lights">Lights</a>
-          <ul>
-            <li><a href="#wiki-LEDs">LEDs</a></li>
-            <li><a href="#wiki-Workspace%20Lights">Lighting</a></li>
-          </ul>
-        </li>
+        <li><a href="#wiki-Lights">LED Lights</a></li>
         <li><a href="#wiki-Digital%20IO">Digital IO</a></li>
         <li><a href="#wiki-Analog%20IO">Analog IO</a></li>
       </ul>
@@ -93,9 +88,7 @@ The organization of this page is by general functionality, then by component, an
 * [Inputs and Outputs](#Inputs and Outputs)
     * [Navigators](#Navigators)
     * [Cuff Buttons](#Cuff Buttons)
-    * [Lights](#Lights)
-        * [LEDs](#LEDs)
-        * [Lighting](#Workspace Lights)
+    * [LED Lights](#Lights)
     * [Digital IO](#Digital IO)
     * [Analog IO](#Analog IO)
 * [Cameras](#Cameras)
@@ -500,8 +493,6 @@ _Read Grasp Button Pressed_
   - [Head Halo (Red, Green)](#Halo LEDs)
   - [Sonar Rings (Yellow)](#Sonar LED Indicators)
   - [Navigator LEDs (inner, outer)](#Navigator Lights)
-* Lighting
-  * [Workspace Lights](#Workspace Lights)  
 
 <span id="Halo LEDs">&nbsp;</span>
 ## (Head) Halo LEDs
@@ -560,22 +551,6 @@ _State of Lights_
 ## Navigator LEDs
 _(See: [Navigator Lights](#Navigator Lights))_  
 
-
-<span id="Workspace Lights">&nbsp;</span>
-## Workspace Lights
-In the torso is a set of workspace lighting LEDs that can be dimmed on or off.  
-**Component IDs:**
-`torso_lighting`
-
-_Control Lights_  
-`/sdk/robot/analog_io/command` ([`baxter_msgs/AnalogOutputCommand`][baxter_msgs-AnalogOutputCommand])  
-+   name: `'torso_lighting'`
-+   value: [0-100] integer for percent brightness to set the lights.  (0=Off, 100=Full-on)
-
-_State of Lights_  
-`/sdk/robot/analog_io/torso_lighting/state` ([`baxter_msgs/AnalogIOState`][baxter_msgs-AnalogIOState])  
-<tag `/robot/analog_io/torso_lighting/value_uint32` ([`std_msgs/UInt32`][std_msgs-UInt32] />
-+   `value`: Gives a floating point percent between [0.0-100.0] for the current brightness of the lights (going from off to full power).
 
 - - -
 - - -
