@@ -202,6 +202,8 @@ Joint states are published by the `robot_state_publisher` and are updated with i
 _Set Joint State Publishing Rate_  
 `/robot/joint_state_publish_rate` ([`std_msgs/UInt16`][std_msgs-UInt16])  
 +   The rate at which the joints are published can be controlled by publishing a frequency on this topic.
++   Default rate is 100Hz; Maximum is 1000Hz.
++   _Note: In current version of SDK (v0.6.0), there is a known bug where high rates will cause many topics to lag and become unresponsive._
 &nbsp;&nbsp;
 
 ### Arm Joint Control
