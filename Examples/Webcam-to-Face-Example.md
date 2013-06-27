@@ -1,6 +1,6 @@
 The idea is just to get your webcam into a ROS standard `sensor_msgs/Image message`, and then publish it on `/sdk/xdisplay`, which takes Image messages and puts them on a screen.
 
-To get the webcam image as a ROS sensor_msgs/Image, use a library called gscam from brown's perception library:
+To get the webcam image as a ROS sensor_msgs/Image, we use a library called [[gscam|http://www.ros.org/wiki/gscam]] from [[Brown's perception library|http://www.ros.org/wiki/brown_perception?distro=groovy]]:
 ```bash
     $ sudo apt-get install ros-electric-brown-perception    
 ```
