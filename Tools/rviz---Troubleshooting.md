@@ -1,4 +1,4 @@
-### First Steps: Double-Check rviz setup
+### First Step: Double-Check rviz setup
 
 **Setting up rviz:**  
 
@@ -10,6 +10,7 @@
     If not, install rviz:
     ```bash
     $ sudo apt-get install ros-electric-visualization
+    $ rosdep install rviz
     ```
 2. Make sure you are on a system capable of running rviz.
 3. Make sure your RSDK system is setup, initialized and communicating properly.
@@ -17,6 +18,8 @@
 
 ---
 ### Second Step: Check known and possible issues
+Be sure to checkout the main rviz troubleshooting page: [[http://www.ros.org/wiki/rviz/Troubleshooting]]
+
 #### [Known Issues](#Known Issues)  
 1. [rviz flickering 3D or image view](#Issue_3D_flicker)  
 2. [Head Joints](#Head Joints)
@@ -104,5 +107,17 @@
     1. Installing/uninstalling graphics drivers
     2. VM / capability
     3. glxinfo
+<span id="Issue_9">&nbsp;</span>
+9. Bypassing Hardware Acceleration
+  - In the event you cannot get Hardware Acceleration to work, you can try setting rviz up to only use software rendering:
+        ```bash
+        $ unset LIBGL_ALWAYS_INDIRECT
+        $ export LIBGL_ALWAYS_SOFTWARE=1
+        $ rosrun rviz rviz &
+        ```
+  - If this still doesn't work, try additionally running with the alternative values for the `OGRE_RTT_MODE` variable (see #6), e.g:  
+        ```bash
+        $ OGRE_RTT_MODE=Copy rosrun rviz rviz &
+        ```
 
 ***
