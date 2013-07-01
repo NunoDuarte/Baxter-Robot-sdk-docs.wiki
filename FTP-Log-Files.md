@@ -65,16 +65,16 @@ Inside the 'sys-log' directory, you will find standard Linux system logs such as
 
 ### Relevant Log Files
 * hlr-log/
-  - `rethink.log` - Your primary source for Baxter's ROS-related errors. (Includes rosout logs).
+  - **`rethink.log`** - Your primary source for Baxter's ROS-related errors. (Includes rosout logs).
   - hlr/
        + `rethink_repeaters.log` - Logs from the proxy node for internal Rethink Baxter messages (baxter_msgs).
-       + _(directories of rosmaster, roslaunch session logs)_
        + _basic start-up output from various on-robot ROS nodes_
+       + _directories of rosmaster, roslaunch session logs_
 * sys-log/
+  - **`rc.log`**  - Startup information; good for diagnosing problems during boot-up.
   - `daemon.log`
   - `kernel.log`
   - `messages.log`
-  - `rc.log`
   - `syslog.log`
 
 ### Inaccessible Files
