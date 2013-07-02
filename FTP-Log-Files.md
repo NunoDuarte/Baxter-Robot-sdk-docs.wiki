@@ -15,11 +15,21 @@ Baxter stores logs of the processes it runs in log files on-board the robot.  Th
 
 ## Usage
 Connect to Baxter's FTP at the robot's IP address, or using the avahi "hostname.local" format.  For example, in a compatable browser (Windows Explorer, Chrome, or Firefox) go to `ftp://192.168.0.33` or `ftp://baxterP0007.local`.  Alternatively, use a command line FTP program:
+```bash
+$ ftp baxterP0007.local
+$ ls
+hlr-log
+sys-log
+```
 
-    $ ftp baxterP0007.local
-    $ ls
-    hlr-log
-    sys-log
+### Grab and Zip All Logs
+The `wget` tool is an easy way to grab all the log files and zip them up (say, for sharing when debugging a problem).  For example, if your Baxter's name is `baxterP0007` ...
+```bash
+# Get all log files (recursively) from Baxter's ftp server
+$ wget -r ftp://baxterP0007.local/
+# Create a gzipped tar archive of logs directory
+$ tar cvzf ftp_logs.tar.gz baxterP0007.local/
+```
 
 ## Log Files
 There are two directories of log files.  In the 'hlr-log' directory you will find 'rethink.log', which contains useful log output from the robotic software running on Baxter.
