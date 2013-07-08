@@ -5,6 +5,7 @@
 - [[Networking]]
 
 [[Debugging Strategies]]
+- [[Robot Log Files - FTP Server|FTP Log Files]]
 
 [[Hardware Support]]
 
@@ -13,4 +14,3 @@
 [[How To's|HowTo - Main]]
 
 [[FAQ]]
-
