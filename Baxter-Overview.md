@@ -1,4 +1,4 @@
-Baxter is the flagship product of Rethink Robotics. Baxter is a humanoid, anthropomorphic robot sporting state-of-the-art sensing technologies, including force sensing at every joint, cameras in support of computer vision applications, integrated user input and output elements such as a head-mounted display, buttons, knobs and more.
+Baxter is the flagship product of Rethink Robotics. Baxter is a humanoid, anthropomorphic robot sporting two seven degree-of-freedom arms, and state-of-the-art sensing technologies, including force/position sensing at every joint, cameras in support of computer vision applications, integrated user input and output elements such as a head-mounted display, buttons, knobs and more.
 
 [[/media/Baxter.JPG|width=300px|float|align=right]]
 
