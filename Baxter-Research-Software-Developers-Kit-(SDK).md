@@ -4,3 +4,6 @@ The Research SDK interfaces with the Baxter Research Robot via [[ROS|http://www.
 &nbsp;
 
 [[/media/RSDK_Arch.png]]
+
+## Next
+[[Getting Started - Installation and setup of Baxter Hardware and Development Workstations|Getting-Started]]
