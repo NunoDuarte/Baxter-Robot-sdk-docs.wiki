@@ -1,5 +1,5 @@
 ## Summary
-The Baxter Research Robot's Serial Number is your individual Baxter's unique identifier.  It is also the default hostname that can be used to connect with Baxter without configuration.
+The Baxter Research Robot's Serial Number is your individual Baxter's unique identifier.  It is also the default hostname that can be used to connect to Baxter without previous configuration.
 
 ## Finding the Serial Number
 [[/media/serial_number.png|align=center]]
