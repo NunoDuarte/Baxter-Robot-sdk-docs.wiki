@@ -1,4 +1,4 @@
-Follow these steps to unpack your Baxter Research Robot, setup your Development Workstation, install all required software, and execute a sample program on the robot.
+Follow these steps to unpack your Baxter Research Robot, set up your Development Workstation, install all required software, and execute a sample program on the robot.
 
 1. Setup Development Workstation  
     _[[System requirements]]_  
