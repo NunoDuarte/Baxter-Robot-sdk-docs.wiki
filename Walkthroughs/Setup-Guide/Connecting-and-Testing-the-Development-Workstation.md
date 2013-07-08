@@ -3,8 +3,7 @@
 * The Development Workstation has been set up with Ubuntu 10.04 LTS and ROS Electric - [[instructions here|Development Workstation Setup Instructions]].
 * The RSDK software has been installed on to your Development Workstation - [[instructions here|Installing the Research SDK]].
 * The Baxter Research Robot has been set up in its workspace and any purchased accessories have been installed - [[instructions here|Baxter Research Robot Hardware Installation Guide]].  
-* _**Additional Supplies**_  
-    The following list of hardware is available:
+* _**Additional Hardware Required:**_ 
    * 1 Ethernet switch
    * 2 Ethernet cables
 
