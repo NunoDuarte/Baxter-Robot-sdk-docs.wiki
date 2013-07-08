@@ -3,7 +3,7 @@ Welcome to the Rethink Robotics Baxter Research Robot wiki!
 * **[[Overview|Baxter Overview]]**
    * [[Baxter Overview]]
    * [[Baxter Research Software Developers Kit (SDK)]]
-* **[[Getting Started]]**
+* **[[Getting Started|Setup Guide]]**
    * [[Setup Guide]]
    * [[System Requirements]]
    * [[Setting up your Development Workstation|Development Workstation Setup Instructions]]
