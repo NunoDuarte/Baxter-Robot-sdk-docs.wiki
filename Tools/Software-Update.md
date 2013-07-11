@@ -1,6 +1,6 @@
 # Software Update
 ## Summary
-Use software update to update robot side SDK software when patches or updates are available.
+Use the software update tool to update robot side SDK software when patches or updates are available.
 
 * [[Overview|Software Update#overview]]
 * [[Tool Usage|Software Update#usage]]
