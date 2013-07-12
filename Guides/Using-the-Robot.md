@@ -21,6 +21,12 @@ _(The most important, fundamentals, general basic info for users; maybe debuggin
 _Basics of "what you need to know to use the Robot".  (continued in more detail later on)_
 There a couple foundation aspects to using the robot.  These include ROS environment setup and network connection configuration, learning how to enable and disable the robot.
 
+For information about [[Robot Utilities|Tools]] and Management checkout the following links:
+  - Robot Software
+      - [[Software Updates|Software Update]]
+      - [[Software Version]]
+  - [[Robot Maintenance|Tools#maintenance]]
+
 ## Resources
 ### ROS API
 See the [[API Reference Page | API Reference]] for information on the ROS Interface to the Robot.
@@ -53,4 +59,3 @@ _“Methods”_
 <Related Pages/Topics>
 ## See Also
 - not subpages, but for instance (for camera): Screen, Images in RSDK
-
