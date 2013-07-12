@@ -17,4 +17,5 @@ Welcome to the Rethink Robotics Baxter Research Robot wiki!
 * **[[API Reference|API-Reference]]**
 * **[[Support]]**
    * [[How To's|HowTo - Main]]
+   * [[Log Files|FTP Log Files]]
    * [[FAQ]]
