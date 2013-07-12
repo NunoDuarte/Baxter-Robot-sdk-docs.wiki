@@ -19,6 +19,7 @@ _(The most important, fundamentals, general basic info for users; maybe debuggin
 
 ## General Info / Guide
 _Basics of "what you need to know to use the Robot".  (continued in more detail later on)_
+There a couple foundation aspects to using the robot.  These include ROS environment setup and network connection configuration, learning how to enable and disable the robot.
 
 ## Resources
 ### ROS API
@@ -28,9 +29,13 @@ See the [[API Reference Page | API Reference]] for information on the ROS Interf
 RobotEnable interface class (`robot_enable.py`)
 
 ### Examples
-
+* Enabling the robot
+  - To learn how to enable or disable the robot from the command line, you can use the `robot_enable.py` tool in the `tools/` package.  See the usage [[Enable Robot Example]]
+* Checking the state of the robot
   
 ### Tools
+* [[enable_robot.py|Enable Robot Example]] tool
+  - The Robot Enable tool allows you to check the state of the robot and enable or disable the hardware.
 * [[rviz]] (ROS)
   - The ROS visualizer, rviz, is a great tool for viewing multiple cameras and data streams at once.  You can also use the [[Camera Display Type|rviz---Baxter-Sensor-Displays#Cameras]] to render the view of the (virtual) world from the perspective of one of Baxter's cameras.  
 
