@@ -17,8 +17,9 @@ This page serves as a lookup reference for all the hardware and functionality on
 <td valign="top">
   <ul>
     <li><b>[[Enabling the Robot|API Reference#enable-robot]]</b></li>
-    <li><a href="#wiki-Robot%20Description%20(URDF)">Robot Description (URDF)</a></li>
     <li><a href="#wiki-Robot%20Calibration">Robot Calibration</a></li>
+    <li><a href="#wiki-Robot%20Description%20(URDF)">Robot Description (URDF)</a></li>
+    <li><a href="#wiki-Tuck/Untuck%20Arms">Untuck/Tuck Arms</a></li>
     <li><a href="#wiki-Core%20Dump%20Manager%20(Filesystem)">Core Dump Manager (Filesystem)</a></li>
   </ul>
 </td>
@@ -74,6 +75,7 @@ The organization of this page is by general functionality, then by component, an
 <!--
 * [Enabling the Robot] (#Enable Robot)
 * [Robot Calibration] (#Robot Calibration)
+* [Tuck/Untuck Arms] (#Tuck/Untuck Arms)
 * [Robot Description (URDF)] (#Robot Description (URDF\))
 * [Core Dump Manager (Filesystem)] (#Core Dump Manager (Filesystem\))
 * [Joints](#Joints)
@@ -110,6 +112,10 @@ There are two levels of calibration that can be run on Baxter to tune the joint 
 *   [[Tare]]
 *   [[Calibration]]
 
+<span id="Tuck/Untuck Arms">&nbsp;</span>
+## Tuck/Untuck Arms
+A useful configuration for Baxter is the 'shipping pose' (the pose of Baxter's arms upon arrival). This configuration decscribes Baxter's arms tucked into a compact form for ease of movement through doorways etc. The easiest method for tucking/untucking the arms to/from the shipping pose is the example program 'tuck_arms.py' ROS executable:
+*   [[Tuck Arms Example]]
 
 <span id="Robot Description (URDF)">&nbsp;</span>
 ## Robot Description (URDF)
