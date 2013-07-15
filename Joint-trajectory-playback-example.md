@@ -28,7 +28,7 @@ In another [[RSDK terminal session|RSDK shell]], Run the joint trajectory playba
 ```bash
     $ rosrun joint_trajectory file_playback.py -f example_file
 ```
-Both arms will then be commanded to repeat the trajectory recording during the joint position recording. The difference between this example and the [https://github.com/RethinkRobotics/sdk-docs/wiki/Joint-Position-Example#playback-recordings joint_position playback example]] is that the trajectory controller has the ability to honor the velocities (due to the timestamps) to more accurately repeating the recorded trajectory.
+Both arms will then be commanded to repeat the trajectory recorded during the joint position recording. The difference between this example and the [[joint_position playback example](https://github.com/RethinkRobotics/sdk-docs/wiki/Joint-Position-Example#playback-recordings) is that the trajectory controller has the ability to honor the velocities (due to the timestamps) to more accurately repeating the recorded trajectory.
 
 ## Overview
 A commonly used ROS method for robot arm motion control is the joint trajectory action interface. The trajectory_controller and it's corresponding joint trajectory action server is the baxter_interface implementation to support this action interface. This example shows usage for launching the joint trajectory action server, creating a client of this action server, and commanding a simple joint trajectory.
