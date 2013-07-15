@@ -1,5 +1,6 @@
 ### Operational
 - [[Enable Robot Example]]
+- [[Tuck Arms Example]]
 
 ### Visualization & Data
 - [rviz][rviz] - View robot sensors and data in a virtual environment
