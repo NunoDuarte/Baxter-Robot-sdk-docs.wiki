@@ -11,7 +11,9 @@ The following Baxter Example programs can be run from the development workstatio
 
 [[IK Service Example]] - Basic use of Inverse Kinematics solver service.
 
-[[Joint Trajectory Example]] - Simple demo using the joint trajectory interface.
+[[Simple Joint Trajectory Example]] - Simple demo using the joint trajectory interface.
+
+[[Joint Trajectory Playback Example]] - Trajectory playback using the joint trajectory interface.
 
 [[Head Movement Example]] - Simple demo moving and nodding the head.
 
@@ -25,6 +27,5 @@ The following Baxter Example programs can be run from the development workstatio
 [[Screen Display|Display Image Example]] - Example tool for displaying image files (png, jpeg) on the Head Screen.
 
 [[I/O Example|Input Output Example]] - Flash the lights on the digital outputs.
-
 
 
