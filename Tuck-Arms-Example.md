@@ -54,9 +54,10 @@ If Baxter is in the 'tucked' position, collision avoidance will be disabled, and
 Make sure that your network connection is configured allowing you to make commands to the robot:
 https://github.com/RethinkRobotics/sdk-docs/wiki/Connecting-and-Testing-the-Development-Workstation
 
-Particularly that your ROS_HOSTNAME is resolvable to the robot, or alternatively setting your ROS_IP to your current ip address (make sure that your ROS_HOSTNAME is not set when using this approach).
+In particular that your ROS_HOSTNAME is resolvable to the robot, or alternatively setting your ROS_IP to your current ip address (make sure that your ROS_HOSTNAME is **not** set when using this approach).
 http://www.ros.org/wiki/ROS/NetworkSetup#Name_resolution
 
+#### Robot reports failure to reset error on untuck or tuck command.
 If your robot "fails to reset" when you running untuck/tuck arms example, the first thing to check is if the E-Stop is engaged:
 ```bash
 $ rosrun tools enable_robot -s
