@@ -25,7 +25,7 @@ The pose that Baxter is shipping in is referred to as 'shipping pose'. This tool
 ## Functions
 To get help on tuck_arms use the `-h` argument:
     
-    $ rosrun tools tuck_arm.py -h
+    $ rosrun tools tuck_arms.py -h
 
 Help screen:
 
@@ -47,7 +47,7 @@ Use `-u` to untuck Baxter's arms.
 
     $ rosrun tools tuck_arms.py -u
 
-If Baxter is in the 'tucked' position, collision avoidance will be disabled, and the arms will untuck into the 'untucked' pose where the robot will remain enabled. If Baxter is not tucked at program start, collision avoidance will remain enabled, and Baxter will move to the 'untucked' position.
+If Baxter is in the 'tucked' position, collision avoidance will be disabled, and the arms will move into the 'untucked' pose where the robot will remain enabled. If Baxter is not tucked at program start, collision avoidance will remain enabled, and Baxter will move to the 'untucked' position.
 
 ## Troubleshooting
 #### Robot reports a timeout error on untuck or tuck command.
