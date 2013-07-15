@@ -1,4 +1,3 @@
-# Joint Trajectory Playback Example
 ## Summary
 Enable the robot joint trajectory interface, parse a file created using the joint position recorder example, and send a the resulting joint trajectory to the action server.
 
