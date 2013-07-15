@@ -1,13 +1,13 @@
-# Joint Trajectory Example
+# Simple Joint Trajectory Example
 ## Summary
 Enable the robot joint trajectory interface and send a simple joint trajectory for Baxter to follow.
 
-* [[Quickstart|Joint trajectory example#quickstart]]
-* [[Overview|Joint trajectory example#overview]]
-* [[Interfaces|Joint trajectory example#interfaces]]
-  - [[ROS APIs|Joint trajectory example#ros-apis]]
-  - [[baxter_interface APIs|Joint trajectory example#baxter_interface-apis]]
-* [[Troubleshooting|Joint trajectory example#troubleshooting]]
+* [[Quickstart|Simple Joint Trajectory Example#quickstart]]
+* [[Overview|Simple Joint Trajectory Example#overview]]
+* [[Interfaces|Simple Joint Trajectory Example#interfaces]]
+  - [[ROS APIs|Simple Joint Trajectory Example#ros-apis]]
+  - [[baxter_interface APIs|Simple Joint Trajectory Example#baxter_interface-apis]]
+* [[Troubleshooting|Simple Joint Trajectory Example#troubleshooting]]
 
 ## Quickstart
 Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], ex:
