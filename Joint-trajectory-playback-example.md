@@ -47,8 +47,8 @@ trajectory_controller.py [-h] [-l LIMB]
 ```
 
 _Optional Arguments_  
-`-h, --help `            - show this help message and exit  
-`-l LIMB, --limb LIMB`   - trajectory controller limb [both | left | right] (default: both)
+`-h, --help `            - show this help message and exit   
+`-l LIMB, --limb LIMB`   - trajectory controller limb \[both | left | right] (default: both)   
 `-r RATE, --rate RATE`   - trajectory control rate (Hz) (default: 100.0)
 
 ***
