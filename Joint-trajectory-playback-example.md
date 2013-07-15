@@ -17,7 +17,7 @@ Record a joint position file using the joint_position recorder.py example, ex:
 ```bash
  $ rosrun joint_position recorder.py example_file
 ```
-The recorder is now recording joint positions and time for both arms. Move the arms while holding the cuffs, pressing any key to exit when done recording.
+The recorder is now recording joint positions with corresponding timestamps for both arms. Move the arms while holding the cuffs. Press any key to exit when done recording.
 
 Start the joint trajectory controller, ex:
 ```bash
