@@ -21,13 +21,41 @@
     ```bash
     $ export ROS_HOSTNAME=<workstation_hostname>
     ```
-**Alternatively** if your workstation_hostname is not resolvable to Baxter, you will be required to set your ROS_IP environment variable explicitly to your development workstation IP address.
+***Alternatively*** if your workstation_hostname is not resolvable to Baxter, you will be required to set your ROS_IP environment variable explicitly to your development workstation IP address.
     ```bash
     $ export ROS_IP=<workstation_ip_address>
     ```
-**Important** ROS_HOSTNAME will take precedence over ROS_IP. If you choose 
+***Important*** ROS_HOSTNAME will take precedence over ROS_IP. If you choose to use explicitly setting your ROS_IP you must unset your ROS_HOSTNAME.
+    ```bash
+    $ unset ROS_HOSTNAME
+    ```
 
-2. Build all the example code (only need to do this once):  
+For more information visit [ROS_IP/ROS_HOSTNAME](http://www.ros.org/wiki/ROS/EnvironmentVariables#ROS_IP.2BAC8-ROS_HOSTNAME)
+
+3. *Optional* export ROS_HOSTNAME/ROS_IP to be persistent when starting a new shell (eliminates step 2, exporting ROS_IP/ROS_HOSTNAME for every new shell).
+    ```bash
+    $ echo "export ROS_HOSTNAME=<workstation_hostname>" >> ~/.bashrc
+    # OR
+    $ echo "export ROS_IP=<workstation_ip_address>" >> ~/.bashrc
+    $ source ~/.bashrc
+    ```
+
+### Test your ability to command the robot
+1. Build all the example code (only need to do this once):
     ```bash
     $ rosmake baxter --pre-clean
     ```
+2. Enable the robot
+    ```bash
+    $ rosrun tools enable_robot.py -e
+    ```
+The robot is now active. You may now grasp Baxter's arms freely by grasping the  actively move Baxter's arms by grasping the cuffs at the hands.
+
+2. Disable the robot
+    ```bash
+    $ rosrun tools enable_robot.py -d
+    ```
+You should visibly see Baxter's arms gently fall and will no longer have the ability to move the arms freely.
+
+### Troubleshooting
+
