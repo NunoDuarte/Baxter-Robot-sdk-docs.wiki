@@ -67,4 +67,41 @@ You should visibly see Baxter's arms gently fall and will no longer have the abi
 ### Troubleshooting
 
 #### Verify ability to ping robot.
-Ping what you have [previously](google.com) set as your `robot_hostname`.
+Ping what you have [previously](https://github.com/RethinkRobotics/sdk-docs/wiki/Rsdk-shell#initialize) set as your `robot_hostname`.
+    ```bash
+    $ ping <robot_hostname>
+    #ex.
+    $ ping 011304P0026
+    ```
+If unable to ping the robot visit [[this page|Connecting and Testing the Development Workstation]].
+
+#### Timeout observed when trying to enable the robot.
+Assuming that you are able to `$rostopic echo /rosout` during [these prerequisite instructions](https://github.com/RethinkRobotics/sdk-docs/wiki/Connecting-and-Testing-the-Development-Workstation#steps-for-connecting-to-baxter). This error is a sign of the inability to make **commands** to the robot. This is due to your ROS_HOSTNAME/ROS_IP being set incorrectly.
+
+View the ROS_ENVIRONMENT set for your current shell.
+    ```bash
+    $ env | grep ROS
+    ```
+Verify that **either** the ROS_HOSTNAME or ROS_IP is set for your development workstation.
+
+If unsuccessful and the ROS_HOSTNAME is set, please unset this variable and use ROS_IP.
+    ```bash
+    $ unset ROS_HOSTNAME
+    $ export ROS_IP=<your_development_workstation_ip>
+    ```
+Note: You can always view your current development workstation IP address using
+    ```bash
+    $ ifconfig
+    ```
+
+If unsuccessful and the ROS_IP is set, verify that this is describes **your** ip address and not the **robot** ip address.
+    ```bash
+    # Verify ROS_HOSTNAME is unset
+    $ unset ROS_HOSTNAME
+    # Take note of your IP address
+    $ ifconfig
+    # Export this as your ROS_IP
+    $ export ROS_IP=<your_development_workstation_ip>
+    ```
+
+
