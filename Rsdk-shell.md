@@ -66,5 +66,5 @@ You should visibly see Baxter's arms gently fall and will no longer have the abi
 
 ### Troubleshooting
 
-## Verify ability to ping robot hostname
-Ping 
+#### Verify ability to ping robot.
+Ping what you have [previously](google.com) set as your `robot_hostname`.
