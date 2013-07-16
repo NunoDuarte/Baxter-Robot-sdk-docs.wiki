@@ -42,9 +42,9 @@ Joint trajectory action interface class (`joint_trajectory_action_server.py`)
   * [[IK Service Example]]
      - Basic use of Inverse Kinematics solver service.
 + **`joint_trajectory/`**  
-  * [[Simple Joint Trajectory Example]] (Simple Joint Trajectory Example)
+  * [[Simple Joint Trajectory Example]] (Joint Trajectory Control)
      - Enable the robot joint trajectory interface and send a simple joint trajectory for Baxter to follow.
-  * [[Joint trajectory playback example]] (Joint Trajectory Playback Example)
+  * [[Joint trajectory playback example]] (Joint Trajectory Control)
      - Enable the robot joint trajectory interface, parse a file created using the joint position recorder example, and send a the resulting joint trajectory to the action server.
 
 ### Tools
