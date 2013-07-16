@@ -51,7 +51,7 @@ For more information visit [ROS_IP/ROS_HOSTNAME](http://www.ros.org/wiki/ROS/Env
     ```bash
     $ rosrun tools enable_robot.py -e
     ```
-The robot is now active. You may now grasp Baxter's arms freely by grasping the  actively move Baxter's arms by grasping the cuffs at the hands.
+The robot is now active. You may now grasp Baxter's arms freely by grasping the cuffs at the hands.
 
 2. Disable the robot
     ```bash
