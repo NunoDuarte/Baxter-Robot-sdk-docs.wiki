@@ -35,7 +35,7 @@ To properly communicate with Baxter two way communication must occur between the
 
 For more information visit [ROS_IP/ROS_HOSTNAME](http://www.ros.org/wiki/ROS/EnvironmentVariables#ROS_IP.2BAC8-ROS_HOSTNAME)
 
-3. *Optional* (Recommended) export ROS_HOSTNAME/ROS_IP to be persistent when starting a new shell (eliminates step 2, exporting ROS_IP/ROS_HOSTNAME for every new shell).
+3. **Optional (Recommended)** export ROS_HOSTNAME/ROS_IP to be persistent when starting a new shell (eliminates step 2, exporting ROS_IP/ROS_HOSTNAME for every new shell).
     ```bash
     $ echo "export ROS_HOSTNAME=<workstation_hostname>" >> ~/.bashrc
     # OR
