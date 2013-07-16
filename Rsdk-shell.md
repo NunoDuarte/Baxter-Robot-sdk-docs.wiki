@@ -6,7 +6,10 @@
 
 ### Outcome of this step
 
-* You have properly initialized a shell giving you the ability to successfully enable/disable Baxter.
+* You have successfully initialized a shell giving you the ability to enable/disable Baxter.
+
+### Overview
+To properly communicate with Baxter two way communication must occur between the robot and the development workstation. This requires correctly setting the development workstation's [ROS Environment Variable](http://www.ros.org/wiki/ROS/EnvironmentVariables). A convenience script, **init.sh**, has been created to properly set majority of the required environment variables. With proper usage, running **init.sh** will be the only step required to communicate with Baxter from any new shell instance.
 
 ### Initialize
 1. Initialize your environment:
@@ -32,7 +35,7 @@
 
 For more information visit [ROS_IP/ROS_HOSTNAME](http://www.ros.org/wiki/ROS/EnvironmentVariables#ROS_IP.2BAC8-ROS_HOSTNAME)
 
-3. *Optional* export ROS_HOSTNAME/ROS_IP to be persistent when starting a new shell (eliminates step 2, exporting ROS_IP/ROS_HOSTNAME for every new shell).
+3. *Optional* (Recommended) export ROS_HOSTNAME/ROS_IP to be persistent when starting a new shell (eliminates step 2, exporting ROS_IP/ROS_HOSTNAME for every new shell).
     ```bash
     $ echo "export ROS_HOSTNAME=<workstation_hostname>" >> ~/.bashrc
     # OR
@@ -58,4 +61,3 @@ The robot is now active. You may now grasp Baxter's arms freely by grasping the 
 You should visibly see Baxter's arms gently fall and will no longer have the ability to move the arms freely.
 
 ### Troubleshooting
-
