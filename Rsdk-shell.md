@@ -28,7 +28,7 @@ To properly communicate with Baxter two way communication must occur between the
     ```bash
     $ export ROS_IP=<workstation_ip_address>
     ```
-***Important*** ROS_HOSTNAME will take precedence over ROS_IP. If you choose to use explicitly setting your ROS_IP you must unset your ROS_HOSTNAME.
+***Important*** ROS_HOSTNAME will take precedence over ROS_IP. If you choose to explicitly set your ROS_IP you must unset your ROS_HOSTNAME.
     ```bash
     $ unset ROS_HOSTNAME
     ```
