@@ -24,7 +24,7 @@ See the [[API Reference Page | API Reference#arm-joints]] for information on the
 
 ### Python API (`baxter_interface`)
 Limb interface class (`limb.py`)   
-Joint trajectory action interface class (`fjtas.py`) 
+Joint trajectory action interface class (`joint_trajectory_action_server.py`) 
 
 ### Examples
 + **`joint_position/`**  
@@ -42,12 +42,16 @@ Joint trajectory action interface class (`fjtas.py`)
   * [[IK Service Example]]
      - Basic use of Inverse Kinematics solver service.
 + **`joint_trajectory/`**  
-  * [[Joint Trajectory Example]] (Joint Trajectory Control)
-     - Enable the robot joint trajectory interface and send a joint trajectory for Baxter to follow.
+  * [[Simple Joint Trajectory Example]] (Joint Trajectory Control)
+     - Enable the robot joint trajectory interface and send a simple joint trajectory for Baxter to follow.
+  * [[Joint trajectory playback example]] (Joint Trajectory Control)
+     - Enable the robot joint trajectory interface, parse a file created using the joint position recorder example, and send a the resulting joint trajectory to the action server.
 
 ### Tools
 * [[Enable Robot Tool|Enable Robot Example]]
   - You need to have the robot enabled to control the arm motors. _(Or... if you ever need a way to stop the motors via software.)_
+* [[Tuck Arms Example|Tuck Arms Example]]
+  - The tuck arms program will allow you to tuck/untuck Baxter's arms to/from 'shipping pose'.
 * [[rviz]] (ROS)
   - You can use the Robot Model to visualize the joint positions and tf world axes coordinates. Check out the [[Joint States Display Types|rviz---Baxter-Sensor-Displays#joint-states]].
 * _Maintenance tools_

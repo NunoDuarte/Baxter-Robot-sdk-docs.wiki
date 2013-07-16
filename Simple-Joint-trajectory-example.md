@@ -1,16 +1,19 @@
-# Joint Trajectory Example
 ## Summary
-Enable the robot joint trajectory interface and send a joint trajectory for Baxter to follow.
+Enable the robot joint trajectory interface and send a simple joint trajectory for Baxter to follow.
 
-* [[Quickstart|Joint trajectory example#quickstart]]
-* [[Overview|Joint trajectory example#overview]]
-* [[Interfaces|Joint trajectory example#interfaces]]
-  - [[ROS APIs|Joint trajectory example#ros-apis]]
-  - [[baxter_interface APIs|Joint trajectory example#baxter_interface-APIs]]
-* [[Troubleshooting|Joint trajectory example#troubleshooting]]
+* [[Quickstart|Simple Joint Trajectory Example#quickstart]]
+* [[Overview|Simple Joint Trajectory Example#overview]]
+* [[Interfaces|Simple Joint Trajectory Example#interfaces]]
+  - [[ROS APIs|Simple Joint Trajectory Example#ros-apis]]
+  - [[baxter_interface APIs|Simple Joint Trajectory Example#baxter_interface-apis]]
+* [[Troubleshooting|Simple Joint Trajectory Example#troubleshooting]]
 
 ## Quickstart
-Start the joint trajectory controller from an [[RSDK terminal session|RSDK shell]], ex:
+Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], ex:
+```bash
+    $ rosrun tools enable_robot.py -e
+```
+Start the joint trajectory controller, ex:
 ```bash
     $ rosrun baxter_interface trajectory_controller.py
 ```
@@ -18,7 +21,7 @@ In another [[RSDK terminal session|RSDK shell]], Run the joint trajectory exampl
 ```bash
     $ rosrun joint_trajectory trajectory_test.py -l right
 ```
-The arm (right in this case) will then be commanded along a joint trajectory created between the robots current joint positions and the goal positions.
+The arm (right in this case) will then be commanded along a joint trajectory created between the robots current joint positions and three timestamped goal positions.
 
 ## Overview
 A commonly used ROS method for robot arm motion control is the joint trajectory action interface. The trajectory_controller and it's corresponding joint trajectory action server is the baxter_interface implementation to support this action interface. This example shows usage for launching the joint trajectory action server, creating a client of this action server, and commanding a simple joint trajectory.
@@ -37,8 +40,9 @@ trajectory_controller.py [-h] [-l LIMB]
 ```
 
 _Optional Arguments_  
-`-h, --help `   - Show this help message and exit  
-`-l LIMB, --limb LIMB`   - trajectory controller limb [both | left | right].
+`-h, --help `   - show this help message and exit  
+`-l LIMB, --limb LIMB`   - trajectory controller limb [both | left | right] (default: both)
+`-r RATE, --rate RATE`   - trajectory control rate (Hz) (default: 100.0)
 
 ***
 _See the trajectory test example's usage on the command line by passing trajectory_test.py the '-h', help argument:_
@@ -55,7 +59,7 @@ _Required Arguments_
 `-l LIMB, --limb LIMB`   - send joint trajectory to which limb [left | right]
 
 _Optional Arguments_  
-`-h, --help `   - Show this help message and exit  
+`-h, --help `   - show this help message and exit  
 
 ## Interfaces
 ### ROS APIs
@@ -64,7 +68,14 @@ _See the [[API Reference|API Reference#arm-joints]] page for details._
 * Joint Trajectory Action Server - /sdk/robot/limb/left/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
 
 ### baxter_interface APIs
-* FJTAS class: `fjtas.py`
+* JointTrajectoryActionServer class: `joint_trajectory_action_server.py`
 
 ## Troubleshooting
-For common issues specific to using joint_trajectory example with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
+###The arm is not executing the trajectory
+Verify that the robot is enabled:
+
+`rosrun tools enable_robot.py -e`
+
+Verify that the trajectory controller has been started:
+
+`rosrun baxter_interface trajectory_controller.py`
