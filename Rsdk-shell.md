@@ -22,7 +22,7 @@ You will see that your current shell prompt will be prefixed with:
     ```bash
     [ros - http://<robot_hostname>:11311]username@machine$
     ```
-This allows you to quickly view if you shell has been init'd or not, and to which robot you are currently addressing (<robot_hostname>)
+This allows you to quickly view if you shell has been init'd or not, and to which robot you are currently addressing (`<robot_hostname>`)
 
 2. Export your ROS_HOSTNAME or ROS_IP:
 **For each new terminal**, substitute your *development workstation's* [[hostname|Robot Hostname]] or IP address for `<workstation_hostname>`
