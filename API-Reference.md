@@ -182,9 +182,7 @@ Baxter has 7 joints (DoF) in each of its two arms and two more joints in its hea
 
 `/robot/joint_states` ([`sensor_msgs/JointState`][sensor_msgs-JointState])  
 
-where the units for the position of a joint are in (rad or m), the units of velocity are in (rad/s or m/s) and the units of effort in each joint is in (Nm or N).
-
-For additional information on joint control, see the [[Joint Position Example]], [[Joint Velocity Example|Wobbler Example]], and [[Head Movement Example]].  
+where the units for the position of a joint are in (rad), the units of velocity are in (rad/s) and the units of effort in each joint is in (Nm).
 
 The following sections cover the individual joint sensing and control in more detail:
 * [Arm Joints](#Arm Joints)
@@ -215,7 +213,9 @@ _Set Joint State Publishing Rate_
 ### Arm Joint Control
 There are currently two modes for controlling the arms: Position Mode and Velocity Mode.
 
-For more information on joint control, see the [[Joint Position Example]].  
+Alternatively, a joint trajectory action server has been created in support of timestamped joint position trajectories using the ROS standard [joint trajectory action](http://www.ros.org/wiki/joint_trajectory_action).
+
+For more information on joint control, see the following [movement example programs.](https://github.com/RethinkRobotics/sdk-docs/wiki/Example-Programs#movement)
 
 #### Joint Control Mode
 Each arm can be in independent control modes by publishing the desired control mode to the topic for the appropriate arm.
@@ -232,6 +232,60 @@ _Switching Modes_
 +   Publish a `JointCommandMode` message to the `joint_command_mode` topic for a given arm to set the arm into the desired control mode.
 +   Constants for each mode are defined in the `JointCommandMode` message type.
 
+#### Joint Trajectory Action
+The Joint Trajectory Action provides an [ROS action interface.](http://www.ros.org/wiki/actionlib) for tracking trajectory execution.
+
+The joint trajectory action server provides an action interface for execution of trajectories requested by the client, known as a *Goal* request. The joint trajectory action server then executes the request trajectory communicating the *Result* response. The actionlib (action server/client interface) package differs from ROS services, simple request/response interface, in that actions allow mid-execution cancellation, they can also provide feedback during execution as to the progress of the Goal request.
+
+_Joint Trajectory Action Server_  
+`/sdk/robot/limb/left/follow_joint_trajectory/cancel`
+`/sdk/robot/limb/left/follow_joint_trajectory/feedback`
+`/sdk/robot/limb/left/follow_joint_trajectory/goal`
+`/sdk/robot/limb/left/follow_joint_trajectory/result`
+`/sdk/robot/limb/left/follow_joint_trajectory/status`
+`/sdk/robot/limb/right/follow_joint_trajectory/cancel`
+`/sdk/robot/limb/right/follow_joint_trajectory/feedback`
+`/sdk/robot/limb/right/follow_joint_trajectory/goal`
+`/sdk/robot/limb/right/follow_joint_trajectory/result`
+`/sdk/robot/limb/right/follow_joint_trajectory/status`
+
+###### Usage:
+```bash
+    # Verify that the robot is enabled:
+    $ rosrun tools enable_robot.py
+    # Start the joint trajectory action server:  
+    $ rosrun baxter_interface trajectory_controller.py
+```
+
+Please see the [simple joint trajectory example](https://github.com/RethinkRobotics/sdk-docs/wiki/Simple-Joint-trajectory-example) for an example of creating a client of this action server and requesting a joint trajectory.
+
+#### Parameters:
+The joint trajectory action server provides a number of parameters which describe it's behavior during the trajectory execution. These were largely designed on the [these standards.](http://www.ros.org/wiki/joint_trajectory_action#ROS_API)
+
+**Note:** All of these parameters will be initialized on startup of the trajectory_controller.py if they were not previously specified.
+`/rethink_rsdk_joint_trajectory_controller/<joint_name>__kp`
+The proportional gain with which the joint trajectory controller will track the commanded trajectory for the specified joint.
+`/rethink_rsdk_joint_trajectory_controller/<joint_name>__kd`
+The derivative gain with which the joint trajectory controller will track the commanded trajectory for the specified joint.
+`/rethink_rsdk_joint_trajectory_controller/<joint_name>__ki`
+The integral gain with which the joint trajectory controller will track the commanded trajectory for the specified joint.
+`/rethink_rsdk_joint_trajectory_controller/goal_time (double, default: 0.0)`
+The amount of time (in seconds) that the controller is permitted to be late to the goal. If goal_time has passed and the controller still has not reached the final position (within the parameters described by `/rethink_rsdk_joint_trajectory_controller/<joint_name>_goal`, then the goal is aborted.
+`/rethink_rsdk_joint_trajectory_controller/<joint>_goal (double, default: -1.0)`
+The maximum final error for <joint> for the trajectory goal to be considered successful. Negative numbers indicate that there is no constraint. Given in units of joint position (radians). If this constraint is violated, the goal is aborted.
+`/rethink_rsdk_joint_trajectory_controller/trajectory (double, default: -1.0)`
+The maximum error for <joint> at any point during execution for the trajectory goal to be considered successful. Negative numbers indicate that there is no constraint. Given in units of joint position (radians). If this constraint is violated, the goal is aborted.
+
+***Dynamic Reconfigure GUI*** is suggest for use with ROS Distributions =>Groovy for setting these parameters.
+```bash
+    # Start the dynamic reconfigure GUI:
+    $ rosrun rqt_reconfigure rqt_reconfigure
+```
+Expand the joint trajectory controller's parameters by choosing `rethink_rsdk_joint_trajectory_controller` from the left menu. Use the sliders/input fields to specify these parameters dynamically.
+
+Alternatively, these 
+
+
 ### Collision Avoidance
 _**Warning:** RETHINK ROBOTICS DISCLAIMS COMPLIANCE BY THE PRODUCTS WITH ANSI, ISO OR OTHER INDUSTRIAL ROBOT SAFETY STANDARDS. RETHINK’S PRODUCTS INCLUDE CERTAIN SAFETY AND/OR COLLISION DETECTION TECHNOLOGY TO PREVENT POSSIBLE INJURY FROM USE OF THE PRODUCTS. THE USER ACKNOWLEDGES THAT HE/SHE HAS THE ABILITY TO DISABLE CERTAIN SAFETY MECHANISMS INCLUDED IN THE PRODUCTS, AND IF DISABLED BY USER, USER ASSUMES ALL RESPONSIBILITY FOR DAMAGE AND OR/HARM CAUSED BY THE PRODUCTS AND AGREES TO INDEMNIFY RETHINK ROBOTICS FROM ALL LIABILITY RELATING TO SUCH DAMAGE OR HARM._  
 
@@ -240,6 +294,9 @@ In certain situations, collision avoidance (forces applied to the joints to avoi
 _Torso Collision Avoidance_  
 `/robot/limb/right/CollisionAvoidance/suppress_body_avoidance` ([`std_msgs/Empty`][std_msgs-Empty]) 
 +   To disable torso self collision avoidance, a std_msgs/Empty message must be published at a rate greater than 5 Hz.
+
+
+For additional information on joint control, see the [[Joint Position Example]], [[Joint Velocity Example|Wobbler Example]], and [[Head Movement Example]].
 &nbsp;&nbsp;
 
 <span id="Head Joints">&nbsp;</span>
