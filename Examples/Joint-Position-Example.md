@@ -1,5 +1,3 @@
-# Running Example Joint Position Program:
-
 ## Summary
 The Joint Position Control Examples demonstrate how to use position control to move and sense the arm based on joint angles.  Examples include keyboard or joystick based user control of arm angles, along with complementary example programs to record and playback joint positions.
 
