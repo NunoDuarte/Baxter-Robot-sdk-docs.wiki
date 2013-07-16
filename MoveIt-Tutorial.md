@@ -7,7 +7,7 @@ This tutorial describes how to use the Baxter Research Robot with MoveIt! the st
 * [[Quickstart|MoveIt Tutorial#quickstart]]
 * [[Overview|MoveIt Tutorial#overview]]
 * [[Detailed Description|MoveIt Tutorial#detailed_description]]
-* [[Troubleshooting|Joint Trajectory Playback Example#troubleshooting]]
+* [[Troubleshooting|MoveIt Tutorial#troubleshooting]]
 
 ## Installation/Prerequisites
 Check out the Baxter MoveIt configuration package
