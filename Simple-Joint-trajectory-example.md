@@ -1,4 +1,3 @@
-# Simple Joint Trajectory Example
 ## Summary
 Enable the robot joint trajectory interface and send a simple joint trajectory for Baxter to follow.
 
