@@ -164,7 +164,9 @@ That's it, you have successfully used MoveIt!
 There is much more information, tutorials, API documentation and more on [moveit.ros.org](http://moveit.ros.org).
 
 [MoveIt! C++ Example](http://moveit.ros.org/wiki/MoveGroup_Interface_tutorial)
+
 [MoveIt! Python - MoveIt Commander](http://moveit.ros.org/wiki/MoveIt_Commander)
+
 [MoveIt! API](http://moveit.ros.org/wiki/API) 
 
 ## Interfaces
