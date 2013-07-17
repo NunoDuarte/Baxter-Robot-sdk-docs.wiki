@@ -295,7 +295,7 @@ _Torso Collision Avoidance_
 +   To disable torso self collision avoidance, a std_msgs/Empty message must be published at a rate greater than 5 Hz.
 
 
-For additional information on joint control, see the [[Joint Position Example]], [[Joint Velocity Example|Wobbler Example]], and [[Head Movement Example]].
+For additional information on joint control, see the [[Joint Position Example]], [[Joint Velocity Example|Wobbler Example]], [[Head Movement Example]], and [[MoveIt! Tutorial|MoveIt-Tutorial]].
 &nbsp;&nbsp;
 
 <span id="Head Joints">&nbsp;</span>
