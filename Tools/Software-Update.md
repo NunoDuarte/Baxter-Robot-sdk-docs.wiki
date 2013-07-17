@@ -8,6 +8,11 @@ Use the software update tool to update robot side SDK software when patches or u
    * [[Instructions for Updating|Software Update#instructions-for-updating]]
 * [[Troubleshooting|Software Update#troubleshooting]]
 
+## [[To Update to the Latest Version: Click Here|Software Update - v0.6.1]]
+Follow [[these instructions|Software Update - v0.6.1]] to update to the latest version.
+
+---
+
 ## Overview
 When software updates are available for the Baxter robot, Rethink Robotics software support will notify you, at which time you may update at your convenience. Update files must be put on a fat32 usb stick and inserted into your robot before running the following steps. Please contact support to get the software update files.
 
