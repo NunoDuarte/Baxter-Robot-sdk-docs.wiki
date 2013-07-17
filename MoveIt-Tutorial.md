@@ -62,7 +62,7 @@ Describes the joints considered during motion planning. These groups by the [SRD
 * **right_hand**
   * right_gripper
 
-You can view the SRDF by:
+You can view the SRDF at any time:
 ```bash
     $ rosed baxter_moveit_config baxter.srdf
 ```
