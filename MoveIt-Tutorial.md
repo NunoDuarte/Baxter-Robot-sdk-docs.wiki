@@ -86,6 +86,7 @@ In another [[RSDK terminal session|RSDK shell]], Launch the [rviz MoveIt! plugin
 The Rviz gui will then open showing Baxter with [interactive markers](http://www.ros.org/wiki/interactive_markers):
 ![Baxter MoveIt rviz start](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_start.png)
 
+#### Executing a simple motion plan
 You will see the goal state for the motion planning, shown for each plan group in Orange.
 
 You can then move Baxter's arms to a planning goal by clicking and dragging the arrows (Cartesian) and rings (orientation) of the interactive markers. Kinematic/collision checking is happening simultaneously and will not allow self collisions (links will turn red), or goal states out of the reachable workspace (inability to drag and endpoint/gripper will turn red). 
@@ -104,12 +105,49 @@ Click the _Plan_ tab under the **Commands** field to plan a trajectory from your
 
 Alternatively, if you would like to immediately execute the first plan from your current position to the goal position using the _Plan and Execute_ button.
 
-Another useful field in the _Planning_ tab is *Query*. You can specify here _Select Start State_ choosing <current>, <random>, and <same as goal>, choosing these options with the _Update_ button. Also, You may _Select Goal State_ by clicking that button. Here again you can choose <current>, <random>, and <same as goal> for the Goal State.
+Another useful field in the _Planning_ tab is **Query**. You can specify here _Select Start State_ choosing <current>, <random>, and <same as goal>, choosing these options with the _Update_ button. Also, You may _Select Goal State_ by clicking that button. Here again you can choose <current>, <random>, and <same as goal> for the Goal State.
 
 After trajectory execution you will see Baxter has achieved your specified Goal.
 ![MoveIt planning done](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_done.png)
 
+#### Introducing an environment representation for planning
 
+Select the _Scene Object_ tab from the Motion Planning frame.
+
+![MoveIt planning scene object tab](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_tabs_scene_objects.png)
+
+We will now create a scene object in a text file to be imported into our environment.
+```bash
+ $ roscd baxter_moveit_config
+ $ mkdir baxter_scenes
+ $ gedit baxter_scenes/baxter_pillar.scene
+```
+
+```bash
+ # Copy in the following scene describing a pillar
+ pillar
+ * pillar
+ 1
+ box
+ 0.2 0.2 1
+ 0.6 0.15 0
+ 0 0 0 1
+ 0 0 0 0
+ .
+ # Save and exit.
+```
+
+You can now import this scene from the **Scene Geometry** field selecting _Import From Text_
+
+Navigating to select `baxter_moveit_config/baxter_scenes/baxter_pillar.scene`
+
+After opening this scene you will now see the pillar inserted into your environment.
+
+![Baxter MoveIt Pillar](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_pillar.png)
+
+**Important:** You must publish your current scene so that MoveIt! knows that it will need to plan around your modified environment. Do so by selecting the _Context_ tab from the Motion Planning frame. Under this tab you must click the _Publish Current Scene_ Button under the **Planning Library** field.
+
+![MoveIt Context Tab](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_tabs_context.png)
 
 
 
