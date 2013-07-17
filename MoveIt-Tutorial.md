@@ -33,7 +33,10 @@ This tutorial will focus on the MoveIt! Rviz plugin as an introduction to some o
 ####Baxter Planning Groups#####
 Describes the joints considered during motion planning. These groups by the [SRDF](http://moveit.ros.org/wiki/SRDF) for Baxter. Including planning groups, additional collision checking information, and default configurations.
 
-****Planning Groups****
+***Planning Groups***
+* **both_arms**
+  * **left_arm**
+  * **right_arm**
 * **left_arm**
   * left_s0
   * left_s1
@@ -54,13 +57,15 @@ Describes the joints considered during motion planning. These groups by the [SRD
   * right_w2
   * right_hand
   * right_endpoint
-* **both_arms**
-  * **left_arm**
-  * **right_arm**
 * **left_hand**
   * left_gripper
 * **right_hand**
   * right_gripper
+
+You can view the SRDF by:
+```bash
+    $ rosed baxter_moveit_config baxter.srdf
+```
 
 ## Tutorial
 Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], ex:
