@@ -4,26 +4,32 @@
 This tutorial describes how to use the Baxter Research Robot with MoveIt! the standard ROS motion planning framework.
 
 * [[Installation/Requirements|MoveIt Tutorial#installationrequirements]]
-* [[Quickstart|MoveIt Tutorial#quickstart]]
 * [[Overview|MoveIt Tutorial#overview]]
-* [[Detailed Description|MoveIt Tutorial#detailed_description]]
+* [[Tutorial|MoveIt Tutorial#tutorial]]
+* [[Interfaces|MoveIt Tutorial#interfaces]]
 * [[Troubleshooting|MoveIt Tutorial#troubleshooting]]
 
 ## Installation/Prerequisites
 Check out the Baxter MoveIt configuration package
 ```bash
     $ git clone https://github.com/ros-planning/moveit_robots.git
-    # Either Add baxter_moveit_config to your ROS_PACKAGE_PATH or place is below your sdk-example directory, ie:
-    $ cp -r moveit_robots/baxter_moveit_config ~/git/sdk-examples
+    # Either Add moveit_robots to your ROS_PACKAGE_PATH or place is below your sdk-example directory
 ```
 
-The follow packages are required for using MoveIt! with Baxter
+The follow debian packages are required for using MoveIt! with Baxter
 ```bash
     $ sudo apt-get install ros-groovy-moveit-full
     $ sudo apt-get install ros-groovy-pr2-moveit-plugins
 ```
 
-## Quickstart
+## Overview
+MoveIt! motion planning framework provides capabilities including Kinematics (IK, FK, Jacobian), Motion Planning (OMPL, SBPL, CHOMP) integrated at MoveIt! plugins, Environment Representation (robot representation, environment representation, collision checking, contraint evaluation), execution using move_groups, benchmarking, warehouse database for storage (scenes, robot states, motion plans), a C++/Python API and more!
+
+Baxter now supports using MoveIt! through the addition of the configurable [joint trajectory action server](https://github.com/RethinkRobotics/sdk-docs/wiki/API-Reference#joint-trajectory-action), and hosting of the necessary MoveIt! configuration files on [ros_planning/moveit_robots](https://github.com/ros-planning/moveit_robots).
+
+This tutorial will focus on the MoveIt! Rviz plugin as an introduction to some of the capabilities of MoveIt!
+
+## Tutorial
 Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], ex:
 ```bash
     $ rosrun tools enable_robot.py -e
@@ -33,18 +39,16 @@ Start the joint trajectory controller, ex:
  $ rosrun baxter_interface trajectory_controller.py
 ```
 
-In another [[RSDK terminal session|RSDK shell]], Run the [rviz MoveIt! plugin](http://moveit.ros.org/wiki/PR2/Rviz_Plugin/Quick_Start), ex:
+In another [[RSDK terminal session|RSDK shell]], Launch the [rviz MoveIt! plugin](http://moveit.ros.org/wiki/PR2/Rviz_Plugin/Quick_Start), ex:
 ```bash
     $ roslaunch baxter_moveit_config demo_baxter.launch
 ```
-The rviz gui will then open showing Baxter with interactive markers:
+**Note:** Launching `baxter_moveit_config demo_baxter.launch` with the ROS_MASTER_URI set to the robot (ie. using the robot's ros master) starts a new joint_state/robot_state publisher causing the robot's internal joint_state/robot_state publisher 
+The rviz gui will then open showing Baxter with [interactive markers](http://www.ros.org/wiki/interactive_markers):
 ![Baxter MoveIt rviz start](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_start.png)
 
 
-## Overview
-A commonly used ROS method for robot arm motion control is the joint trajectory action interface. The trajectory_controller and it's corresponding joint trajectory action server is the baxter_interface implementation to support this action interface. This example shows usage for launching the joint trajectory action server, and parsing of a text file describing timestamped joint position goals into a joint trajectory action call to be commanded to the joint trajectory action server.
 
-For more information on Baxter's arms, see [[Using the Arms]].
 
 ## Usage
 _See the trajectory controller's usage on the command line by passing trajectory_controller.py the `-h`, help argument:_
