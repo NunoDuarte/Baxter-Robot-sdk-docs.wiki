@@ -3,7 +3,7 @@
 ## Summary
 This tutorial describes how to use the Baxter Research Robot with MoveIt! the standard ROS motion planning framework.
 
-* [[Installation/Requirements|MoveIt Tutorial#installationrequirements]]
+* [[Installation/Prerequisites|MoveIt Tutorial#installationprerequisites]]
 * [[Overview|MoveIt Tutorial#overview]]
 * [[Tutorial|MoveIt Tutorial#tutorial]]
 * [[Interfaces|MoveIt Tutorial#interfaces]]
