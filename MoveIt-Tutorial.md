@@ -30,6 +30,38 @@ Baxter now supports using MoveIt! through the addition of the configurable [join
 
 This tutorial will focus on the MoveIt! Rviz plugin as an introduction to some of the capabilities of MoveIt!
 
+####Baxter Planning Groups#####
+Describes the joints considered during motion planning. These groups by the [SRDF](http://moveit.ros.org/wiki/SRDF) for Baxter. Including planning groups, additional collision checking information, and default configurations.
+
+****Planning Groups****
+* **left_arm**
+  * left_s0
+  * left_s1
+  * left_e0
+  * left_e1
+  * left_w0
+  * left_w1
+  * left_w2
+  * left_hand
+  * left_endpoint
+* **right_arm**
+  * right_s0
+  * right_s1
+  * right_e0
+  * right_e1
+  * right_w0
+  * right_w1
+  * right_w2
+  * right_hand
+  * right_endpoint
+* **both_arms**
+  * **left_arm**
+  * **right_arm**
+* **left_hand**
+  * left_gripper
+* **right_hand**
+  * right_gripper
+
 ## Tutorial
 Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], ex:
 ```bash
@@ -46,9 +78,15 @@ In another [[RSDK terminal session|RSDK shell]], Launch the [rviz MoveIt! plugin
 ```
 ***Note:*** Do not launching `baxter_moveit_config demo_sim.launch` with the ROS_MASTER_URI set to the robot (ie. using the robot's ros master) as this starts a new joint_state_publisher/robot_state_publisher causing the robot's internal joint_state_publisher/robot_state_publisher be preempted, essentially stopping the ability to move Baxter's joints until a reboot. *Please* use `baxter_moveit_config demo_baxter.launch` to run this demonstration on Baxter.
 
-
-The rviz gui will then open showing Baxter with [interactive markers](http://www.ros.org/wiki/interactive_markers):
+The Rviz gui will then open showing Baxter with [interactive markers](http://www.ros.org/wiki/interactive_markers):
 ![Baxter MoveIt rviz start](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_start.png)
+
+You will see the goal state for the motion planning, shown for each plan group in Orange.
+
+You can then move Baxter's arms to a planning goal by clicking and dragging the arrows (Cartesian) and rings (orientation) of the interactive markers. Kinematic/collision checking is happening simultaneously and will not allow self collisions (links will turn red), or goal states out of the reachable workspace (inability to drag and endpoint/gripper will turn red). 
+
+![Baxter MoveIt rviz interact](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_2.png)
+
 
 ## Interfaces
 ### ROS APIs
