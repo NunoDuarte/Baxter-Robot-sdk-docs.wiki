@@ -31,7 +31,7 @@ Baxter now supports using MoveIt! through the addition of the configurable [join
 This tutorial will focus on the MoveIt! Rviz plugin as an introduction to some of the capabilities of MoveIt!
 
 ####Baxter Planning Groups#####
-Describes the joints considered during motion planning. These groups by the [SRDF](http://moveit.ros.org/wiki/SRDF) for Baxter. Including planning groups, additional collision checking information, and default configurations.
+Describes the joints considered during motion planning. These are specified in the [SRDF](http://moveit.ros.org/wiki/SRDF) for Baxter. Baxter's SRDF includes planning groups, additional collision checking information, and default configurations.
 
 ***Planning Groups***
 * **both_arms**
