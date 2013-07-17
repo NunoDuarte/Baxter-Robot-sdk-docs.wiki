@@ -20,6 +20,10 @@ _Head Movement; Refer to Head Lights (I/O? or here? or both? -- remember: **usin
 ## General Info / Guide
 _Basics of "what you need to know to use the Head".  (continued in more detail later on)_
 
+Baxter's head has a pan joint and a single "Nod" action for movement.  There is one [[camera|Using the Cameras]], one red LED ring, one green LED ring, and 12 individual yellow LEDs along with 12 sonar transducers.
+
+You can control the lights on the head and the sonar transducers themselves.  In quiet rooms the sound of the sonar sensors can be quite audible and it is useful to disable the transducers.  See the [[Sonar Control]] page for information on turning off the sonars.
+
 ## Resources
 ### ROS API
 See the [[API Reference Page | API Reference#head-joints]] for information on the ROS Interface to the Head.
