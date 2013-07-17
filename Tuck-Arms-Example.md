@@ -33,7 +33,7 @@ Help screen:
 
     -h, --help      show this help message and exit
     -t, --tuck      tuck arms
-    -t, --untuck    untuck arms
+    -u, --untuck    untuck arms
 
 #### Tuck Arms
 Use `-t` to tuck Baxter's arms.
