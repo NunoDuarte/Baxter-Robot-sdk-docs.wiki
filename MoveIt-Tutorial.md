@@ -149,9 +149,23 @@ After opening this scene you will now see the pillar inserted into your environm
 
 ![MoveIt Context Tab](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_tabs_context.png)
 
+Similar to our previous planning we can now drag our interactive markers moving the goal state to a location on the opposite side of the pillar.
 
+![MoveIt Context Tab](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_pillar_plan.png)
 
+Selecting the _Planning_ tab in the motion planning frame you can now plan a new trajectory that will avoid collision with your environment object (the pillar). The shell in which you launched demo_baxter.launch will provide information regarding which planner will be used, how long it took to find a solution, path simplification/smoothing time, and more. This will also display if your planner was unsuccessful in finding an allowable solution. This is often caused by collision with the environment during testing of the execution or invalid start/goal states. In very constrained or difficult motions, you may have to plan several times to find an acceptable solution for execution. 
 
+Upon execution the robot will avoid this 'virtual' object tracking the commanded trajectory.
+
+![Baxter Pillar Done](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_pillar_done.png)
+
+That's it, you have successfully used MoveIt!
+
+There is much more information, tutorials, API documentation and more on [moveit.ros.org](http://moveit.ros.org).
+
+[MoveIt! C++ Example](http://moveit.ros.org/wiki/MoveGroup_Interface_tutorial)
+[MoveIt! Python - MoveIt Commander](http://moveit.ros.org/wiki/MoveIt_Commander)
+[MoveIt! API](http://moveit.ros.org/wiki/API) 
 
 ## Interfaces
 ### ROS APIs
