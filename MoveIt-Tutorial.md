@@ -44,7 +44,7 @@ In another [[RSDK terminal session|RSDK shell]], Launch the [rviz MoveIt! plugin
 ```bash
     $ roslaunch baxter_moveit_config demo_baxter.launch
 ```
-***Note:*** Do not launching `baxter_moveit_config demo_sim.launch` with the ROS_MASTER_URI set to the robot (ie. using the robot's ros master) starts a new joint_state_publisher/robot_state_publisher causing the robot's internal joint_state_publisher/robot_state_publisher be preempted, essentially stopping the ability to move Baxter's joints until a reboot. *Please* use `baxter_moveit_config demo_baxter.launch` to run this demonstration on Baxter.
+***Note:*** Do not launching `baxter_moveit_config demo_sim.launch` with the ROS_MASTER_URI set to the robot (ie. using the robot's ros master) as this starts a new joint_state_publisher/robot_state_publisher causing the robot's internal joint_state_publisher/robot_state_publisher be preempted, essentially stopping the ability to move Baxter's joints until a reboot. *Please* use `baxter_moveit_config demo_baxter.launch` to run this demonstration on Baxter.
 
 
 The rviz gui will then open showing Baxter with [interactive markers](http://www.ros.org/wiki/interactive_markers):
