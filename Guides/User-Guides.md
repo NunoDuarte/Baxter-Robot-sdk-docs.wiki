@@ -5,7 +5,8 @@ User Guides
 #### Movement
 [[Using the Arms]]
 
-[[Using the Head]]
+[[Using the Head]]  
+  - [[Head Sonars|Sonar Control]]
 
 [[Using the Grippers]]
 
