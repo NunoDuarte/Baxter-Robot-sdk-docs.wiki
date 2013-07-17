@@ -44,9 +44,11 @@ Your organization's Point-Of-Contact (POC) will receive an email notice, grantin
 
 #### II. Setup and Check Version
 1.  Turn on Baxter.
-2.  Start an [[RSDK Shell]] on your development workstation.
+2.  Start an [[RSDK Shell]] on your development workstation.  
+    Make sure to export your ROS_IP or ROS_HOSTNAME.
     ```bash
     $ ./init.sh <robot_hostname>
+    $ export ROS_IP=<dev_machine_IP>
     ```
 3. Check the Software Version  
     You can check the [[Software Version]] of your robot using the following command:
@@ -74,7 +76,7 @@ If your robot is currently running version 0.6.0 of the RSDK, you will need to f
   * Find the UUID for the Version **'`0.6.0_p1`'** update.  In this case, the UUID is `3331cb5e-ea43-11e2-a151-90b11ca35e8f`.
 
 5.  Start the Update, using the `0.6.0_p1` Primer Version.
-  * Run the `update_robot.py` tool again, this time using the `-u` argument followed by the UUID for Version `0.6.0_p1` found in the last step.
+  * Run the `update_robot.py` tool again, this time using the `-u` argument followed by the _**UUID**_ found in the last step for Version `0.6.0_p1`.
     ```bash
     $ rosrun tools update_robot.py -u 3331cb5e-ea43-11e2-a151-90b11ca35e8f
     ```
@@ -92,21 +94,21 @@ Once your Baxter is primed and ready to be updated to a new software version, yo
     ```bash
     $ rosrun tools update_robot.py -l
     Version                       UUID
-    0.6.0_p1                      3331cb5e-ea43-11e2-a151-90b11ca35e8f
-    0.6.1                         cfcf7686-ea49-11e2-89d3-90b11ca35e8f
+    0.6.0_p1                      f958eb6c-eef5-11e2-a404-90b11ca35e8f
+    0.6.1                         fa8c280a-eef5-11e2-a404-90b11ca35e8f
     ```
-    Find the UUID for the Version `0.6.1` update.  In this case, the UUID is `cfcf7686-ea49-11e2-89d3-90b11ca35e8f`.
+    Find the UUID for the Version `0.6.1` update.  In this case, the UUID is `fa8c280a-eef5-11e2-a404-90b11ca35e8f`. _(Note: The UUID's change each time the USB is reinserted.)_
 
 5.  Start the Update using the UUID for Version `0.6.1`.
     
-    Run the `update_robot.py` tool again, this time using the `-u` argument followed by the UUID for Version `0.6.1` found in the last step.
+    Run the `update_robot.py` tool again, this time using the `-u` argument followed by the _**UUID**_ found in the last step for Version `0.6.1`.
     ```bash
-    $ rosrun tools update_robot.py -u cfcf7686-ea49-11e2-89d3-90b11ca35e8f
+    $ rosrun tools update_robot.py -u fa8c280a-eef5-11e2-a404-90b11ca35e8f
     ```
     
-    Once again, this starts the verification and unpacking of the update payload.  The status will be printed out as it goes through the required steps.
+    Once again, this starts the verification and unpacking of the update payload.  The status will be printed out to the terminal as it goes through the required steps.  The last step informs the user that the system will now reboot to finish updating.  
     
-     The last step informs the user that the system will now reboot to finish updating.  The screen will show a bunch of text while this is happening. Once finished, it reboots to the new software and finalizes the update.
+    **NOTE: During this step, a bunch of text will scroll through on Baxter's screen.**  This is a good thing and shows that the update is progressing.  Once finished, Baxter reboots to the new software and finalizes the update.
 
 6.  Confirm the New Software Version
     ```bash
