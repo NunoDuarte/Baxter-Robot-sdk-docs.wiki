@@ -11,7 +11,7 @@ This tutorial describes how to use the Baxter Research Robot with MoveIt! the st
 * [[Troubleshooting|MoveIt Tutorial#troubleshooting]]
 
 ## Installation/Prerequisites
-**This tutorial requires a ROS Distribution >= Groovy**
+**This tutorial requires a ROS distribution >= Groovy**
 
 Check out the Baxter MoveIt configuration package
 ```bash
