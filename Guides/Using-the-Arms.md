@@ -9,7 +9,7 @@ _Include, various types of control/sensing. Joint Control modes._
   * [[Examples | Using the Arms#examples]]
   * [[Tools | Using the Arms#tools]]
   * ( [[Demos | Using the Arms#demos]] )
-* ( [[Tutorials/Walkthroughs | Using the Arms#walkthroughs]] )
+* [[Tutorials/Walkthroughs | Using the Arms#walkthroughs]]
 * [[Articles | Using the Arms#articles]]
 * [[Hardware Info / Specs | Using the Arms#hardware-info]]
 * _[[Tips for using the Component | Using the Arms#tips]]_
@@ -61,7 +61,8 @@ Joint trajectory action interface class (`joint_trajectory_action_server.py`)
 ### (Demos)
 
 ## Learning More
-### (Tutorials/Walkthroughs)
+### Tutorials/Walkthroughs
+* [[MoveIt! Tutorial!MoveIt-Tutorial]] - Using MoveIt! with Baxter!
 ### Articles
 ### Hardware Info
 
