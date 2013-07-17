@@ -62,7 +62,7 @@ Joint trajectory action interface class (`joint_trajectory_action_server.py`)
 
 ## Learning More
 ### Tutorials/Walkthroughs
-* [[MoveIt! Tutorial!MoveIt-Tutorial]] - Using MoveIt! with Baxter!
+* [[MoveIt! Tutorial|MoveIt-Tutorial]] - Using MoveIt! with Baxter!
 ### Articles
 ### Hardware Info
 
