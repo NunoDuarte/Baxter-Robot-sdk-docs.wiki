@@ -159,7 +159,7 @@ Upon execution the robot will avoid this 'virtual' object tracking the commanded
 
 ![Baxter Pillar Done](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_pillar_done.png)
 
-That's it, you have successfully used MoveIt!
+That's it, you have successfully commanded Baxter using MoveIt!
 
 There is much more information, tutorials, API documentation and more on [moveit.ros.org](http://moveit.ros.org).
 
