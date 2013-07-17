@@ -92,6 +92,12 @@ You can then move Baxter's arms to a planning goal by clicking and dragging the 
 
 ![Baxter MoveIt rviz interact](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_2.png)
 
+With a valid goal state, and assuming that the robot is in a valid start state, you are now ready to plan and execute a trajectory from your start state to the goal state.
+
+In the bottom left you will the motion planning frame with a tabbed interface to access different tools of the MoveIt! Rviz visualizer.
+
+
+
 
 ## Interfaces
 ### ROS APIs
