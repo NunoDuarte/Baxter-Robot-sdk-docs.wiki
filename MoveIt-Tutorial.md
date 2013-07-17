@@ -94,7 +94,23 @@ You can then move Baxter's arms to a planning goal by clicking and dragging the 
 
 With a valid goal state, and assuming that the robot is in a valid start state, you are now ready to plan and execute a trajectory from your start state to the goal state.
 
-In the bottom left you will the motion planning frame with a tabbed interface to access different tools of the MoveIt! Rviz visualizer.
+In the bottom left you will the motion planning frame with a tabbed interface to access different tools of the MoveIt! Rviz visualizer. 
+
+Please select the _Planning_ tab in this frame.
+
+![MoveIt planning tab](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_tabs_planning.png)
+
+Click the _Plan_ tab under the **Commands** field to plan a trajectory from your start state to the goal. You will see this solution executed in Rviz. When you are happy with the planned trajectory, click _Execute_ to run this trajectory on the robot.
+
+Alternatively, if you would like to immediately execute the first plan from your current position to the goal position using the _Plan and Execute_ button.
+
+Another useful field in the _Planning_ tab is *Query*. You can specify here _Select Start State_ choosing <current>, <random>, and <same as goal>, choosing these options with the _Update_ button. Also, You may _Select Goal State_ by clicking that button. Here again you can choose <current>, <random>, and <same as goal> for the Goal State.
+
+After trajectory execution you will see Baxter has achieved your specified Goal.
+![MoveIt planning done](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_done.png)
+
+
+
 
 
 
