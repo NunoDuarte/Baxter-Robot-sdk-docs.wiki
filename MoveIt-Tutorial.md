@@ -26,7 +26,7 @@ The follow debian packages are required for using MoveIt! with Baxter
 ```
 
 ## Overview
-MoveIt! motion planning framework provides capabilities including Kinematics (IK, FK, Jacobian), Motion Planning (OMPL, SBPL, CHOMP) integrated at MoveIt! plugins, Environment Representation (robot representation, environment representation, collision checking, contraint evaluation), execution using move_groups, benchmarking, warehouse database for storage (scenes, robot states, motion plans), a C++/Python API and more!
+MoveIt! motion planning framework provides capabilities including Kinematics (IK, FK, Jacobian), Motion Planning (OMPL, SBPL, CHOMP) integrated as MoveIt! plugins, Environment Representation (robot representation, environment representation, collision checking, contraint evaluation), execution using move_groups, benchmarking, warehouse database for storage (scenes, robot states, motion plans), a C++/Python API and more!
 
 Baxter now supports using MoveIt! through the addition of the configurable [joint trajectory action server](https://github.com/RethinkRobotics/sdk-docs/wiki/API-Reference#joint-trajectory-action), and hosting of the necessary MoveIt! configuration files on [ros_planning/moveit_robots](https://github.com/ros-planning/moveit_robots).
 
@@ -83,7 +83,7 @@ In another [[RSDK terminal session|RSDK shell]], Launch the [rviz MoveIt! plugin
 ```bash
     $ roslaunch baxter_moveit_config demo_baxter.launch
 ```
-***Note:*** Do not launching `baxter_moveit_config demo_sim.launch` with the ROS_MASTER_URI set to the robot (ie. using the robot's ros master) as this starts a new joint_state_publisher/robot_state_publisher causing the robot's internal joint_state_publisher/robot_state_publisher be preempted, essentially stopping the ability to move Baxter's joints until a reboot. *Please* use `baxter_moveit_config demo_baxter.launch` to run this demonstration on Baxter.
+***Note:*** Do not launch `baxter_moveit_config demo_sim.launch` with the ROS_MASTER_URI set to the robot (ie. using the robot's ros master) as this starts a new joint_state_publisher/robot_state_publisher causing the robot's internal joint_state_publisher/robot_state_publisher be preempted, essentially stopping the ability to move Baxter's joints until a reboot. *Please* use `baxter_moveit_config demo_baxter.launch` to run this demonstration on Baxter.
 
 The Rviz gui will then open showing Baxter with [interactive markers](http://www.ros.org/wiki/interactive_markers):
 ![Baxter MoveIt rviz start](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_start.png)
@@ -107,7 +107,7 @@ Click the _Plan_ tab under the **Commands** field to plan a trajectory from your
 
 Alternatively, if you would like to immediately execute the first plan from your current position to the goal position using the _Plan and Execute_ button.
 
-Another useful field in the _Planning_ tab is **Query**. You can specify here _Select Start State_ choosing <current>, <random>, and <same as goal>, choosing these options with the _Update_ button. Also, You may _Select Goal State_ by clicking that button. Here again you can choose <current>, <random>, and <same as goal> for the Goal State.
+Another useful field in the _Planning_ tab is **Query**. You can specify here _Select Start State_ choosing `<current>`, `<random>`, and `<same as goal>`, choosing these options with the _Update_ button. Also, You may _Select Goal State_ by clicking that button. Here again you can choose `<current>`, `<random>`, and `<same as goal>` for the Goal State.
 
 After trajectory execution you will see Baxter has achieved your specified Goal.
 ![MoveIt planning done](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_done.png)
