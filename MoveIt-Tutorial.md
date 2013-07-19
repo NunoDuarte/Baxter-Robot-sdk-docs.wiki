@@ -185,7 +185,7 @@ _See the [[API Reference|API Reference#arm-joints]] page for details._
 * [Joint Trajectory Playback Example](https://github.com/RethinkRobotics/sdk-docs/wiki/Joint-trajectory-playback-example)
 
 ## Troubleshooting
-###The arm is not executing the trajectory
+### The arm is not executing the trajectory
 Verify that the robot is enabled:
 
 `rosrun tools enable_robot.py -e`
@@ -193,3 +193,15 @@ Verify that the robot is enabled:
 Verify that the trajectory controller has been started:
 
 `rosrun baxter_interface trajectory_controller.py`
+
+### Arm not executing plan; "Unable to identify any set of controllers"
+_Problem Description:_ 
+> Pressed plan, solution was found and a trajectory execution service request was recieved after which I got the error:
+> Unable to identify any set of controllers that can actuate the specified joints: [left_e0 left_e1 left_s0 left_s1 left_w0 left_w1 left_w2 right_e0 right_e1 right_s0 right_s1 right_w0 right_w1 right_w2 ]
+> After which nothing occurred.
+
+If you see the following warning error in the terminal output when roslaunch-ing demo_baxter.launch:  
+```
+[FATAL] [1372432489.342541284]: Parameter '~moveit_controller_manager' not specified. This is needed to identify the plugin to use for interacting with controllers. No paths can be executed.
+```
+This indicates you need to make sure you have the appropriate controller manager plugins installed.  Make sure to follow the Baxter MoveIt! [Installation](#installationprerequisites) instructions and install the required debian packages for both moveit-full and any required plugins.  (For the current version, yes - you do need to install `ros-groovy-pr2-moveit-plugins`, even though it is not a pr2 - these plugins include default versions which enable the interface to the controllers.)
