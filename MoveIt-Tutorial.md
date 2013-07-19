@@ -24,7 +24,6 @@ The follow debian packages are required for using MoveIt! with Baxter
     $ sudo apt-get update
     # Install MoveIt!
     $ sudo apt-get install ros-groovy-moveit-full
-    $ sudo apt-get install ros-groovy-pr2-moveit-plugins
 ```
 
 ## Overview
