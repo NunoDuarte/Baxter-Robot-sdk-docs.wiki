@@ -13,14 +13,16 @@ This tutorial describes how to use the Baxter Research Robot with MoveIt! the st
 ## Installation/Prerequisites
 **This tutorial requires a ROS distribution >= Groovy**
 
-Check out the Baxter MoveIt configuration package
+Check out the Baxter MoveIt configuration package into your [ROS workspace (follow Catkin or rosbuild tab instructions accordingly)
 ```bash
     $ git clone https://github.com/ros-planning/moveit_robots.git
-    # Either Add moveit_robots to your ROS_PACKAGE_PATH or place is below your sdk-example directory
 ```
 
 The follow debian packages are required for using MoveIt! with Baxter
 ```bash
+    # Make sure to update your sources
+    $ sudo apt-get update
+    # Install MoveIt!
     $ sudo apt-get install ros-groovy-moveit-full
     $ sudo apt-get install ros-groovy-pr2-moveit-plugins
 ```
