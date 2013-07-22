@@ -106,7 +106,7 @@ Please select the _Planning_ tab in this frame.
 
 Click the _Plan_ tab under the **Commands** field to plan a trajectory from your start state to the goal. You will see this solution executed in Rviz. When you are happy with the planned trajectory, click _Execute_ to run this trajectory on the robot.
 
-Alternatively, if you would like to immediately execute the first plan from your current position to the goal position using the _Plan and Execute_ button.
+Alternatively, if you would like to immediately execute the first plan from your current position to the goal position use the _Plan and Execute_ button.
 
 Another useful field in the _Planning_ tab is **Query**. You can specify here _Select Start State_ choosing `<current>`, `<random>`, and `<same as goal>`, choosing these options with the _Update_ button. Also, You may _Select Goal State_ by clicking that button. Here again you can choose `<current>`, `<random>`, and `<same as goal>` for the Goal State.
 
