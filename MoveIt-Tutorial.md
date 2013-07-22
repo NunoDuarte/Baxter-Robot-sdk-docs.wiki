@@ -110,7 +110,7 @@ Alternatively, if you would like to immediately execute the first plan from your
 
 Another useful field in the _Planning_ tab is **Query**. You can specify here _Select Start State_ choosing `<current>`, `<random>`, and `<same as goal>`, choosing these options with the _Update_ button. Also, You may _Select Goal State_ by clicking that button. Here again you can choose `<current>`, `<random>`, and `<same as goal>` for the Goal State.
 
-**Note:** It is dangerous to plan from a start state other than your current joint positions. Please update the 'Select Start State:' option under the **Query** field to reflect your current position before planning. This can be done by clicking the 'Select Start State:' text, from the drop down menu select `<current>`, click 'Update' to complete this step. You will now be planning from your current position as the start state.
+**Note:** It is dangerous to plan from a start state other than your current joint positions. Please update the _Select Start State_ option under the **Query** field to reflect your current position before planning. This can be done by clicking the _Select Start State:_ text, from the drop down menu select `<current>`, click _Update_ to complete this step. You will now be planning from your current position as the start state.
 
 After trajectory execution you will see Baxter has achieved your specified Goal.
 ![MoveIt planning done](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_done.png)
