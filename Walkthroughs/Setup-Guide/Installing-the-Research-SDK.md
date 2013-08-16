@@ -30,11 +30,11 @@
     ```bash
     $ cd sdk-examples
     ```
-* Make sure you have the proper tag which is currently **v0.6.0**
+* Make sure you have the proper tag which is currently **v0.6.1**
     ```bash
     $ git tag -l
     
-    $ git checkout v0.6.0
+    $ git checkout v0.6.1
     ```
 
 ### 3. Initialize the RSDK Environment & Build
