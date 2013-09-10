@@ -14,6 +14,7 @@ Follow these steps to unpack your Baxter Research Robot, setup your Development 
     
 > [[Running Example Research SDK Programs]]
 
+You may also be interested in checking out the [[Video Tutorials]], which parallel the wiki instructions.
 
 ## What's Next?
 Running some of the [[Examples|Example Programs]] is a great place to start seeing what Baxter Research Robot can do.
