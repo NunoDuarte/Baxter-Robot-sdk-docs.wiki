@@ -714,7 +714,9 @@ Vacuum Sensor: `left_vacuum_sensor_analog`, `right_vacuum_sensor_analog`
 `torso_fan`  
 _Control Fan Speed_  
 `/sdk/robot/analog_io/command` ([`baxter_msgs/AnalogOutputCommand`][baxter_msgs-AnalogOutputCommand])  
-+   value: [0-100] power to the fan.  (0 = Off, 100 = Full-on)
++   value: [0-100] power to the fan:
+   - (0 = Auto, 1 = Off, 100 = Full-on)
+   - Auto: Automatic control by hardware, based on torso board heatsink.
 &nbsp;&nbsp;  
 
 _Fan State_  
