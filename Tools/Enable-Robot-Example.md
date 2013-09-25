@@ -4,6 +4,7 @@ The enable robot example program will allow you to enable/disable/reset/stop the
 * [[Basic Usage|Enable Robot Example#basic-usage]]
 * [[Overview|Enable Robot Example#overview]]
 * [[Functions|Enable Robot Example#functions]]
+* [[EStop and Robot State|Enable Robot Example#estop-and-robot-state]]
 * [[Troubleshooting|Enable Robot Example#troubleshooting]]
 
 ## Basic Usage
@@ -79,6 +80,8 @@ Use `-S` (capital S) to stop the robot.  This is similar to a "software" E-Stop.
 
 This will disable the robot and also cause the `stopped` field and the `error` field to go True.  You will need to reset the robot before enabling it again.
 
+## EStop and Robot State
+For more information about the E-Stop states and the robot state message, see: [[Robot State and EStop]].
 
 ## Troubleshooting
 #### Robot fails to enable or reset
