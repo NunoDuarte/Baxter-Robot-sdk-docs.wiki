@@ -57,7 +57,7 @@ This table shows example scenarios of various E-Stop states and the correspondin
 
 <tr>
 <td valign="top">
-  <pre><code>enabled: True
+  <pre><code>enabled: <b>True</b>
 stopped: False
 error: False
 estop_button: 0
@@ -90,10 +90,10 @@ estop_source: 0</code></pre>
 <tr>
 <td valign="top">
   <pre><code>enabled: False
-stopped: True
-error: True
-estop_button: 1
-estop_source: 1</code></pre>
+stopped: <b>True</b>
+error: <b>True</b>
+estop_button: <b>1</b>
+estop_source: <b>1</b></code></pre>
 </td>
 <td valign="top">
   E-Stop is engaged; Or E-Stop has come loose.
@@ -106,10 +106,10 @@ estop_source: 1</code></pre>
 <tr>
 <td valign="top">
   <pre><code>enabled: False
-stopped: True
+stopped: <b>True</b>
 error: False
-estop_button: 3
-estop_source: 1</code></pre>
+estop_button: <b>3</b>
+estop_source: <b>1</b></code></pre>
 </td>
 <td valign="top">
   E-Stop is released (or reconnected), but not reset.
@@ -123,10 +123,10 @@ estop_source: 1</code></pre>
 <tr>
 <td valign="top">
   <pre><code>enabled: False
-stopped: True
-error: True
-estop_button: 2
-estop_source: 1</code></pre>
+stopped: <b>True</b>
+error: <b>True</b>
+estop_button: <b>2</b>
+estop_source: <b>1</b></code></pre>
 </td>
 <td valign="top">
   User triggered (Software) E-Stop.
