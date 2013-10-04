@@ -3,11 +3,11 @@ A number of examples in the RSDK use game controllers, or joysticks, to interact
 
 * [[Overview|Using Joysticks#overview]]
 * _Running the Example:_
-   * [[Keyboard Control|Joint Position Example#keyboard-control]]
-   * [[Joystick Control|Joint Position Example#joystick-control]]
+   * [[Installing|Using-Joysticks#installing-ros-joystick-drivers]]
+   * [[Running ROS Publisher|Using-Joysticks#running-the-ros-joystick-publisher]]
+   * [[Running RSDK Example|Using-Joysticks#running-the-rsdk-joystick-examples]]
       * [[(Alternative) Manual Start|Joint Position Example#alternative-manual-start]]
-* [[Recording Joint Positions|Joint Position Example#recording-joint-positions]]
-* [[Playback Recordings|Joint Position Example#playback-recordings]]
+* [[Alternate Options|Using-Joysticks#alternate-options]]
 
 ## Overview
 The ROS package `joy` makes it easy to use gamepad controllers in ROS programs by publishing the buttons and stick axes on a ROS Topic.  Examples in the RSDK use this package to let users control Baxter with a joystick.
