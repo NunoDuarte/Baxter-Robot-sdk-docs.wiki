@@ -6,7 +6,7 @@ This tutorial describes how to use the Baxter Research Robot with MoveIt! the st
 * [[Installation/Prerequisites|MoveIt Tutorial#installationprerequisites]]
 * [[Overview|MoveIt Tutorial#overview]]
 * [[Tutorial|MoveIt Tutorial#tutorial]]
-* [[IKFast|MoveIt Tutorial#IKFast]]
+* [[IKFast|MoveIt Tutorial#ikfast]]
 * [[Interfaces|MoveIt Tutorial#interfaces]]
 * [[Related Examples/Tutorials|MoveIt Tutorial#related-examplestutorials]]
 * [[Troubleshooting|MoveIt Tutorial#troubleshooting]]
