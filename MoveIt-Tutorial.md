@@ -6,6 +6,7 @@ This tutorial describes how to use the Baxter Research Robot with MoveIt! the st
 * [[Installation/Prerequisites|MoveIt Tutorial#installationprerequisites]]
 * [[Overview|MoveIt Tutorial#overview]]
 * [[Tutorial|MoveIt Tutorial#tutorial]]
+* [[IKFast|MoveIt Tutorial#IKFast]]
 * [[Interfaces|MoveIt Tutorial#interfaces]]
 * [[Related Examples/Tutorials|MoveIt Tutorial#related-examplestutorials]]
 * [[Troubleshooting|MoveIt Tutorial#troubleshooting]]
@@ -13,7 +14,7 @@ This tutorial describes how to use the Baxter Research Robot with MoveIt! the st
 ## Installation/Prerequisites
 **This tutorial requires a ROS distribution >= Groovy**
 
-Check out the Baxter MoveIt configuration package into your [ROS workspace (follow Catkin or rosbuild tab instructions accordingly)
+Check out the Baxter MoveIt configuration package into your [ROS workspace](http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment) (follow Catkin or rosbuild tab instructions accordingly)]
 ```bash
     $ git clone https://github.com/ros-planning/moveit_robots.git
 ```
@@ -84,7 +85,7 @@ In another [[RSDK terminal session|RSDK shell]], Launch the [rviz MoveIt! plugin
 ```bash
     $ roslaunch baxter_moveit_config demo_baxter.launch
 ```
-***Note:*** Do not launch `baxter_moveit_config demo_sim.launch` with the ROS_MASTER_URI set to the robot (ie. using the robot's ros master) as this starts a new joint_state_publisher/robot_state_publisher causing the robot's internal joint_state_publisher/robot_state_publisher be preempted, essentially stopping the ability to move Baxter's joints until a reboot. *Please* use `baxter_moveit_config demo_baxter.launch` to run this demonstration on Baxter.
+***Note:*** Do not launch `baxter_moveit_config demo_sim.launch` with the ROS_MASTER_URI set to the robot (ie. using the robot's ros master) as this starts a new joint_state_publisher/robot_state_publisher causing the robot's internal joint_state_publisher/robot_state_publisher be preempted, essentially ceasing Baxter's ability to move the arms until reboot. *Please* use `baxter_moveit_config demo_baxter.launch` to run this demonstration on Baxter.
 
 The Rviz gui will then open showing Baxter with [interactive markers](http://www.ros.org/wiki/interactive_markers):
 ![Baxter MoveIt rviz start](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_start.png)
@@ -164,6 +165,7 @@ Upon execution the robot will avoid this 'virtual' object tracking the commanded
 
 ![Baxter Pillar Done](https://github.com/RethinkRobotics/sdk-docs/wiki/media/baxter_moveit_pillar_done.png)
 
+
 That's it, you have successfully commanded Baxter using MoveIt!
 
 There is much more information, tutorials, API documentation and more on [moveit.ros.org](http://moveit.ros.org).
@@ -173,6 +175,49 @@ There is much more information, tutorials, API documentation and more on [moveit
 [MoveIt! Python - MoveIt Commander](http://moveit.ros.org/wiki/MoveIt_Commander)
 
 [MoveIt! API](http://moveit.ros.org/wiki/API) 
+
+## IKFast
+[IKFast](http://openrave.org/docs/latest_stable/openravepy/ikfast/#ikfast) provides analytical closed-form solutions for manipulator kinematics. Part of the [OpenRAVE](http://openrave.org/) architecture/software framework, IKFast has been used to provide closed-form solutions for Baxter's inverse kinematics.
+
+Advantages include **order of magnitude** faster IK solutions and the ability explore the manipulator's null space!
+
+#### Using Baxter's MoveIt! IKFast plugins
+
+In the baxter_moveit_config package - modify the kinematics.yaml file to specify the use of the IKFast plugins.
+```bash
+ rosed baxter_moveit_config kinematics.yaml
+```
+You can now uncomment the use of the IKFastKinematicsPlugin, commenting out the default KDL solver.
+
+The result should look like so:
+```
+ left_arm:
+# kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+# uncomment to use ikfast kinematics plugin
+  kinematics_solver: baxter_left_arm_kinematics/IKFastKinematicsPlugin
+  kinematics_solver_attempts: 3
+  kinematics_solver_search_resolution: 0.005
+  kinematics_solver_timeout: 0.005
+right_arm:
+# kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+# uncomment to use ikfast kinematics plugin
+  kinematics_solver: baxter_right_arm_kinematics/IKFastKinematicsPlugin
+  kinematics_solver_attempts: 3
+  kinematics_solver_search_resolution: 0.005
+  kinematics_solver_timeout: 0.005
+```
+
+You will now need to recompile and install the IKFast plugins.
+```bash
+   catkin_make
+   catkin_make install --pkg baxter_ikfast_right_arm_plugin
+   catkin_make install --pkg baxter_ikfast_left_arm_plugin
+```
+**Note:** It is known that with 0.6 software the SDK will prevent users from executing: ```catkin_make install``` across the entire workspace. This will be addressed with the upcoming release.
+
+That's it! MoveIt! will now be using IKFast as it's kinematics solver!
+
+Please try it out following the [[above tutorial|MoveIt Tutorial#tutorial]].
 
 ## Interfaces
 ### ROS APIs
