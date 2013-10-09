@@ -177,7 +177,7 @@ There is much more information, tutorials, API documentation and more on [moveit
 [MoveIt! API](http://moveit.ros.org/wiki/API) 
 
 ## IKFast
-[IKFast](http://openrave.org/docs/latest_stable/openravepy/ikfast/#ikfast) provides analytical closed-form solutions for manipulator kinematics. Part of the [OpenRAVE](http://openrave.org/) architecture/software framework, IKFast has been used to provide closed-form solutions for Baxter's inverse kinematics.
+[IKFast](http://openrave.org/docs/latest_stable/openravepy/ikfast/#ikfast) provides analytical closed-form solutions for manipulator kinematics. Part of the [OpenRAVE](http://openrave.org/) robot architecture/software framework, IKFast has been used to provide closed-form solutions for Baxter's inverse kinematics.
 
 Advantages include **order of magnitude** faster IK solutions and the ability explore the manipulator's null space!
 
