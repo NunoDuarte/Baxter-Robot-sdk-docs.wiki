@@ -24,6 +24,7 @@ _**Note:** Some steps in the provided instructions refer to the Software User In
    * Instructions for the linear electric gripper may be found [[here*|/resources/ParallelGripperInstallationGuide.pdf]].
    * Instructions for the vacuum gripper may be found [[here*|/resources/VacuumGripperInstallationGuide.pdf]].
 * Connect power to Baxter.  
+* Baxter Research Robot will not move arms when first turned on.  [Untuck the arms manually](http://youtube.com/watch?v=aghVlWMVQ4I&amp;list=PLe7Pue7SRXZFGDFzHpjlyG9qDOxo9RDZz&amp;index=1) before powering Baxter on, or wait until your software environment is setup if you would like to use the [[automated (un)tuck_arms tool|Tuck Arms Example]].
 * Turn Baxter on by pressing the power button on the back panel.
 
 &nbsp;
@@ -31,10 +32,9 @@ _**Note:** Some steps in the provided instructions refer to the Software User In
 ###### Warning - Instruction Variants:
 \* Note that some of the product documentation is geared towards the Baxter Manufacturing Robot and refers to software modules not provided in the Baxter Research Robot.  
 ** For the Grippers, there is no "Train" or on-robot configuration used for the Research Robot. Grippers may be attached or detached at anytime.  
-*** Baxter Research Robot will not move arms when first turned on.  Untuck the arms manually before powering Baxter on, or wait until software environment is setup if you would like to use the [[automated (un)tuck_arms tool|Tuck Arms Example]].
+*** Baxter Research Robot will not move arms when first turned on.  [Untuck the arms manually](http://youtube.com/watch?v=aghVlWMVQ4I&amp;list=PLe7Pue7SRXZFGDFzHpjlyG9qDOxo9RDZz&amp;index=1) before powering Baxter on, or wait until software environment is setup if you would like to use the [[automated (un)tuck_arms tool|Tuck Arms Example]].
 
 
 
 ## Next Steps
 [[Connecting Baxter to your Workstation|Connecting and testing the Development Workstation]]
-
