@@ -24,6 +24,7 @@
   - [[Field Service Menu (FSM)]] - Embedded hardware tests
 
 ### Robot Computer
+- [[Robot Time - (NTP)|Time and NTP]]
 - [[Core Dump Management|Core Dump Manager]]
 - [[Field Service Menu (FSM)]] - Robot-computer configuration and Embedded hardware verification
 
