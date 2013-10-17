@@ -3,7 +3,7 @@
 
 The Network Time Protocol ([NTP](http://networktimefoundation.org/projects/ntp-project/)) is run on the robot to keep the robot's system time accurate.
 
-* Basic Use
+* Intro
 * Overview
   - NTP
   - Parts of the System
@@ -16,7 +16,9 @@ The Network Time Protocol ([NTP](http://networktimefoundation.org/projects/ntp-p
   - ntpdc Tool
 * Troubleshooting
 
-## Basic Use
+===
+
+## Introduction
 By default, your robot will automatically use NTP to synchronize its system clock when connected to the internet.  Large offsets are corrected at boot, while small inaccuracies are handled gradually during run-time.
 
 To correct your robot's time, reboot your robot while having it connected to the internet.
