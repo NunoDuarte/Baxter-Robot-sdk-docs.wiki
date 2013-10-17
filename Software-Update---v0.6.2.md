@@ -16,7 +16,7 @@ Instructions
 ------------
 #### I. Download Update Files
 1. Download the Update files from the Rethink FTP Service - [Hosted~FTP~](http://hostedftp.com).  
-Your organization's Point-Of-Contact (POC) will receive an email notice, granting access to the new Update folder, and allowing them to create credentials upon first login.  [[_More Info_|Software Update - v0.6.2#ftp-access]]  
+Your organization's Point-Of-Contact (POC) will receive an email notice, granting access to the new Update folder, and allowing them to create credentials upon first login.  _[[More Info|Software Update - v0.6.2#ftp-access]]_  
    * From the 'Baxter Research Robot 0.6.2 Software' folder:  
      Download the compressed gzip file: `rethink-update-rsdk_0.6.2.tar.gz`
 
