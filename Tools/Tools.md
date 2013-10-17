@@ -1,3 +1,5 @@
+Below are tools useful during maintenance and operation of Baxter, and tools useful during programming and normal use - including a number of ROS tools handy for visualization and debugging.
+
 * [[Robot Use & Operation|Tools#robot-use--operation]]
   - [[Operational|Tools#operational]]
   - [[Maintenance|Tools#maintenance]]
@@ -13,9 +15,9 @@
 
 #### Maintenance
 - Software
-  - [[Core Dump Management|Core Dump Manager]]
-  - [[Software version|software version]]
   - [[Software update|software update]]
+  - [[Software version|software version]]
+  - [[Core Dump Management|Core Dump Manager]]
 - Hardware
   - [[Tare]] - Light arm re-zeroing
   - [[Calibration]] - Deep arm re-calibration
