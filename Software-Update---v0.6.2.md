@@ -9,7 +9,7 @@ Prerequisites
 You will need:
 * A Baxter Research Robot running 0.6.1
 * USB drive (FAT32 formatted, at least 500MB)
-* Update Files from the [Rethink FTP](#ftp-access)
+* Update Files from the [[Rethink FTP|Software Update - v0.6.2#ftp-access)
 * Development Workstation with the RSDK installed
 
 Instructions
