@@ -11,7 +11,7 @@ The Network Time Protocol ([NTP](http://networktimefoundation.org/projects/ntp-p
 * [[Configuration|Time and NTP#configuration]]
   - [[DHCP|Time and NTP#dhcp]]
   - [[ntpdc Tool|Time and NTP#ntpdc-tool]]
-* [[Resources||Time and NTP#resources]]
+* [[Resources|Time and NTP#resources]]
 * [[Troubleshooting|Time and NTP#troubleshooting]]
 
 ===
