@@ -112,12 +112,14 @@ For the joystick examples to work, the joy_node driver must be running at the sa
 ## Recording Joint Positions
 You can start recording the joint positions at any time using:
 ```bash
-$ rosrun joint_position recorder.py <filename>
+$ rosrun baxter_examples joint_record.py <filename>
+
+
 ```
 After you have finished recording, stop the joint_position program using \<Ctrl-C\> or hit one of the function 1 or 2 buttons on the game controller.
 
 ## Playback Recordings
 You can now playback the recording using:
 ```bash
-$ rosrun joint_position file_playback.py <filename>
+$ rosrun baxter_examples joint_playback.py <filename>
 ```
