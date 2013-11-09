@@ -104,7 +104,7 @@ $ rosrun joy joy_node
 2. From *another shell*, repeat the initialization and run the example program:
 ```bash
 # repeat lines 1-3 above
-$ rosrun joint_position joystick.py logitech
+$ rosrun baxter_examples joint_position_joystick.py -j xbox
 ```
 
 For the joystick examples to work, the joy_node driver must be running at the same time as the example.  Using any of the other one-line launch commands to start the joystick examples is really just using a short-cut to start two programs at once.
