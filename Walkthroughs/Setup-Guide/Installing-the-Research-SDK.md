@@ -40,7 +40,7 @@
 ### 10. Edit ros_hostname and ros_ip in this file, running after
     $ ./baxter.sh
 
-#OLD STUFF
+#OLD STUFF, WILL BE DELETED AFTER TESTING ABOVE PROCEDURE
 
 ### 1. Install Dependencies
 * Open a Terminal and install the following 3rd-party dependencies
