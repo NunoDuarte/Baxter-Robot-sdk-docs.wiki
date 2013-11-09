@@ -1,5 +1,6 @@
-# ROB IS COOL and So Is Kyle
+# ROB IS COOL
 # KYLE IS COOLER
+# But Etai is the COOOOOOLEST
 
 Welcome to the Rethink Robotics Baxter Research Robot wiki!
 
