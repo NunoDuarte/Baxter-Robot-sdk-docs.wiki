@@ -9,6 +9,39 @@
 * You have installed the Rethink RSDK on the Development Workstation.
 
 ## Installing the Research SDK
+
+### 1.  Download the dependencies
+    $ sudo apt-get install python-wstool python-rosdep
+
+### 2.  Create a new catkin_ws.
+    $ mkdir ~/ros_ws
+    $ cd ~/ros_ws
+
+### 3.  Copy in the attached rosinstall file to this root of your catkin ws.
+
+### 4.  Create source dir
+    $ mkdir src
+
+### 5. Run wstool to pull down the source repos into your src directory
+    $ wstool init -j8 src baxter_sdk.rosinstall
+
+### 6.  As you can see this pulls down the development branches from all of our repositories into your source directory :)
+
+### 7.  Source ros setup if you haven't yet
+    $ source /opt/ros/groovy/setup.bash
+
+### 8. Build
+    $ catkin_make
+    $ catkin_make install
+
+### 9. Use our handy script for env setup
+    $ cp src/baxter/baxter.sh .
+
+### 10. Edit ros_hostname and ros_ip in this file, running after
+    $ ./baxter.sh
+
+#OLD STUFF
+
 ### 1. Install Dependencies
 * Open a Terminal and install the following 3rd-party dependencies
     ```bash
