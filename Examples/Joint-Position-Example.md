@@ -19,7 +19,7 @@ _**Note:** For control of Head Joints, see the [[Head Wobbler Example|Head Movem
 ## Keyboard Control
 Start the example joint_position program using the keyboard to control Baxter:
 ```bash
-$ rosrun joint_position keyboard.py
+$ rosrun baxter_example joint_position_keyboard.py
 ```
 ```bash
     hit ? for help commands
@@ -35,7 +35,7 @@ First ensure that joy drivers are installed.
 
 If not run:
 
-    $ sudo apt-get install ros-electric-joystick-drivers
+    $ sudo apt-get install ros-groovy-joystick-drivers
 
 _**For Beta Version:**_ To run the example:
 ```bash
