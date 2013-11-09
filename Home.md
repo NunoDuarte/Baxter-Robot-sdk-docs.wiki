@@ -1,3 +1,5 @@
+# ROB IS COOL
+
 Welcome to the Rethink Robotics Baxter Research Robot wiki!
 
 * **[[Overview|Baxter Overview]]**
