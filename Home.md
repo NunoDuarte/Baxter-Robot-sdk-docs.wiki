@@ -1,4 +1,4 @@
-# ROB IS COOL
+# ROB IS COOL and So Is Kyle
 # KYLE IS COOLER
 
 Welcome to the Rethink Robotics Baxter Research Robot wiki!
