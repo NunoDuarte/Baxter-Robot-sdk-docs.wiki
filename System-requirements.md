@@ -7,4 +7,4 @@ Following are the system requirements for installing, building, and running the 
    * At least 2 GB of free disk space
    * Ethernet port 
    
-A list of Ubuntu certified hardware may be found <a href="http://www.ubuntu.com/certification/desktop/models/?release=10.04%20LTS&category=Desktop&category=Laptop&category=Netbook">here.</a>
+A list of Ubuntu certified hardware may be found <a href="http://www.ubuntu.com/certification/desktop/models/?release=12.04%20LTS&category=Desktop&category=Laptop&category=Netbook">here.</a>
