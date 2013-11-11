@@ -12,16 +12,13 @@
 ## Running Examples with the RSDK
 ### Initialize
 1. Initialize your environment:  
-For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/), substitute your *robot's* [[hostname|Robot Hostname]] or IP address for `<robot_hostname>`, and your development machine's in for `<your_computer_hostname>`:  
+For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/),  Make sure you have edited ros_hostname and ros_ip in the baxter.sh script, and then run:  
     ```bash
-    $ cd ~/git/sdk-examples
-    $ ./init.sh <robot_hostname>
-    $ export ROS_HOSTNAME=<your_computer_hostname>
+    $ ./baxter.sh
     ```
-
 2. Build all the example code (only need to do this once):  
     ```bash
-    $ rosmake baxter --pre-clean
+    $ catkin_make
     ```
 
 ### Run a program!
