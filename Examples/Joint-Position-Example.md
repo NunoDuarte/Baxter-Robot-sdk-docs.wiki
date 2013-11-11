@@ -96,7 +96,7 @@ $ rosrun joy joy_node
 
 2. From *another shell*, repeat the initialization and run the example program:
 ```bash
-# repeat lines 1-3 above
+# repeat lines 1-2 above
 $ rosrun baxter_examples joint_position_joystick.py -j xbox
 ```
 
