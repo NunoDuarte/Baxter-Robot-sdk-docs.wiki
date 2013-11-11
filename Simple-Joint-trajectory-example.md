@@ -45,7 +45,7 @@ _Optional Arguments_
 `-r RATE, --rate RATE`   - trajectory control rate (Hz) (default: 100.0)
 
 ***
-_See the trajectory test example's usage on the command line by passing trajectory_test.py the '-h', help argument:_
+_See the trajectory test example's usage on the command line by passing joint_trajectory_client.py the '-h', help argument:_
 ```bash
     $ rosrun baxter_examples joint_trajectory_client.py -h
 ```
