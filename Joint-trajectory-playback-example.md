@@ -11,7 +11,7 @@ Enable the robot joint trajectory interface, parse a file created using the join
 ## Quickstart
 Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], ex:
 ```bash
-    $ rosrun tools enable_robot.py -e
+    $ rosrun baxter_tools enable_robot.py -e
 ```
 Record a joint position file using the joint_position recorder.py example, ex:
 ```bash
@@ -21,7 +21,7 @@ The recorder is now recording joint positions with corresponding timestamps for 
 
 Start the joint trajectory controller, ex:
 ```bash
- $ rosrun baxter_interface trajectory_controller.py
+ $ rosrun baxter_interface joint_trajectory_action_server.py
 ```
 
 In another [[RSDK terminal session|RSDK shell]], Run the joint trajectory playback example program, ex:
@@ -38,7 +38,7 @@ For more information on Baxter's arms, see [[Using the Arms]].
 ## Usage
 _See the trajectory controller's usage on the command line by passing trajectory_controller.py the `-h`, help argument:_
 ```bash
-    $ rosrun baxter_interface trajectory_controller.py -h
+    $ rosrun baxter_interface joint_trajectory_action_server.py -h
 ```
 
 **Usage:**
@@ -83,8 +83,8 @@ _See the [[API Reference|API Reference#arm-joints]] page for details._
 ###The arm is not executing the trajectory
 Verify that the robot is enabled:
 
-`rosrun tools enable_robot.py -e`
+`rosrun baxter_tools enable_robot.py -e`
 
 Verify that the trajectory controller has been started:
 
-`rosrun baxter_interface trajectory_controller.py`
+`rosrun baxter_interface joint_trajectory_action_server.py`
