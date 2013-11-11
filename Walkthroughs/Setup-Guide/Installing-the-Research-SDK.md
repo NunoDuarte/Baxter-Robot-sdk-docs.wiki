@@ -36,7 +36,7 @@
     $ catkin_make
     $ catkin_make install
 
-### 9. Use the baxter.sh script for env setup
+### 9. Use the baxter.sh script for proper environment setup
     $ cp src/baxter/baxter.sh .
 
 ### 10. Edit ros_hostname and ros_ip in this file, and then run:
