@@ -105,7 +105,7 @@ For the joystick examples to work, the joy_node driver must be running at the sa
 ## Recording Joint Positions
 You can start recording the joint positions at any time using:
 ```bash
-$ rosrun baxter_examples joint_recorder.py <filename>
+$ rosrun baxter_examples joint_recorder.py -f <filename>
 
 
 ```
