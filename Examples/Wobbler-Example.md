@@ -8,7 +8,7 @@ There are two modes of control for Baxter's arms, joint position and joint veloc
 ## Usage
 Start wobbler from an RSDK terminal session using:
 
-    $ rosrun joint_velocity wobbler.py
+    $ rosrun baxter_examples joint_velocity_wobbler.py
 
 ## Documentation
 - [[Basic Use Case|wobbler - Basic Use Case]]
