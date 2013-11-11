@@ -36,7 +36,7 @@ _See the trajectory controller's usage on the command line by passing trajectory
 
 **Usage:**
 ```bash
-trajectory_controller.py [-h] [-l LIMB]
+joint_trajectory_action_server.py [-h] [-l LIMB]
 ```
 
 _Optional Arguments_  
