@@ -9,7 +9,7 @@ The IK Test example shows the very basics of calling the on-robot Inverse-Kinema
 * [[Troubleshooting|IK Service Example#troubleshooting]]
 
 ## Quickstart
-From an [[RSDK shell]], run the **ik_test.py** demo from the inverse_kinematics package, with an argument of 'left' or 'right' arm, Ex:  
+From an [[RSDK shell]], run the **ik_service_client.py** demo from the inverse_kinematics package, with an argument of 'left' or 'right' arm, Ex:  
     ```bash
     $ rosrun baxter_examples ik_service_client.py -l left
     ```
