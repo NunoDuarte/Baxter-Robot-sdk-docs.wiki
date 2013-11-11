@@ -14,7 +14,7 @@ Uses the keyboard or joystick to control Baxters grippers. Position, velocity, h
 ## Usage
 Start gripper control from an RSDK terminal session using:
 
-    $ rosrun gripper_control keyboard.py
+    $ rosrun baxter_examples gripper_keyboard.py
 
 **IMPORTANT: You will have to calibrate both grippers before using any of the other commands using C/c commands:**  
 
@@ -61,7 +61,7 @@ First ensure that joy drivers are installed.
 
 If not run:
 
-    $ sudo apt-get install ros-electric-joystick-drivers
+    $ sudo apt-get install ros-groovy-joystick-drivers
 
 _**For Beta Version:**_ To run the example:
 ```bash
