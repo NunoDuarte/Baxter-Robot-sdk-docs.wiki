@@ -11,7 +11,7 @@ The IK Test example shows the very basics of calling the on-robot Inverse-Kinema
 ## Quickstart
 From an [[RSDK shell]], run the **ik_test.py** demo from the inverse_kinematics package, with an argument of 'left' or 'right' arm, Ex:  
     ```bash
-    $ rosrun inverse_kinematics ik_test.py left
+    $ rosrun baxter_examples ik_service_client.py -l left
     ```
 The test will call the IK Service for a hard-coded Cartesian [Pose](http://ros.org/doc/api/geometry_msgs/html/msg/Pose.html) for the given arm. The response will then be printed to the screen with the found joint solution and a True/False if the solution is a valid configuration for Baxter's arm.
 
