@@ -19,7 +19,7 @@ _**Note:** For control of Head Joints, see the [[Head Wobbler Example|Head Movem
 ## Keyboard Control
 Start the example joint_position program using the keyboard to control Baxter:
 ```bash
-$ rosrun baxter_example joint_position_keyboard.py
+$ rosrun baxter_examples joint_position_keyboard.py
 ```
 ```bash
     hit ? for help commands
