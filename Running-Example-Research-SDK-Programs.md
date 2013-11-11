@@ -16,9 +16,10 @@ For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/),  Mak
     ```bash
     $ ./baxter.sh
     ```
-2. Build all the example code (only need to do this once):  
+2. Build and Install all the example code (only need to do this once):  
     ```bash
     $ catkin_make
+    $ catkin_make install
     ```
 
 ### Run a program!
