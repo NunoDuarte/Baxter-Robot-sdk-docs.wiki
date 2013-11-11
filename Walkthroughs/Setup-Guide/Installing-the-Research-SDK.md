@@ -17,7 +17,7 @@
     $ mkdir ~/ros_ws
     $ cd ~/ros_ws
 
-### 3.  Copy in the rosinstall file to this root of your catkin ws.
+### 3.  Download and Copy in the rosinstall file to this root of your catkin ws.
 
 #Need to add the instructions for getting this from the ftp server?
 
@@ -39,7 +39,7 @@
 ### 9. Use the baxter.sh script for proper environment setup
     $ cp src/baxter/baxter.sh .
 
-### 10. Edit ros_hostname and ros_ip in this file, and then run:
+### 10. Edit baxter_hostname and your_ip variables in this script file, and then run:
     $ ./baxter.sh
 
 #Things to check or verify
