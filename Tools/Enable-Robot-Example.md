@@ -10,11 +10,11 @@ The enable robot example program will allow you to enable/disable/reset/stop the
 ## Basic Usage
 To **Enable** the robot:
     
-    $ rosrun tools enable_robot.py -e
+    $ rosrun baxter_tools enable_robot.py -e
 
 To **Disable** the robot:
 
-    $ rosrun tools enable_robot.py -d
+    $ rosrun baxter_tools enable_robot.py -d
 
 
 ## Overview
