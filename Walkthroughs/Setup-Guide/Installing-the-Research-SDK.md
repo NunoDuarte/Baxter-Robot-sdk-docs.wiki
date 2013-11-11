@@ -32,7 +32,7 @@
 ### 7.  Source ros setup if you haven't yet
     $ source /opt/ros/groovy/setup.bash
 
-### 8. Build
+### 8. Build and Install
     $ catkin_make
     $ catkin_make install
 
