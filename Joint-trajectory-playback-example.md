@@ -15,7 +15,7 @@ Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], e
 ```
 Record a joint position file using the joint_position recorder.py example, ex:
 ```bash
- $ rosrun joint_position recorder.py example_file
+ $ rosrun baxter_examples joint_recorder.py -f example_file
 ```
 The recorder is now recording joint positions with corresponding timestamps for both arms. Move the arms while holding the cuffs. Press any key to exit when done recording.
 
@@ -26,7 +26,7 @@ Start the joint trajectory controller, ex:
 
 In another [[RSDK terminal session|RSDK shell]], Run the joint trajectory playback example program, ex:
 ```bash
-    $ rosrun joint_trajectory file_playback.py -f example_file
+    $ rosrun baxter_examples joint_trajectory_file_playback.py -f example_file
 ```
 Both arms will then be commanded to repeat the trajectory recorded during the joint position recording. The difference between this example and the [joint_position playback example](https://github.com/RethinkRobotics/sdk-docs/wiki/Joint-Position-Example#playback-recordings) is that the trajectory controller has the ability to honor the velocities (due to the timestamps) to more accurately repeating the recorded trajectory.
 
@@ -43,7 +43,7 @@ _See the trajectory controller's usage on the command line by passing trajectory
 
 **Usage:**
 ```bash
-trajectory_controller.py [-h] [-l LIMB]
+joint_trajectory_action_server.py [-h] [-l LIMB]
 ```
 
 _Optional Arguments_  
@@ -54,12 +54,12 @@ _Optional Arguments_
 ***
 _See the trajectory test example's usage on the command line by passing trajectory_test.py the '-h', help argument:_
 ```bash
-    $ rosrun joint_trajectory file_playback.py -h
+    $ rosrun baxter_examples joint_trajectory_file_playback.py -h
 ```
 
 **Usage:**
 ```bash
-trajectory_test.py [-h] -l LIMB
+joint_trajectory_file_playback.py [-h] -l LIMB
 ```
 
 _Required Arguments_  
