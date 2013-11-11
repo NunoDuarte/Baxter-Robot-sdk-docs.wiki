@@ -12,7 +12,7 @@ Use puppet as an example of controlling Baxter using joint velocity control.
 ## Quickstart
 Start the puppet example from an [[RSDK terminal session|RSDK shell]], specifying the `left` or `right` arm as the "puppet", ex:  
 ```bash
-    $ rosrun joint_velocity puppet.py right
+    $ rosrun baxter_examples joint_velocity_puppet.py -l right
 ```
 Grab the other arm (e.g. the left in this case) at the cuff and move it around using '0 G' mode to puppet the arm specified on the command line.
 
@@ -24,12 +24,12 @@ For more information on Baxter's arms, see [[Using the Arms]].
 ## Usage
 _See the usage on the command line by passing puppet.py the `-h`, help argument:_
 ```bash
-    $ rosrun joint_velocity puppet.py -h
+    $ rosrun baxter_examples joint_velocity_puppet.py -h
 ```
 
 **Usage:**
 ```bash
-puppet.py [-h] [-a AMPLIFICATION] limb
+joint_velocity_puppet.py [-h] [-a AMPLIFICATION] -l limb
 ```
 
 _Positional Arguments_  
