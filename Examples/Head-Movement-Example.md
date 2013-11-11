@@ -11,7 +11,7 @@ The Head "Wobbler" Example randomly moves the head to demonstrate using the head
 ## Quickstart
 From an [[RSDK shell]], run the **wobbler.py** demo from the head_control package:  
     ```bash
-    $ rosrun head_control wobbler.py  
+    $ rosrun baxter_examples head_wobbler.py  
     ```
 Baxter's head will nod and begin panning left and right to random angles.
 
