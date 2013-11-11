@@ -17,7 +17,9 @@
     $ mkdir ~/ros_ws
     $ cd ~/ros_ws
 
-### 3.  Copy in the attached rosinstall file to this root of your catkin ws.
+### 3.  Copy in the rosinstall file to this root of your catkin ws.
+
+#Need to add the instructions for getting this from the ftp server?
 
 ### 4.  Create source dir
     $ mkdir src
@@ -25,7 +27,7 @@
 ### 5. Run wstool to pull down the source repos into your src directory
     $ wstool init -j8 src baxter_sdk.rosinstall
 
-### 6.  As you can see this pulls down the development branches from all of our repositories into your source directory :)
+### 6.  This pulls down the development branches from all of our repositories into your source directory.
 
 ### 7.  Source ros setup if you haven't yet
     $ source /opt/ros/groovy/setup.bash
@@ -34,10 +36,10 @@
     $ catkin_make
     $ catkin_make install
 
-### 9. Use our handy script for env setup
+### 9. Use the baxter.sh script for env setup
     $ cp src/baxter/baxter.sh .
 
-### 10. Edit ros_hostname and ros_ip in this file, running after
+### 10. Edit ros_hostname and ros_ip in this file, and then run:
     $ ./baxter.sh
 
 #Things to check or verify
