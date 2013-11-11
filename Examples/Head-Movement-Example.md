@@ -9,7 +9,7 @@ The Head "Wobbler" Example randomly moves the head to demonstrate using the head
 * [[Troubleshooting|Head Movement Example#troubleshooting]]
 
 ## Quickstart
-From an [[RSDK shell]], run the **wobbler.py** demo from the head_control package:  
+From an [[RSDK shell]], run the **head_wobbler.py** demo from the head_control package:  
     ```bash
     $ rosrun baxter_examples head_wobbler.py  
     ```
