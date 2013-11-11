@@ -58,9 +58,6 @@
     ```
 
  Use 'ifconfig' to get your development workstation's [IP address](http://www.howtogeek.com/howto/17012/how-to-find-your-ip-address-in-ubuntu/).**
-    ```bash
-    $ export ROS_IP=192.168.1.100
-    ```
 
 ## Next Steps  
 [[Baxter Research Robot Hardware Installation Guide]]
