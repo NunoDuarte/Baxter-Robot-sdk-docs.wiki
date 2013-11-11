@@ -114,5 +114,5 @@ After you have finished recording, stop the joint_position program using \<Ctrl-
 ## Playback Recordings
 You can now playback the recording using:
 ```bash
-$ rosrun baxter_examples joint_playback.py <filename>
+$ rosrun baxter_examples joint_position_file_playback.py -f <filename>
 ```
