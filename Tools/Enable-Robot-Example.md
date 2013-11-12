@@ -103,4 +103,4 @@ $ rosrun baxter_tools enable_robot -e
 
 
 <span id="rr_Links">&nbsp;</span>
-[baxter_core_msgs-AssemblyState]: <http://github.com/RethinkRobotics/baxter_commond/blob/release-0.7.0/baxter_core_msgs/msg/AssemblyState.msg>
+[baxter_core_msgs-AssemblyState]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/AssemblyState.msg>
