@@ -8,7 +8,7 @@ Calibration is required from time to time. A reboot is necessary after each arm 
 ## Usage
 Start calibrate from an RSDK terminal session using:
 
-    $ rosrun tools calibrate_arm.py -h
+    $ rosrun baxter_tools calibrate_arm.py -h
 
 calibrate_arm.py [ARGUMENTS]
 
