@@ -90,7 +90,7 @@ Rebooting after an update can take a few minutes while the controller boards are
 * Hit the Power Button on Baxter's side to perform a full power-off shutdown of Baxter.
 * Once all the lights and fans are off and Baxter is completely shutdown, hit the Power Button again to turn Baxter back on.
 
-#THIS NEEDS A REWRITE FOR 0.7
+#TODO: THIS NEEDS A REWRITE FOR 0.7
 
 #### V.  Updating the SDK on the Workstation (git repo)
 Along with updating the software on the robot to version rsdk_0.6.2, you will want to update your Workstation-side SDK software from the git repository to the corresponding v0.6.2.  To do this, follow the instructions for checking out a new tagged version, with tag `v0.6.2`:  [[Installing the Research SDK]]
