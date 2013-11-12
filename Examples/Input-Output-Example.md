@@ -1,6 +1,6 @@
 # Input and Outputs on Baxter
 ## Summary
-The 'input_output' examples provide simple demonstrations of using the DigitalIO and AnalogIO components, in correspondence with the python interfaces included in the sdk-examples code.
+The 'input_output' examples provide simple demonstrations of using the DigitalIO and AnalogIO components, in correspondence with the python interfaces included in the 'baxter_interface' code.
 
 ## Overview
 The Digital and Analog IO components include most of the buttons and On/Off LEDs on the robot.  These sample programs show how to use the python interfaces and provide a demonstration of using the command and status messages of the components.  The same components can be used with all the Digital or Analog components found on the [[API Reference|API-Reference#inputs-and-outputs]] page.
