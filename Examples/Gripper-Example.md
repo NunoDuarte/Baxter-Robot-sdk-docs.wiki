@@ -65,16 +65,12 @@ If not run:
 
 _**For Beta Version:**_ To run the example:
 ```bash
-$ rosrun gripper_control joystart <joystick_type>  
-$ roslaunch baxter_examples gripper_control_joystick.launch joystick:=xbox
+$ roslaunch baxter_examples gripper_control_joystick.launch joystick:=<joystick_type>
 ```
 Where `<joystick_type>` is 'xbox', 'logitech', or 'ps3'.  
 _(If using a ps3, make sure you run the node from the ROS ps3joy package in a separate sudo terminal.  See instructions here: [ps3joy](http://www.ros.org/wiki/ps3joy/Tutorials/PairingJoystickAndBluetoothDongle) )_
 
-> _**For Alpha Version:**_ To run the example:
-```bash
-$ roslaunch gripper_control joystick.launch joystick:=logitech
-```
+
 >**Note:** This method uses an included ROS launch file to start both the gripper example and joy_node using the roslaunch tool. You can exit the gripper example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
 
 ### Joystick Button Mappings
