@@ -107,5 +107,5 @@ For common issues related to core dumps or files on Baxter, check out the [[Trou
 
 
 <span id="refLinks">&nbsp;</span>
-[baxter_maintenance_msgs-LSCores]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_maintenance_msgs/srv/LSCores.srv>
-[baxter_maintenance_msgs-RMCores]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_maintenance_msgs/srv/RMCores.srv>
+[baxter_maintenance_msgs-LSCores]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_maintenance_msgs/srv/LSCores.srv>
+[baxter_maintenance_msgs-RMCores]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_maintenance_msgs/srv/RMCores.srv>
