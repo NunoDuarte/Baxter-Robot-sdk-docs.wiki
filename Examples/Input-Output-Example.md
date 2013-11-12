@@ -8,13 +8,13 @@ The Digital and Analog IO components include most of the buttons and On/Off LEDs
 ## Usage
 Start the DigitalIO example from an RSDK terminal session using:
 
-    $ rosrun input_output test_digital_io_blink.py
+    $ rosrun baxter_examples digital_io_blink.py
     
 This example will blink the LED on the Left Navigator on and then off while printing the status before and after.  
 
 To run the AnalogIO example, use:
 
-    $ rosrun input_output test_analog_io_rampup.py
+    $ rosrun baxter_examples analog_io_rampup.py
 
 This example will run the robot's fans (which are Analog Outputs) from 0 to 100 and back down again in increments of 10.
 
