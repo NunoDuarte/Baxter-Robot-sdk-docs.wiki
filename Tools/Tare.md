@@ -8,7 +8,7 @@ Tare is required from time to time. A reboot is necessary after each arm has bee
 ## Usage
 Start tare from an RSDK terminal session using:
 
-    $ rosrun tools tare.py -h
+    $ rosrun baxter_tools tare.py -h
 
 tare.py [ARGUMENTS]
 
