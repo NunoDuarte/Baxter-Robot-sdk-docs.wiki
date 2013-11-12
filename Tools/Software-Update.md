@@ -19,7 +19,7 @@ When software updates are available for the Baxter robot, Rethink Robotics softw
 ## Usage
 Start software update from an RSDK terminal session using:
 ```bash
-$ rosrun tools update_robot.py -h
+$ rosrun baxter_tools update_robot.py -h
 ```
 ```bash
 update_robot.py [ARGUMENTS]
