@@ -842,7 +842,7 @@ For more information on displaying images to Baxter's LCD screen, see the [[Disp
 ***
 
 <span id="Links">&nbsp;</span>
-[baxter_core_msgs-AnalogIOState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_core_msgs/msg/AnalogIOState.msg>
+[baxter_core_msgs-AnalogIOState]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/AnalogIOState.msg>
 [baxter_core_msgs-AnalogIOStates]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_core_msgs/msg/AnalogIOStates.msg>
 [baxter_core_msgs-AnalogOutputCommand]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_core_msgs/msg/AnalogOutputCommand.msg>
 [baxter_core_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_core_msgs/msg/AssemblyState.msg>
