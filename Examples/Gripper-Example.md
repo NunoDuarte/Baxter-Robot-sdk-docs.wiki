@@ -63,7 +63,7 @@ If not run:
 
     $ sudo apt-get install ros-groovy-joystick-drivers
 
-_**For Beta Version:**_ To run the example:
+To run the example:
 ```bash
 $ roslaunch baxter_examples gripper_control_joystick.launch joystick:=<joystick_type>
 ```
