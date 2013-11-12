@@ -4,11 +4,11 @@ It is convenient to report the software version running on the robot when report
 
 1. cd to the sdk examples directory on the development workstation
     ```bash
-    $ cd ~/<BaseDir>/sdk-examples
+    $ cd ~/<catkin_ws>
     ```
-2. Run init.sh
+2. Run baxter.sh
     ```bash
-    $ ./init.sh <baxter_hostname>
+    $ ./baxter.sh
     ```
 3. Run rosparm to get the software version
     ```bash
@@ -24,7 +24,7 @@ There are two ways to check this:
 
 2. Look for the "closest" tag in your git checkout:
     ```bash
-    $ cd sdk-examples
+    $ cd ~/<catkin_ws>
     $ git describe
     v0.6.1-1-g01afa20
     ```
