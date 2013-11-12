@@ -27,7 +27,7 @@ There are two ways to check this:
     $ cd ~/<catkin_ws>/src
     $ cd 'baxter' OR 'baxter_common' OR 'baxter_examples' OR 'baxter_inteface' OR 'baxter_tools'
     $ git describe
-    v0.6.1-1-g01afa20
+    v0.7.0-g01afa20
     ```
-  In this case, the version would be "v0.6.1".
+  In this case, the version would be "v0.7.0".
 
