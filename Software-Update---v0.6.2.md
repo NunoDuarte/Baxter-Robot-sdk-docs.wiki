@@ -43,10 +43,10 @@ Your organization's Point-Of-Contact (POC) will receive an email notice, grantin
 #### II. Setup and Check Version
 1.  Turn on Baxter.
 2.  Start an [[RSDK Shell]] on your development workstation.  
-    Make sure to export your ROS_IP or ROS_HOSTNAME.
+    Make sure you have edited the baxter.sh script file for your ROS_IP or ROS_HOSTNAME.
     ```bash
-    $ ./init.sh <robot_hostname>
-    $ export ROS_IP=<dev_machine_IP>
+    $ cd ~/<catkin_ws>
+    $ ./baxter.sh
     ```
 3. Check the Software Version  
     You can check the [[Software Version]] of your robot using the following command:
@@ -64,7 +64,7 @@ Your organization's Point-Of-Contact (POC) will receive an email notice, grantin
 4.  _(On Dev Workstation)_ Find the UUID for the Update Primer (Version `0.6.2`) using the [[Software Update Tool|Software Update]]:  
   * Use the `-l` argument to the `update_robot.py` tool to list the available updates Baxter found on the USB drive.
     ```bash
-    $ rosrun tools update_robot.py -l
+    $ rosrun baxter_tools update_robot.py -l
     Version                       UUID
     0.6.2                         e3790020-35db-11e3-bae4-e0cb4e8bae9f
     ```
@@ -73,7 +73,7 @@ Your organization's Point-Of-Contact (POC) will receive an email notice, grantin
 5.  Start the Update, using the `0.6.2` Version.
   * Run the `update_robot.py` tool again, this time using the `-u` argument followed by the _**UUID**_ found in the last step for Version `0.6.2`.
     ```bash
-    $ rosrun tools update_robot.py -u e3790020-35db-11e3-bae4-e0cb4e8bae9f
+    $ rosrun baxter_tools update_robot.py -u e3790020-35db-11e3-bae4-e0cb4e8bae9f
     ```
      This starts the verification and unpacking of the update payload.  The status will be printed out as it goes through the required steps, ending in a notification that the robot system will reboot to finish updating.  
   * **NOTE: During this step, a bunch of text will scroll through on Baxter's screen.**  This is a good thing and shows that the update is progressing.  Once finished, Baxter reboots to the new software and finalizes the update.
@@ -89,6 +89,8 @@ Your organization's Point-Of-Contact (POC) will receive an email notice, grantin
 Rebooting after an update can take a few minutes while the controller boards are flashed with new firmware.  If you have any problems after reboot - such as the 'Halo' light on Baxter's head flashing Red, or the robot not fully booting with the Green light, even after a significant wait (~10 minutes) - you should try a hard power-cycle:  
 * Hit the Power Button on Baxter's side to perform a full power-off shutdown of Baxter.
 * Once all the lights and fans are off and Baxter is completely shutdown, hit the Power Button again to turn Baxter back on.
+
+#THIS NEEDS A REWRITE FOR 0.7
 
 #### V.  Updating the SDK on the Workstation (git repo)
 Along with updating the software on the robot to version rsdk_0.6.2, you will want to update your Workstation-side SDK software from the git repository to the corresponding v0.6.2.  To do this, follow the instructions for checking out a new tagged version, with tag `v0.6.2`:  [[Installing the Research SDK]]
