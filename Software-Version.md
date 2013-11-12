@@ -20,11 +20,12 @@ You should make sure you have a compatible version of the SDK software from the 
 
 There are two ways to check this:
 
-1. Look at version listed at the top of the `CHANGES.md` file in the `sdk-examples` directory.
+1. Look at version listed at the top of the `CHANGES.md` file in the ~/<catkin_ws/src/baxter directory.
 
 2. Look for the "closest" tag in your git checkout:
     ```bash
-    $ cd ~/<catkin_ws>
+    $ cd ~/<catkin_ws>/src
+    $ cd 'baxter' OR 'baxter_common' OR 'baxter_examples' OR 'baxter_inteface' OR 'baxter_tools'
     $ git describe
     v0.6.1-1-g01afa20
     ```
