@@ -2,11 +2,11 @@ It is sometimes convenient to view camera images outside of rviz.
 
 1. cd to the sdk examples directory on the development workstation
 
-        $ cd ~/<BaseDir>/sdk-examples
+        $ cd ~/<catkin_ws>
 
-2. Run init
+2. Run the baxter.sh script
 
-        $ ./init.sh <baxter_hostname>
+        $ ./baxter.sh
 
 3. Run ros image_view on any available camera or image topic
 
