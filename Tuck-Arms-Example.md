@@ -68,11 +68,11 @@ error: True
 estop_button: 1
 estop_source: 1  
 ```
-If the `estop_button:` field says '`1`', it means the E-Stop is engaged (from [`baxter_msgs/AssemblyState`][baxter_msgs-AssemblyState] message: `uint8 ESTOP_BUTTON_PRESSED=1`).  
+If the `estop_button:` field says '`1`', it means the E-Stop is engaged (from [`baxter_core_msgs/AssemblyState`][baxter_core_msgs-AssemblyState] message: `uint8 ESTOP_BUTTON_PRESSED=1`).  
 Disengage the E-Stop by twisting the red top until it 'pops'-up, then try resetting the robot.
 ```bash
 $ rosrun baxter_tools enable_robot -r
 ```
 
 <span id="rr_Links">&nbsp;</span>
-[baxter_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AssemblyState.msg>
+[baxter_core_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_core_msgs/msg/AssemblyState.msg>

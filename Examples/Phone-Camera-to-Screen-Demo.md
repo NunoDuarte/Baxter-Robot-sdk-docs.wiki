@@ -28,7 +28,7 @@ The general idea is to download an app on your phone that grabs your phone's web
 ```
 
 4. NEXT: use `republish` to echo your images  
-    $ rosrun image_transport republish compressed in:=/camera/image raw out:=/sdk/xdisplay 
+    $ rosrun image_transport republish compressed in:=/camera/image raw out:=/robot/xdisplay 
 
 + http://www.ros.org/wiki/image_transport#republish
 

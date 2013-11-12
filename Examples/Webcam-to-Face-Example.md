@@ -1,4 +1,4 @@
-The idea is just to get your webcam into a ROS standard `sensor_msgs/Image message`, and then publish it on `/sdk/xdisplay`, which takes Image messages and puts them on a screen.
+The idea is just to get your webcam into a ROS standard `sensor_msgs/Image message`, and then publish it on `/robot/xdisplay`, which takes Image messages and puts them on a screen.
 
 To get the webcam image as a ROS sensor_msgs/Image, we use a library called [[gscam|http://www.ros.org/wiki/gscam]] from [[Brown's perception library|http://www.ros.org/wiki/brown_perception?distro=groovy]]:
 ```bash
@@ -14,7 +14,7 @@ To just get it to run:
     $ ls /dev/video*
     /dev/video0
     $ export GSCAM_CONFIG="v4l2src device=/dev/video0 ! video/x-raw-rgb,framerate=30/1 ! ffmpegcolorspace"
-    $ rosrun gscam gscam /gscam/image_raw:=/sdk/xdisplay
+    $ rosrun gscam gscam /gscam/image_raw:=/robot/xdisplay
 ```
 
 **Explanation:**  

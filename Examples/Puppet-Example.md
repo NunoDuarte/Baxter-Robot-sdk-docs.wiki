@@ -46,19 +46,15 @@ _See the [[API Reference|API Reference#arm-joints]] page for details._
 * Control Joint Velocity: `/robot/limb/<limb>/command_joint_velocities`  
 
 Publications: 
- * /robot/limb/right/command_joint_angles [baxter_msgs/JointPositions]
- * /robot/limb/right/joint_command_mode [baxter_msgs/JointCommandMode]
- * /robot/limb/left/joint_command_mode [baxter_msgs/JointCommandMode]
+ * /robot/limb/right/joint_command [baxter_core_msgs/JointCommand]
  * /rosout [rosgraph_msgs/Log]
- * /robot/limb/left/command_joint_angles [baxter_msgs/JointPositions]
- * /robot/limb/left/command_joint_velocities [baxter_msgs/JointVelocities]
  * /robot/set_super_enable [std_msgs/Bool]
- * /robot/limb/right/command_joint_velocities [baxter_msgs/JointVelocities]
+ * /robot/limb/left/joint_command [baxter_core_msgs/JointCommand]
 
 Subscriptions: 
  * /robot/limb/right/joint_states [sensor_msgs/JointState]
  * /robot/limb/left/joint_states [sensor_msgs/JointState]
- * /sdk/robot/state [baxter_msgs/AssemblyState]
+ * /robot/state [baxter_core_msgs/AssemblyState]
 
 ### baxter_interface APIs
 * Limb class: `limb.py`

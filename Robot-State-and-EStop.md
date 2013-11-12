@@ -26,7 +26,7 @@ Below are various state messages and what they mean and indicate.  The third col
 
 
 ### EStop States
-Below is the raw contents of the [`baxter_msgs/AssemblyState`][baxter_msgs-AssemblyState] Message from the `/robot/state` topic.  The contents explain the meaning of the `estop_button` and `estop_source` fields.
+Below is the raw contents of the [`baxter_core_msgs/AssemblyState`][baxter_core_msgs-AssemblyState] Message from the `/robot/state` topic.  The contents explain the meaning of the `estop_button` and `estop_source` fields.
 ```bash
 $ rosmsg show baxter_core_msgs/AssemblyState -r
 bool enabled             # true if enabled
@@ -150,4 +150,4 @@ estop_source: <b>1</b></code></pre>
 See the [[Enable Robot Example]] for more information about the robot's state and dealing with errors.
 
 <span id="rr_Links">&nbsp;</span>
-[baxter_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AssemblyState.msg>
+[baxter_core_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_core_msgs/msg/AssemblyState.msg>

@@ -73,8 +73,8 @@ _Optional Arguments_
 ## Interfaces
 ### ROS APIs
 _See the [[API Reference|API Reference#arm-joints]] page for details._  
-* Joint Trajectory Action Server - /sdk/robot/limb/right/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
-* Joint Trajectory Action Server - /sdk/robot/limb/left/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
+* Joint Trajectory Action Server - /robot/limb/right/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
+* Joint Trajectory Action Server - /robot/limb/left/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
 
 ### baxter_interface APIs
 * JointTrajectoryActionServer class: `joint_trajectory_action_server.py`

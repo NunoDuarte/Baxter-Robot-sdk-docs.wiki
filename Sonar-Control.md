@@ -53,4 +53,4 @@ In particular that your ROS_HOSTNAME is resolvable to the robot, or alternativel
 http://www.ros.org/wiki/ROS/NetworkSetup#Name_resolution
 
 <span id="rr_Links">&nbsp;</span>
-[baxter_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AssemblyState.msg>
+[baxter_core_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_core_msgs/msg/AssemblyState.msg>

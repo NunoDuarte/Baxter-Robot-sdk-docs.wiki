@@ -25,8 +25,8 @@ For more information on Baxter's head, see [[Using the Head]].
 ## Interfaces
 ### ROS APIs
 _See the [[API Reference|API Reference#head-joints]] page for details._  
-* Nod Head: `/sdk/robot/head/command_head_nod`  
-* Pan Head: `/sdk/robot/head/command_head_pan`  
+* Nod Head: `/robot/head/command_head_nod`  
+* Pan Head: `/robot/head/command_head_pan`  
 
 ### baxter_interface APIs
 * Head class: `head.py`

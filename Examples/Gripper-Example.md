@@ -48,9 +48,10 @@ s| left: stop                    |  S| right: stop
 
 You can monitor the changes you are making using the following rostopics which you can monitor from a different shell:
 
-    rostopic echo /sdk/robot/limb/left/accessory/gripper/command_set
 
-    rostopic echo /sdk/robot/limb/right/accessory/gripper/command_set
+    rostopic echo /robot/end_effector/left_gripper/command
+
+    rostopic echo /robot/end_effector/right_gripper/command
 
 ## Joystick Control
 To use the example gripper program using a joystick game controller to control the grippers:
