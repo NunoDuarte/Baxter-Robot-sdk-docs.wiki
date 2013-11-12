@@ -60,8 +60,8 @@ For common issues using examples with Baxter, check out the [[Troubleshooting|Ex
 
 
 <span id="Links">&nbsp;</span>
-[baxter_core_msgs-JointCommand]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_core_msgs/msg/JointCommand.msg>
-[baxter_maintenance_msgs-LSCores]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_maintenance_msgs/srv/LSCores.srv>
-[baxter_maintenance_msgs-RMCores]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_maintenance_msgs/srv/RMCores.srv>
+[baxter_core_msgs-JointCommand]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/JointCommand.msg>
+[baxter_maintenance_msgs-LSCores]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_maintenance_msgs/srv/LSCores.srv>
+[baxter_maintenance_msgs-RMCores]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_maintenance_msgs/srv/RMCores.srv>
 
 [sensor_msgs-JointState]: http://www.ros.org/doc/api/sensor_msgs/html/msg/JointState.html
