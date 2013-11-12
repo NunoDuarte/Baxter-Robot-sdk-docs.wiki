@@ -29,4 +29,4 @@ Pick from any of the examples on the [[Example Programs]] page.
     ```bash
     $ rosrun <example_package> <example_program> [optional arguments]
     ```
-    _**Tip:** Package names for most of the examples can be found under the '~/<catkin_ws/src/baxter_examples' folder.  Use \<Tab\> to Auto-Complete names._
+    _**Tip:** Package names for most of the examples can be found under the '<catkin_ws>/src/baxter_examples' folder.  Use \<Tab\> to Auto-Complete names._
