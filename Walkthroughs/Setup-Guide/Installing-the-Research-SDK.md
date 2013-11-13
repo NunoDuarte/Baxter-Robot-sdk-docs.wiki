@@ -18,25 +18,26 @@
     $ cd ~/ros_ws/src
 
 ### 3.  Download and Copy in the rosinstall file to this root of your catkin ws.
+    $ wstool init .
+    $ wstool merge https://raw.github.com/RethinkRobotics/baxter/release-0.7.0/baxter_sdk.rosinstall
+    $ wstool update
+    $ cd ..
+    $ rosdep install --from-paths src --ignore-src --rosdistro groovy -y
+    $ catkin_make
 
-#Need to add the instructions for getting this from the ftp server?
+This pulls down the development branches from all of our repositories into your source directory.
 
-### 5. Run wstool to pull down the source repos into your src directory
-    $ wstool init -j8 src baxter_sdk.rosinstall
-
-### 6.  This pulls down the development branches from all of our repositories into your source directory.
-
-### 7.  Source ros setup if you haven't yet
+### 4.  Source ros setup if you haven't yet
     $ source /opt/ros/groovy/setup.bash
 
-### 8. Build and Install
+### 5. Build and Install
     $ catkin_make
     $ catkin_make install
 
-### 9. Use the baxter.sh script for proper environment setup
+### 6. Use the baxter.sh script for proper environment setup
     $ cp src/baxter/baxter.sh .
 
-### 10. Edit baxter_hostname and your_ip variables in this script file, and then run:
+### 7. Edit baxter_hostname and your_ip variables in this script file, and then run:
     $ ./baxter.sh
 
 #Things to check or verify
