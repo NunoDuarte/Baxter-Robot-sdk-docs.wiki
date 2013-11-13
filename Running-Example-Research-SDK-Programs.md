@@ -13,12 +13,13 @@
 ### Initialize
 1. Initialize your environment:  
 
-[[Init your sdk environment|Installing-the-Research-SDK#Init-your-sdk-environment]]
-
-For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/),  Make sure you have edited ros_hostname and ros_ip in the baxter.sh script, and then run:  
+For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/),  Make sure you have edited your baxter.sh script, and then run:  
     ```bash
     $ ./baxter.sh
     ```
+
+For more details see [[Init your sdk environment|Installing-the-Research-SDK#Init-your-sdk-environment]]
+
 2. Build and Install all the example code (only need to do this once):  
     ```bash
     $ catkin_make
