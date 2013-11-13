@@ -50,7 +50,8 @@ Directly using the service calls - The camera driver will open with mode closest
 See the [[API Reference Page | API Reference#cameras]] for information on the ROS Interface to the Cameras.
 
 ### Python API (`baxter_interface`)
-CameraController class: [camera.py](https://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_interface/src/baxter_interface/camera.py)
+
+CameraController class: [camera.py](https://github.com/RethinkRobotics//baxter_interface/blob/release-0.7.0/src/baxter_interface/camera.py)
 
 ### Examples
 ### Input and Output
