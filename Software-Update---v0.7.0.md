@@ -4,7 +4,7 @@ This document provides instructions on updating the software on your Baxter Rese
 
 **Note:** These instructions are for updating from 0.6.2.  If updating _from_ version 0.6.1, you should follow the instructions at: [[Software Update - v0.6.1]].
 
-If updating _from_ version 0.6.1, you should follow the instructions at: [[Software Update - v0.6.1]].
+If updating _from_ version 0.6.0, you should follow the instructions at: [[Software Update - v0.6.0]].
 
 Prerequisites
 ------------
