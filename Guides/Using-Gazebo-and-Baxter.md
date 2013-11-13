@@ -10,5 +10,4 @@ Using git, ‘clone’ the baxter_simulator repo and read the README.md file for
 $ git clone https://github.com/RethinkRobotics/baxter_simulator.git
 ````
 
-
-
+You will need your ssh keys setup by following instructions [[here|Setting-up-github]]
