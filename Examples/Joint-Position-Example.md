@@ -37,19 +37,11 @@ If not run:
 
     $ sudo apt-get install ros-groovy-joystick-drivers
 
-
-_**For Beta 0.7 Version:**_ To run the example:
+To run the example:
 ```bash
 $ roslaunch baxter_examples joint_position_joystick.launch joystick:=<joystick_type>  
 ```
 
-Where `<joystick_type>` is 'xbox', 'logitech', or 'ps3'.  
-_(If using a ps3, make sure you run the node from the ROS ps3joy package in a separate sudo terminal.  See instructions here: [ps3joy](http://www.ros.org/wiki/ps3joy/Tutorials/PairingJoystickAndBluetoothDongle) )_
-
-_**For Beta 0.6 Version:**_ To run the example:
-```bash
-$ rosrun joint_position joystart <joystick_type>  
-```
 Where `<joystick_type>` is 'xbox', 'logitech', or 'ps3'.  
 _(If using a ps3, make sure you run the node from the ROS ps3joy package in a separate sudo terminal.  See instructions here: [ps3joy](http://www.ros.org/wiki/ps3joy/Tutorials/PairingJoystickAndBluetoothDongle) )_
 
