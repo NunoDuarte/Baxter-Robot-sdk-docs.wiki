@@ -14,15 +14,12 @@
     $ sudo apt-get install python-wstool python-rosdep
 
 ### 2.  Create a new catkin_ws.
-    $ mkdir ~/ros_ws
-    $ cd ~/ros_ws
+    $ mkdir -p ~/ros_ws/src
+    $ cd ~/ros_ws/src
 
 ### 3.  Download and Copy in the rosinstall file to this root of your catkin ws.
 
 #Need to add the instructions for getting this from the ftp server?
-
-### 4.  Create source dir
-    $ mkdir src
 
 ### 5. Run wstool to pull down the source repos into your src directory
     $ wstool init -j8 src baxter_sdk.rosinstall
