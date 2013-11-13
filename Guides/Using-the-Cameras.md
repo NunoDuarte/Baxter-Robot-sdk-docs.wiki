@@ -51,7 +51,7 @@ See the [[API Reference Page | API Reference#cameras]] for information on the RO
 
 ### Python API (`baxter_interface`)
 
-CameraController class: [camera.py](https://github.com/RethinkRobotics//baxter_interface/blob/release-0.7.0/src/baxter_interface/camera.py)
+CameraController class: [camera.py](https://github.com/RethinkRobotics/baxter_interface/blob/release-0.7.0/src/baxter_interface/camera.py)
 
 ### Examples
 ### Input and Output
