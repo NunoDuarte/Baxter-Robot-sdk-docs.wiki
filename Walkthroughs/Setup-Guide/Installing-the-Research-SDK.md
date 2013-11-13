@@ -37,7 +37,9 @@ This pulls down the development branches from all of our repositories into your 
 ### 6. Use the baxter.sh script for proper environment setup
     $ cp src/baxter/baxter.sh .
 
-### 7. Edit baxter_hostname and your_ip variables in this script file, and then run:
+### 7. Edit baxter_hostname and your_ip variables in this script file:
+
+### 8. initialize your environment
     $ ./baxter.sh
 
 #Things to check or verify
