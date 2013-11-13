@@ -87,7 +87,7 @@ estop_source: 0</code></pre>
 </td>
 <td valign="top">
   Use the <a href="Enable-Robot-Example">enable_robot</a> tool to enable the robot:<br/>
-  <code>$ rosrun tools enable_robot.py -e</code>
+  <code>$ rosrun baxter_tools enable_robot.py -e</code>
 </td>
 </tr>
 
@@ -120,7 +120,7 @@ estop_source: <b>1</b></code></pre>
 </td>
 <td valign="top">
   Reset the robot, then try again:<br/>
-  <code>$ rosrun tools enable_robot.py -r</code>
+  <code>$ rosrun baxter_tools enable_robot.py -r</code>
 </td>
 </tr>
 
@@ -137,7 +137,7 @@ estop_source: <b>1</b></code></pre>
 </td>
 <td valign="top">
   Reset the robot, then try again:<br/>
-  <code>$ rosrun tools enable_robot.py -r</code>
+  <code>$ rosrun baxter_tools enable_robot.py -r</code>
 </td>
 </tr>
 
