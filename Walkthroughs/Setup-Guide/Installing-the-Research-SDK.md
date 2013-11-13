@@ -39,7 +39,7 @@ This pulls down the development branches from all of our repositories into your 
 
 ### 7. Edit baxter_hostname and your_ip variables in this script file:
 
-### 8. initialize your environment
+### 8. Init your environment (sets your ROS environment variables)
     $ ./baxter.sh
 
 #Things to check or verify
