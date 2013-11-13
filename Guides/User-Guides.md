@@ -17,6 +17,9 @@ User Guides
 
 [[Using the Inputs and Outputs]]
 
+### Gazebo and Baxter
+[[Using Gazebo and Baxter]]
+
 ## Learning More
 [[Networking]]
 
