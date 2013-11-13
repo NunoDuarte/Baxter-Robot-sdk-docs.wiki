@@ -11,7 +11,7 @@
 
 ## Running Examples with the RSDK
 ### Initialize
-1. Initialize your environment:  
+* Initialize your environment:  
 
 For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/),  Make sure you have edited your baxter.sh script, and then run:  
     ```bash
@@ -20,7 +20,7 @@ For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/),  Mak
 
 For more details see [[Init your sdk environment|Installing-the-Research-SDK#Init-your-sdk-environment]]
 
-2. Build and Install all the example code (only need to do this once):  
+* Build and Install all the example code (only need to do this once):  
     ```bash
     $ catkin_make
     $ catkin_make install
@@ -29,7 +29,7 @@ For more details see [[Init your sdk environment|Installing-the-Research-SDK#Ini
 ### Run a program!
 Pick from any of the examples on the [[Example Programs]] page.
     
-1. To run an example, use:
+* To run an example, use:
     ```bash
     $ rosrun <example_package> <example_program> [optional arguments]
     ```
