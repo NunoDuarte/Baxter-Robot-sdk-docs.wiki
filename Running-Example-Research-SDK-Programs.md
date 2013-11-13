@@ -12,6 +12,9 @@
 ## Running Examples with the RSDK
 ### Initialize
 1. Initialize your environment:  
+
+[[Init your sdk environment|Installing-the-Research-SDK#Init-your-sdk-environment]]
+
 For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/),  Make sure you have edited ros_hostname and ros_ip in the baxter.sh script, and then run:  
     ```bash
     $ ./baxter.sh
