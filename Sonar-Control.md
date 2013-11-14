@@ -10,7 +10,7 @@ Around the head is a ring of 12 sonar sensors for detecting movements within Bax
 ## Basic Usage
 To **Turn Off** the sonar sensors:
     ```bash
-    $ rostopic pub /robot/sonar/set_sonars_enabled std_msgs/UInt16 0
+    $ rostopic pub /robot/sonar/head_sonar/set_sonars_enabled std_msgs/UInt16 0
     ```
 
 ## Sonar Behaviors
