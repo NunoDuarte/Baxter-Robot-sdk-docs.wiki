@@ -43,7 +43,7 @@ _Optional Arguments_
 ## Interfaces
 ### ROS APIs
 _See the [[API Reference|API Reference#arm-joints]] page for details._  
-* Control Joint Velocity: `/robot/limb/<limb>/command_joint_velocities`  
+* Control Joint Velocity: `/robot/limb/<limb>/joint_command`  
 
 Publications: 
  * /robot/limb/right/joint_command [baxter_core_msgs/JointCommand]
@@ -52,8 +52,7 @@ Publications:
  * /robot/limb/left/joint_command [baxter_core_msgs/JointCommand]
 
 Subscriptions: 
- * /robot/limb/right/joint_states [sensor_msgs/JointState]
- * /robot/limb/left/joint_states [sensor_msgs/JointState]
+ * /robot/joint_states [sensor_msgs/JointState]
  * /robot/state [baxter_core_msgs/AssemblyState]
 
 ### baxter_interface APIs

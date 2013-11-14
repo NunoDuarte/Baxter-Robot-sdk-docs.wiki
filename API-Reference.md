@@ -295,7 +295,7 @@ _**Warning:** RETHINK ROBOTICS DISCLAIMS COMPLIANCE BY THE PRODUCTS WITH ANSI, I
 In certain situations, collision avoidance (forces applied to the joints to avoid self collision) are undesirable.  
 
 _Torso Collision Avoidance_  
-`/robot/limb/right/CollisionAvoidance/suppress_body_avoidance` ([`std_msgs/Empty`][std_msgs-Empty]) 
+`/robot/limb/right/suppress_body_avoidance` ([`std_msgs/Empty`][std_msgs-Empty]) 
 +   To disable torso self collision avoidance, a std_msgs/Empty message must be published at a rate greater than 5 Hz.
 
 
@@ -463,14 +463,14 @@ There are four Navigators on Baxter's body: two on each side of the torso and on
 <span id="Navigator Buttons">&nbsp;</span>
 #### Navigator Input Buttons
 _Read Button States_  
-`/robot/itb/<component_id>/state` ([`baxter_core_msgs/ITB`][baxter_core_msgs-ITB])  
+`/robot/itb/<component_id>/state` ([`baxter_core_msgs/ITBState`][baxter_core_msgs-ITBState])  
 +   The states of the three push buttons are the first three values in the boolean `buttons[]` array.  A value of 'True' indicates the button is currently pushed down. The order is as follows:
     +   OK_BUTTON (`buttons[0]`):  The circular button in the middle of the Navigator.
     +   CANCEL_BUTTON (`buttons[1]`):  The button 'above' the OK_BUTTON, typically with a 'Back' arrow symbol.
     +   SHOW_BUTTON (`buttons[2]`):  The SHOW_BUTTON, or "Rethink Button", is 'below' the OK_BUTTON, and typically is labeled with the Rethink logo.
 
 _Read Wheel Index_  
-`/robot/itb/<component_id>/state` ([`baxter_core_msgs/ITB`][baxter_core_msgs-ITB])  
+`/robot/itb/<component_id>/state` ([`baxter_core_msgs/ITBState`][baxter_core_msgs-ITBState])  
 +   The `wheel` field returns an integer between [0-255].  Each physical 'click' of the wheel corresponds to a +/-1 increment.  The value will loop when it goes above or below the bounds.  
 
 <span id="Navigator Lights">&nbsp;</span>
@@ -548,8 +548,8 @@ _Read Grasp Button Pressed_
 The 'Halo' light is the red/green light at the top of Baxter's head.  The Halo is actually two separate lights - one for the red, one for the green - whose intensity levels can be independently controlled and mixed to produce a range of colors.
 
 _Control Light Brightness_  
-`/robot/sonar/set_red_level` ([`std_msgs/Float32`][std_msgs-Float32])  
-`/robot/sonar/set_green_level` ([`std_msgs/Float32`][std_msgs-Float32])  
+`/robot/sonar/lights/set_red_level` ([`std_msgs/Float32`][std_msgs-Float32])  
+`/robot/sonar/lights/set_green_level` ([`std_msgs/Float32`][std_msgs-Float32])  
 +   Set the brightness level of the red or green light using a value between 0.0 (full off) and 100.0 (full on).
 
 _Read Current Light Levels_  
@@ -587,7 +587,7 @@ To set the LEDs, pick one of the 'Mode's and OR it with any of the individual LE
 ```
 
 _Control Lights_  
-`/robot/sonar/set_lights` ([`std_msgs/UInt16`][std_msgs-UInt16])  
+`/robot/sonar/head_sonar/lights/set_lights` ([`std_msgs/UInt16`][std_msgs-UInt16])  
 +   If bit 15 is zero, LEDs are controlled locally by Sonar.
 +   Set bit 15 to enable overrides, bits 0-11 to control individual channel LEDs.
 +   To use these flags, OR the OVERRIDE_ENABLE flag with the desired x_ON flags.
