@@ -10,7 +10,7 @@ Around the head is a ring of 12 sonar sensors for detecting movements within Bax
 ## Basic Usage
 To **Turn Off** the sonar sensors:
     ```bash
-    $ rostopic pub /robot/sonar/set_sonars_enabled std_msgs/UInt16 0
+    $ rostopic pub /robot/sonar/head_sonar/set_sonars_enabled std_msgs/UInt16 0
     ```
 
 ## Sonar Behaviors
@@ -46,7 +46,7 @@ data: 4095
 Make sure your ROS_IP or ROS_HOSTNAME is exported and resolvable to the robot.  
 
 Make sure that your network connection is configured allowing you to make commands to the robot:
-https://github.com/RethinkRobotics/sdk-docs/wiki/Connecting-and-Testing-the-Development-Workstation
+[[Connecting-and-Testing-the-Development-Workstation]]
 
 In particular that your ROS_HOSTNAME is resolvable to the robot, or alternatively setting your ROS_IP to your current ip address (make sure that your ROS_HOSTNAME is **not** set when using this approach):
 

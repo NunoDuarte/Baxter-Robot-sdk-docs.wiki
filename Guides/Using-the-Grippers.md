@@ -27,12 +27,12 @@ See the [[API Reference Page | API Reference#grippers]] for information on the R
 Gripper interface class (`gripper.py`)
 
 ### Examples
-+ **`gripper_control`**  
++ **Gripper Control**  
    * [[Gripper Example]]
       + Keyboard Gripper Control -- Move Baxter's arms around with your keyboard
       + Joystick Gripper Control -- Move Baxter's arms around with a joystick
       + Arm Positions Recording and Playback -- _(Run in parallel at anytime)_ Record Baxter's arm movements live to a file and then playback the motions at anytime.
-+ _`joint_position`_
++ **Joint Position**
    * _[[Joint Position Example]]_
       - The Joint Position control examples (keyboard & joystick) also allow you to control the grippers while also controlling the arms.
 
