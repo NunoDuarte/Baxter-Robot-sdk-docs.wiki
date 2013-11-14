@@ -27,21 +27,21 @@ Limb interface class (`limb.py`)
 Joint trajectory action interface class (`joint_trajectory_action_server.py`) 
 
 ### Examples
-+ **`joint_position/`**  
++ **Joint Position**  
   * [[Joint Position Example]] (Joint Position Control)  
     The joint position examples demonstrate how to move the arms using joint angles.  There are multiple variants of the joint position example included:
      + Keyboard Arm Control -- Move Baxter's arms around with your keyboard
      + Joystick Arm Control -- Move Baxter's arms around with a joystick
      + Arm Positions Recording and Playback -- _(Run in parallel at anytime)_ Record Baxter's arm movements live to a file and then playback the motions at anytime.
-+ **`joint_velocity/`**  
++ **Joint Velocity**  
   * [[Wobbler Example]] (Joint Velocity Control)
      - Simple demo that uses velocity control to move the arms in a set pattern.
   * [[Puppet Example]] (Joint Velocity Control)
      - Reads the joint velocities of one arm and 'puppets' the other arm by controlling it at the same velocities.  
-+ **`inverse_kinematics/`**  
++ **Inverse Kinematics**  
   * [[IK Service Example]]
      - Basic use of Inverse Kinematics solver service.
-+ **`joint_trajectory/`**  
++ **Joint Trajectory**  
   * [[Simple Joint Trajectory Example]] (Joint Trajectory Control)
      - Enable the robot joint trajectory interface and send a simple joint trajectory for Baxter to follow.
   * [[Joint trajectory playback example]] (Joint Trajectory Control)
