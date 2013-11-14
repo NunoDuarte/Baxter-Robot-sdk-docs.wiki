@@ -59,9 +59,6 @@ This menu provides access to Baxter's hostname, timezone, and network configurat
   - Upon reboot, Baxter will then be accessible via the new name followed by '.local', rather than by the serial number (default hostname).  In the case shown in the screenshot, Baxter's new [[avahi]] address would be `test.local`.
 * **Timezone** - Set the robot's clock to your local timezone.
   - This will primarily affect the time listed in the log files.
-* _**Robot Instance**_ - PLEASE DO NOT CHANGE.  This value corresponds to the hardware model of your Baxter.  
-  - Changing this value can alter hardware configurations such as screen orientation.
-  - Problematic values for the Baxter Research Robot include anything starting with 'baxter'.
 * _**MAC Address**_ - Use the MAC Address to register your Baxter on your network or assign a static IP address with DHCP.
   - See the [[Networking]] page for more information on network configurations.
 
