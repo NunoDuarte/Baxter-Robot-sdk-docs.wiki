@@ -10,7 +10,7 @@ Run xdisplay_image from an RSDK terminal session using:
 
     $ rosrun baxter_examples xdisplay_image.py --file=`rospack find baxter_examples`/share/images/baxterworking.png
 
-Replace the --file=<***> argument with the path to your own image.
+Replace the --file argument with the path to your own image.
 
 To see help for the xdisplay_image program, run:
 
