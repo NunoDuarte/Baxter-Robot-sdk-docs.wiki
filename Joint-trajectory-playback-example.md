@@ -17,7 +17,11 @@ Record a joint position file using the joint_position recorder.py example, ex:
 ```bash
  $ rosrun baxter_examples joint_recorder.py -f example_file
 ```
-The recorder is now recording joint positions with corresponding timestamps for both arms. Move the arms while holding the cuffs. Press any key to exit when done recording.
+The recorder is now recording joint positions with corresponding timestamps for both arms. Move the arms while holding the cuffs. 
+
+**NOTE:** You can open and close the grippers while recording by using Baxter's cuff buttons: Oval = Close, Circle = Open
+
+Press any key to exit when done recording.
 
 Start the joint trajectory controller, ex:
 ```bash
