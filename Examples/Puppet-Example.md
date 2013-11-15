@@ -37,7 +37,7 @@ _Positional Arguments_
 
 _Optional Arguments_  
 `-h, --help `   - Show this help message and exit  
-`-a, --amplification`   - Amplification to apply to the puppeted arm  
+`-a, --amplification`   - Amplification to apply to the puppeted arm (ex: - setting to 0.5 will move the puppeted arm at 1/2X the velocity, setting to 2.0 will move the puppeted arm at 2X the velocity)
 
 
 ## Interfaces
