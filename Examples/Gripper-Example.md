@@ -66,7 +66,7 @@ If not run:
 
 To run the example:
 ```bash
-$ roslaunch baxter_examples gripper_control_joystick.launch joystick:=<joystick_type>
+$ roslaunch baxter_examples gripper_joystick.launch joystick:=<joystick_type>
 ```
 Where `<joystick_type>` is 'xbox', 'logitech', or 'ps3'.  
 _(If using a ps3, make sure you run the node from the ROS ps3joy package in a separate sudo terminal.  See instructions here: [ps3joy](http://www.ros.org/wiki/ps3joy/Tutorials/PairingJoystickAndBluetoothDongle) )_
