@@ -29,7 +29,7 @@ _See the usage on the command line by passing puppet.py the `-h`, help argument:
 
 **Usage:**
 ```bash
-joint_velocity_puppet.py [-h] [-a AMPLIFICATION] -l limb
+joint_velocity_puppet.py [-h] [-a <amplification>] -l <limb>
 ```
 
 _Positional Arguments_  
@@ -37,7 +37,7 @@ _Positional Arguments_
 
 _Optional Arguments_  
 `-h, --help `   - Show this help message and exit  
-`-a AMPLIFICATION, --amplification AMPLIFICATION`   - Amplification to apply to the puppeted arm  
+`-a, --amplification`   - Amplification to apply to the puppeted arm  
 
 
 ## Interfaces
