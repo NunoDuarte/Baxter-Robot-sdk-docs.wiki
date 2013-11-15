@@ -36,13 +36,13 @@ _See the trajectory controller's usage on the command line by passing trajectory
 
 **Usage:**
 ```bash
-joint_trajectory_action_server.py [-h] [-l LIMB]
+joint_trajectory_action_server.py [-h] [-l <limb>] [-r <rate>]
 ```
 
 _Optional Arguments_  
 `-h, --help `   - show this help message and exit  
-`-l LIMB, --limb LIMB`   - trajectory controller limb [both | left | right] (default: both)
-`-r RATE, --rate RATE`   - trajectory control rate (Hz) (default: 100.0)
+`-l, --limb `   - trajectory controller limb [both | left | right] (default: both)
+`-r, --rate `   - trajectory control rate (Hz) (default: 100.0)
 
 ***
 _See the trajectory test example's usage on the command line by passing joint_trajectory_client.py the '-h', help argument:_
