@@ -13,7 +13,7 @@
 ### 1.  Download and Install the dependencies
     $ sudo apt-get install python-wstool python-rosdep
 
-### 2.  Create a new catkin_ws.
+### 2.  Create a new catkin workspace.
     $ mkdir -p ~/ros_ws/src
     $ cd ~/ros_ws/src
 
