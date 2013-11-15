@@ -22,7 +22,6 @@
     $ wstool merge https://raw.github.com/RethinkRobotics/baxter/release-0.7.0/baxter_sdk.rosinstall
     $ wstool update
     $ cd ..
-    $ rosdep install --from-paths src --ignore-src --rosdistro groovy -y
 
 This pulls down the development branches from all of our repositories into your source directory.
 
