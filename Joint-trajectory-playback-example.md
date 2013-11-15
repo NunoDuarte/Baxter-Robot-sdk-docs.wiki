@@ -13,7 +13,7 @@ Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], e
 ```bash
     $ rosrun baxter_tools enable_robot.py -e
 ```
-Record a joint position file using the joint_position recorder.py example, ex:
+Record a joint position file using the joint_recorder.py example, ex:
 ```bash
  $ rosrun baxter_examples joint_recorder.py -f <example_file>
 ```
