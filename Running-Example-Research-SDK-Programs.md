@@ -13,6 +13,11 @@
 ### Initialize
 * Initialize your environment:  
 
+Navigate to the proper directory
+    ```bash
+    $ cd ros_ws
+    ```
+
 For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/),  Make sure you have edited your baxter.sh script, and then run:  
     ```bash
     $ ./baxter.sh <baxter_hostname>
