@@ -98,9 +98,9 @@ For the joystick examples to work, the joy_node driver must be running at the sa
 You can start recording the joint positions at any time using:
 ```bash
 $ rosrun baxter_examples joint_recorder.py -f <filename>
-
-
 ```
+**NOTE:** You can open and close the grippers while recording by using Baxter's cuff buttons:  Oval = Close, Circle = Open
+
 After you have finished recording, stop the joint_position program using \<Ctrl-C\> or hit one of the function 1 or 2 buttons on the game controller.
 
 ## Playback Recordings
