@@ -53,6 +53,7 @@ Where 'baxter_hostname' is the hostname of your robot and 'your_ip' is the ip ad
 ### 8. Init your sdk environment
     $ ./baxter.sh
 
+#REWRITE, NEED A CHECK ON ALL REPO TAGS?? SCRIPT? MANUAL?
 #Things to check or verify
 
 * Make sure you have the proper tag which is currently **v0.7.0**
