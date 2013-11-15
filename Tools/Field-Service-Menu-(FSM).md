@@ -27,7 +27,7 @@ The FSM can only be accessed by hitting a specific key combination during robot 
 2.  Plug in a USB keyboard to Baxter's USB port (on rear).
 3.  You will need to hit \<Alt+F\> on the keyboard during the boot-up to trigger the FSM:
    - Turn Baxter back on by hitting the Power button.
-   - Once you see the Rethink Logo ...  
+   - Once you see the Rethink Animation ...  
         [[/media/screenshots/SDKloading_s.png|align=left]]
    - ... on your keyboard, start repeatedly hitting the key combination `<Alt+F>`  
        _(Hit and hold the `Alt` key, press down on the `f` key, release both and repeat)_.
