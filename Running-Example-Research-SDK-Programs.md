@@ -15,7 +15,7 @@
 
 For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/),  Make sure you have edited your baxter.sh script, and then run:  
     ```bash
-    $ ./baxter.sh
+    $ ./baxter.sh <baxter_hostname>
     ```
 
 For more details see [[Init your sdk environment|Installing-the-Research-SDK#Init-your-sdk-environment]]
