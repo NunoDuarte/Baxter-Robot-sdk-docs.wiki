@@ -13,7 +13,7 @@
 ### Initialize
 * Initialize your environment:  
 
-Navigate to the proper directory
+Navigate to the proper directory:
     ```bash
     $ cd ros_ws
     ```
