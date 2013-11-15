@@ -46,10 +46,9 @@ Where `<joystick_type>` is 'xbox', 'logitech', or 'ps3'.
 _(If using a ps3, make sure you run the node from the ROS ps3joy package in a separate sudo terminal.  See instructions here: [ps3joy](http://www.ros.org/wiki/ps3joy/Tutorials/PairingJoystickAndBluetoothDongle) )_
 
 ### Joystick Button Mappings
-**NOTE: Don't forget to calibrate each gripper before using gripper open/close.**  
+**NOTE:** Don't forget to calibrate each gripper before using gripper open/close. 
 
 
-_(And no, the 'joystick left <-> robot right' mappings are not typos; they assume the user is in front of the robot when using the joystick.)_
 
 [[/media/Joystick.jpg]]
 
@@ -71,9 +70,10 @@ Left Stick Vertical    | right:  increase/decrease `<current joint 2>` (s1)
 Right Stick Horizontal   | left:  increase/decrease `<current joint 1>` (s0)
 Right Stick Vertical   | left:  increase/decrease `<current joint 2>` (s1)
 
+**NOTE:** The 'joystick left <-> robot right' mappings are not typos; they assume the user is in front of the robot when using the joystick.
 Press any keyboard key to quit.  
 
-**Note:**  The left and right bumper buttons will cycle through the joints that are controlled with the left and right stick (`<current joint 1>` and `<current joint 2>`).  The order the joints are cycled through is S0-S1-E0-E1-W0-W1-W2.
+**NOTE:**  The left and right bumper buttons will cycle through the joints that are controlled with the left and right stick (`<current joint 1>` and `<current joint 2>`).  The order the joints are cycled through is S0-S1-E0-E1-W0-W1-W2.
 
 ### Alternative Manual Start
 Alternatively, you can run the joint_position **example** and the **joy_node** (joystick driver) independently in their own shells:
