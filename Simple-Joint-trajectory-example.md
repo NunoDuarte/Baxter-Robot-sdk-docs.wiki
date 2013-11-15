@@ -41,7 +41,7 @@ joint_trajectory_action_server.py [-h] [-l <limb>] [-r <rate>]
 
 _Optional Arguments_  
 `-h, --help `   - show this help message and exit  
-`-l, --limb `   - trajectory controller limb [both | left | right] (default: both)  
+`-l, --limb `   - trajectory controller limb <both | left | right> (default: both)  
 `-r, --rate `   - trajectory control rate (Hz) (default: 100.0)
 
 ***
