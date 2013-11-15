@@ -23,7 +23,6 @@
     $ wstool update
     $ cd ..
     $ rosdep install --from-paths src --ignore-src --rosdistro groovy -y
-    $ catkin_make
 
 This pulls down the development branches from all of our repositories into your source directory.
 
