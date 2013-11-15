@@ -31,9 +31,8 @@ Help screen:
 
     enable_robot.py [ARGUMENTS]
 
-    -h, --help      This screen
+    -h, --help      show this help message and edit
     -s, --state     Print current robot state
-
     -e, --enable    Enable the robot
     -d, --disable   Disable the robot
     -r, --reset     Reset the robot
