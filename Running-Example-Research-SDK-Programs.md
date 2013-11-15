@@ -15,12 +15,12 @@
 
 Navigate to the proper directory:
     ```bash
-    $ cd ros_ws
+    $ cd ~/ros_ws
     ```
 
 For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/),  Make sure you have edited your baxter.sh script, and then run:  
     ```bash
-    $ ./baxter.sh <baxter_hostname>
+    $ ./baxter.sh
     ```
 
 For more details see [[Init your sdk environment|Installing-the-Research-SDK#Init-your-sdk-environment]]
