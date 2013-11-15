@@ -15,7 +15,7 @@ To properly communicate with Baxter two way communication must occur between the
 1. Initialize your environment:
 **For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/)**, substitute your *robot's* [[hostname|Robot Hostname]] or IP address for `<robot_hostname>`:  
     ```bash
-    $ cd ~/git/sdk-examples
+    $ cd ~/ros_ws
     $ ./init.sh <robot_hostname>
     ```
 You will see that your current shell prompt will be prefixed with:
