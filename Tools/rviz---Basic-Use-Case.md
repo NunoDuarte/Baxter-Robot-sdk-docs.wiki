@@ -18,8 +18,8 @@ This use case covers using the visualization tool **rviz** to view a 3D model of
     ```
 2. Initialize your environment:
     ```bash
-    $ cd ~/<catkin_ws>
-    $ ./baxter.sh
+    $ cd ~/ros_ws
+    $ ./baxter.sh <baxter_hostname>
     ```
 3. Run rviz:
     ```bash
