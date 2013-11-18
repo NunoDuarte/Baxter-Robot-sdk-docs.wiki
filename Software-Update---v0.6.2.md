@@ -45,7 +45,7 @@ Your organization's Point-Of-Contact (POC) will receive an email notice, grantin
 2.  Start an [[RSDK Shell]] on your development workstation.  
     Make sure you have edited the baxter.sh script file for your ROS_IP or ROS_HOSTNAME.
     ```bash
-    $ cd ~/<catkin_ws>
+    $ cd ~/ros_ws
     $ ./baxter.sh
     ```
 3. Check the Software Version  

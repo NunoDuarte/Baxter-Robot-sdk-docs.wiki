@@ -80,7 +80,7 @@ Alternatively, you can run the joint_position **example** and the **joy_node** (
 
 1. Initialize an environment and run the `joy_node`:
 ```bash
-$ cd ~/<catkin_ws>
+$ cd ~/ros_ws
 $ ./baxter.sh
 
 $ rosrun joy joy_node

@@ -1,8 +1,8 @@
 It is sometimes convenient to view camera images outside of rviz.
 
-1. cd to the <catkin_ws> directory on the development workstation
+1. cd to the ros_ws directory on the development workstation
 
-        $ cd ~/<catkin_ws>
+        $ cd ~/ros_ws
 
 2. Initialize your environment
 

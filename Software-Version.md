@@ -4,7 +4,7 @@ It is convenient to report the software version running on the robot when report
 
 1. cd to the sdk examples directory on the development workstation
     ```bash
-    $ cd ~/<catkin_ws>
+    $ cd ~/ros_ws
     ```
 2. Run baxter.sh
     ```bash
@@ -20,11 +20,11 @@ You should make sure you have a compatible version of the SDK software from the 
 
 There are two ways to check this:
 
-1. Look at version listed at the top of the `CHANGES.md` file in the ~/<catkin_ws/src/baxter directory.
+1. Look at version listed at the top of the `CHANGES.md` file in the ~/ros_ws/src/baxter directory.
 
 2. Look for the "closest" tag in your git checkout:
     ```bash
-    $ cd ~/<catkin_ws>/src
+    $ cd ~/ros_ws/src
     $ cd 'baxter' OR 'baxter_common' OR 'baxter_examples' OR 'baxter_inteface' OR 'baxter_tools'
     $ git describe
     v0.7.0-g01afa20
