@@ -12,7 +12,7 @@ README.md file for more information on how to build and run.
     $ git clone https://github.com/RethinkRobotics/baxter_simulator.git
 ````
 
-You will need your ssh keys setup by following the instructions [[here|Setting-up-github]] and have permissions to clone the repo.
+You will need your ssh keys setup by following the instructions [[here|Setting-up-github]] and have permission from Rethink Robotics to clone the repo.
 
 
 [[/media/baxter_gazebo_gas.png]]
