@@ -87,4 +87,4 @@ _Note: You can also leave the FSM via the Applications menu to go directly to no
 
 
 ## Troubleshooting
-For common issues related to core dumps or files on Baxter, check out the [[Troubleshooting page|Robot Computer - Troubleshooting]].
+For common issues related to core dumps or files on Baxter, check out the [[Troubleshooting page|Contact]].
