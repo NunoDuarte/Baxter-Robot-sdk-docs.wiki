@@ -56,7 +56,7 @@ As a rudimentary learning example, try building off the inverse_kinematics pytho
 _**Note:** This is not a complete solution, as you will also need to add code to enable the robot, as is done in other arm control examples.  Check out the main function of the 'joint_positions' `file_playback.py` example for reference._
 
 ## Troubleshooting
-For common issues using examples with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
+For common issues using examples with Baxter, check out the [[Troubleshooting|Contact]] page.
 
 
 <span id="Links">&nbsp;</span>
