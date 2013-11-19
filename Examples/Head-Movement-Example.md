@@ -34,4 +34,4 @@ _See the [[API Reference|API Reference#head-joints]] page for details._
   - `set_pan( <angle> )`
 
 ## Troubleshooting
-For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
+For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting|Contact]] page.
