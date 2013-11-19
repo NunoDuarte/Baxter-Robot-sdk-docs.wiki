@@ -11,7 +11,6 @@ Start wobbler from an RSDK terminal session using:
     $ rosrun baxter_examples joint_velocity_wobbler.py
 
 ## Documentation
-- [[Basic Use Case|wobbler - Basic Use Case]]
 
 
 ## Troubleshooting
