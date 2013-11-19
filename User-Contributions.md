@@ -1,0 +1,1 @@
+Place holder for specifying user contribution guidelines.
