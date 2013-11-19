@@ -149,4 +149,4 @@ Change to different resolutions:
 ```
 
 ## Troubleshooting
-For common issues specific to using the camera control example with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
+For common issues specific to using the camera control example with Baxter, check out the [[Troubleshooting|Contact]] page.
