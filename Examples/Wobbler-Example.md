@@ -15,4 +15,4 @@ Start wobbler from an RSDK terminal session using:
 
 
 ## Troubleshooting
-For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting page|wobbler- Troubleshooting]].
+For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting page|Contact]].
