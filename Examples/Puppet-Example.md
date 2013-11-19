@@ -59,4 +59,4 @@ Subscriptions:
 * Limb class: `limb.py`
 
 ## Troubleshooting
-For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting|Contacts]] page.
+For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting|Contact]] page.
