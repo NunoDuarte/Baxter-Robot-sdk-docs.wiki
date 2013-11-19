@@ -22,8 +22,7 @@ xdisplay_image.py [ARGUMENTS]
     -f, --file [PATH]   Path to image file to send
 
 ## Documentation
-- [[Basic Use Case|xdisplay_image - Basic Use Case]]
 
 
 ## Troubleshooting
-For common issues specific to using xdisplay_image with Baxter, check out the [[Troubleshooting page|xdisplay_image- Troubleshooting]].
+For common issues specific to using xdisplay_image with Baxter, check out the [[Troubleshooting page|Contact]].
