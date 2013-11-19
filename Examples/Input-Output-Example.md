@@ -25,4 +25,4 @@ This example will run the robot's fans (which are Analog Outputs) from 0 to 100 
 
 
 ## Troubleshooting
-For common issues specific to using Digital or Analog Inputs or Outputs with Baxter, check out the [[Troubleshooting page|Input-Output - Troubleshooting]].
+For common issues specific to using Digital or Analog Inputs or Outputs with Baxter, check out the [[Troubleshooting page|Contact]].
