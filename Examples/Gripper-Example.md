@@ -112,4 +112,4 @@ dPadDown   | left:  decrease velocity
 
 
 ## Troubleshooting
-For common issues specific to using gripper_control with Baxter, check out the [[Troubleshooting page|Examples - Troubleshooting#gripper_control]].
+For common issues specific to using gripper_control with Baxter, check out the [[Troubleshooting page|Contact#gripper_control]].
