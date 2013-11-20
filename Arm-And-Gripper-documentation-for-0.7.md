@@ -61,3 +61,21 @@ The command to suppress collision avoidance on the left arm would be:
     $: rostopic pub /robot/limb/left/suppress_collision_avoidance std_msgs/Empty -r 10
     ```
 The collision avoidance will stay suppressed as long as this is being published
+
+# Kinect Basics
+## Install openni for kinect connectivity
+    ```bash
+    $: sudo apt-get install openni-camera openni-launch
+    $: rospack profile
+    ```
+You may need to reboot the robot to correctly install the camera drivers.
+To start publishing the kinect camera, run the openni_launch file:
+    ```bash
+    $: roslaunch openni_launch openni.launch
+    ```
+You can now publish a static tf transform for the kinect connected to a frame on the robot like so:
+    ```bash
+    $: rosrun tf static_transform_publisher <x> <y> <z> <qx> <qy> <qz> <qw> <parent frame> /camera_link 50
+    ```
+If you launch rviz and add a camera linked to /camera/rgb/image_color and add a TF obect, deselecting Show Names and Show Axes, you should be able to see the output from the kinect with an icon indicating its relative position to the robot:
+![Kinect TF example](media/kinect_tf.png)
