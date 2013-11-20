@@ -77,5 +77,9 @@ You can now publish a static tf transform for the kinect connected to a frame on
     ```bash
     $: rosrun tf static_transform_publisher <x> <y> <z> <qx> <qy> <qz> <qw> <parent frame> /camera_link 50
     ```
-If you launch rviz and add a camera linked to /camera/rgb/image_color and add a TF obect, deselecting Show Names and Show Axes, you should be able to see the output from the kinect with an icon indicating its relative position to the robot:
+If you launch rviz and add a camera linked to /camera/rgb/image_color and add a TF obect, deselecting Show Names and Show Axes, you should be able to see the output from the kinect with an icon indicating its relative position to the robot
+Using the transform:
+    ```bash
+    $: rosrun tf static_transform_publisher 1 0 0 .1 0 0 0 /torso /camera_link 50
+    ```
 ![Kinect TF example](media/kinect_tf.png)
