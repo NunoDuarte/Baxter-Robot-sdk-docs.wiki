@@ -18,7 +18,7 @@
 ### Other Tools
 [[Using Gazebo and Baxter]]
 
-[[MoveIt-Tutorial]]
+[[Using MoveIt|MoveIt-Tutorial]]
 
 ### Learning More
 [[Networking]]
