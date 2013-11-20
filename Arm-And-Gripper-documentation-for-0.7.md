@@ -38,3 +38,4 @@ and to set it back to 0:
 
 # Network Configuration Information
 The BRR has a utility for verifying the network configuration on the robot by switching to TTY3 on (attach a keyboard and press Ctrl+Alt+F3).  The output should look like this:
+![tty3 display](media/tty3.png)
