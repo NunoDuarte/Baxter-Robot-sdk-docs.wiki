@@ -1,4 +1,3 @@
-
 **[[Using the Robot]]**
 
 ### Movement
@@ -16,8 +15,10 @@
 
 [[Using the Inputs and Outputs]]
 
-### Gazebo and Baxter
+### Other Tools
 [[Using Gazebo and Baxter]]
+
+[[MoveIt-Tutorial]]
 
 ### Learning More
 [[Networking]]
