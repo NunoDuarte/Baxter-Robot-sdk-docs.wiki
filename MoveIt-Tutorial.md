@@ -74,7 +74,7 @@ You can view the SRDF at any time:
 ## Tutorial
 Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], ex:
 ```bash
-    $ rosrun tools enable_robot.py -e
+    $ rosrun baxter_tools enable_robot.py -e
 ```
 Start the joint trajectory controller, ex:
 ```bash
