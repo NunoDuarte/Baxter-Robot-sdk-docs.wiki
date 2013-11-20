@@ -19,8 +19,7 @@ calibrate_arm.py [ARGUMENTS]
 -c, --calibrate [LIMB]  Calibrate the specified arm [left/right]
 
 ## Documentation
-- [[Basic Use Case|calibrate - Basic Use Case]]
 
 
 ## Troubleshooting
-For common issues specific to using calibrate with Baxter, check out the [[Troubleshooting page|calibrate- Troubleshooting]].
+For common issues specific to using calibrate with Baxter, check out the [[Troubleshooting page|Contact]].
