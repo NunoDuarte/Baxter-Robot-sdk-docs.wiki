@@ -103,7 +103,7 @@ By looking on Baxter's FTP server, you can navigate to the 'sys-logs' >> 'cores'
 [[/media/core_mgr-ftp-scrshot.png|align=center]]
 
 ## Troubleshooting
-For common issues related to core dumps or files on Baxter, check out the [[Troubleshooting page|Robot Filesystem - Troubleshooting]].
+For common issues related to core dumps or files on Baxter, check out the [[Troubleshooting page|Contact]].
 
 
 <span id="refLinks">&nbsp;</span>
