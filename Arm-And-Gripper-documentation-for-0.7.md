@@ -39,3 +39,25 @@ and to set it back to 0:
 # Network Configuration Information
 The BRR has a utility for verifying the network configuration on the robot by switching to TTY3 on (attach a keyboard and press Ctrl+Alt+F3).  The output should look like this:
 ![tty3 display](media/tty3.png)
+
+# Disable Gravity Compensation
+To disable the gravity compensation on a given arm, you need to publish an empty message at greater than 5hz to the following topic:
+    ```bash
+    /robot/limb/<limb>/suppress_gravity_compensation
+    ```
+The command to suppress gravity compensation on the left arm would be:
+    ```bash
+    $: rostopic pub /robot/limb/left/suppress_gravity_compensation std_msgs/Empty -r 10
+    ```
+The gravity compensation will stay suppressed as long as this is being published
+
+# Disable Collision Avoidance
+To disable the collision avoidance on a given arm, you need to publish an empty message at greater than 5hz to the following topic:
+    ```bash
+    /robot/limb/<limb>/suppress_collision_avoidance
+    ```
+The command to suppress collision avoidance on the left arm would be:
+    ```bash
+    $: rostopic pub /robot/limb/left/suppress_collision_avoidance std_msgs/Empty -r 10
+    ```
+The collision avoidance will stay suppressed as long as this is being published
