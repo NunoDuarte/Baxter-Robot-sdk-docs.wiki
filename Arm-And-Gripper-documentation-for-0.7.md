@@ -1,5 +1,5 @@
 ## Joint Position Movement Speed
-Baxter has a parameter that allows the user to control the movement speed of joint position commands on a given arm.  This parameter is set as a non-linear ratio from 0-1.0, with a default of 0.3.  The command for changing this ratio on a given limb is as follows:
+Baxter has a parameter that allows the user to control the movement speed of joint position commands on a given arm.  This parameter is set as a ratio from 0-1.0, with a default of 0.3.  The command for changing this ratio on a given limb is as follows:
     ```bash
     $: rostopic pub /robot/limb/<limb>/set_speed_ratio std_msgs/Float64 <speed ratio>
     ```
