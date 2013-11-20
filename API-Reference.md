@@ -2,7 +2,6 @@
 ## Overview
 This page serves as a lookup reference for all the hardware and functionality on the Baxter Research SDK robot. The main interface of the Baxter RSDK is via ROS Topics and Services, which you will find listed and described below along with other core information needed to interface with Baxter.
 
-
 ==========
 
 <table style="vertical-align:top">
@@ -69,7 +68,6 @@ This page serves as a lookup reference for all the hardware and functionality on
 
 ==========
 
-The organization of this page is by general functionality, then by component, and finally, descriptions of individual ROS Topics and Message Types corresponding to each feature or control of a component.
 
 <!-- BELOW COMMENTED SECTION IS FOR EASY LINK CREATION -->
 <!--
@@ -96,8 +94,9 @@ The organization of this page is by general functionality, then by component, an
 * [Cameras](#Cameras)
 * [LCD Screen (xdisplay)](#Screen (xdisplay\))
 -->
+#### Python Code API
+For the `baxter_interface` Python classes (built on top of the ROS API), please see the [Code API Reference](http://api.rethinkrobotics.com) page at: http://api.rethinkrobotics.com
 
-_Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.  
 ***
 
 <span id="Enable Robot">&nbsp;</span>
