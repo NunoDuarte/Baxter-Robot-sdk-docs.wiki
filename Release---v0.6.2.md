@@ -3,5 +3,6 @@
 * Warning: Link to Latest Release
 * Release info
 * Links to:
-  - Software Update page (previous release?)
+  - Software Update page
+  - Previous Release: [[Release - v0.6.1]]
 * Release Notes
