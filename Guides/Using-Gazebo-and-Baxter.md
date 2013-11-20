@@ -2,15 +2,12 @@
 
 ## Summary
 
+Basic simulation of Baxter is possible using Gazebo.
+
 ## General Info / Guide
 
-cd to your catkin workspace where the SDK resides and clone the baxter_simulator repo. Read the
-README.md file for more information on how to build and run.
+See the README.md at the [[baxter_simulator|https://github.com/RethinkRobotics/baxter_simulator]] repo for instructions on building and running the software:
 
-````
-    $ cd ~/ros_ws/src
-    $ git clone git@github.com:RethinkRobotics/baxter_simulator.git
-````
 
 You will need your ssh keys setup by following the instructions [[here|Setting-up-github]] and have permission from Rethink Robotics to clone the repo.
 
