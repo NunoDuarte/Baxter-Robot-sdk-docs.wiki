@@ -18,8 +18,7 @@ tare.py [ARGUMENTS]
 -t, --tare [LIMB]   Tare the specified limb [left/right]
 
 ## Documentation
-- [[Basic Use Case|tare- Basic Use Case]]
 
 
 ## Troubleshooting
-For common issues specific to using calibrate with Baxter, check out the [[Troubleshooting page|tare- Troubleshooting]].
+For common issues specific to using calibrate with Baxter, check out the [[Troubleshooting page|Contact]].
