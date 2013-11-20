@@ -1,8 +1,7 @@
-User Guides
 
 **[[Using the Robot]]**
 
-#### Movement
+### Movement
 [[Using the Arms]]
 
 [[Using the Head]]  
@@ -20,7 +19,7 @@ User Guides
 ### Gazebo and Baxter
 [[Using Gazebo and Baxter]]
 
-## Learning More
+### Learning More
 [[Networking]]
 
 
