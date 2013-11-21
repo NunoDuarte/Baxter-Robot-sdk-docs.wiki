@@ -2,6 +2,8 @@ Update Instructions for Baxter Research Robot: rsdk_0.7.0
 =========================================================
 This document provides instructions on updating the software on your Baxter Research Robot to 'rsdk_0.7.0'.
 
++A list of release changes can be found [[here|Release-Changes]]
+
 **Note:** These instructions are for updating from 0.6.2.  If updating _from_ version 0.6.1, you should follow the instructions at: [[Software Update - v0.6.2]].
 
 Prerequisites
@@ -59,7 +61,7 @@ Your organization's Point-Of-Contact (POC) will receive an email notice, grantin
 
 1.  Allow robot to fully boot.
 2.  Plug the USB drive into the USB port **on Baxter's torso**.
-3.  Wait ~30 seconds for the system to recognize the drive.
+3.  **Wait** ~30 seconds for the system to recognize and verify the drive.
 4.  _(On Dev Workstation)_ Find the UUID for the Update Primer (Version `0.7.0`) using the [[Software Update Tool|Software Update]]:  
   * Use the `-l` argument to the `update_robot.py` tool to list the available updates Baxter found on the USB drive.
     ```bash
