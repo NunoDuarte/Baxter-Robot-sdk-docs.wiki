@@ -14,7 +14,7 @@ Uses the keyboard or joystick to control Baxters grippers. Position, velocity, h
 ## Usage
 Start gripper control from an RSDK terminal session using:
 
-    $ rosrun gripper_control keyboard.py
+    $ rosrun baxter_examples gripper_keyboard.py
 
 **IMPORTANT: You will have to calibrate both grippers before using any of the other commands using C/c commands:**  
 
@@ -48,9 +48,10 @@ s| left: stop                    |  S| right: stop
 
 You can monitor the changes you are making using the following rostopics which you can monitor from a different shell:
 
-    rostopic echo /sdk/robot/limb/left/accessory/gripper/command_set
 
-    rostopic echo /sdk/robot/limb/right/accessory/gripper/command_set
+    rostopic echo /robot/end_effector/left_gripper/command
+
+    rostopic echo /robot/end_effector/right_gripper/command
 
 ## Joystick Control
 To use the example gripper program using a joystick game controller to control the grippers:
@@ -61,19 +62,16 @@ First ensure that joy drivers are installed.
 
 If not run:
 
-    $ sudo apt-get install ros-electric-joystick-drivers
+    $ sudo apt-get install ros-groovy-joystick-drivers
 
-_**For Beta Version:**_ To run the example:
+To run the example:
 ```bash
-$ rosrun gripper_control joystart <joystick_type>  
+$ roslaunch baxter_examples gripper_joystick.launch joystick:=<joystick_type>
 ```
 Where `<joystick_type>` is 'xbox', 'logitech', or 'ps3'.  
 _(If using a ps3, make sure you run the node from the ROS ps3joy package in a separate sudo terminal.  See instructions here: [ps3joy](http://www.ros.org/wiki/ps3joy/Tutorials/PairingJoystickAndBluetoothDongle) )_
 
-> _**For Alpha Version:**_ To run the example:
-```bash
-$ roslaunch gripper_control joystick.launch joystick:=logitech
-```
+
 >**Note:** This method uses an included ROS launch file to start both the gripper example and joy_node using the roslaunch tool. You can exit the gripper example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
 
 ### Joystick Button Mappings
@@ -114,4 +112,4 @@ dPadDown   | left:  decrease velocity
 
 
 ## Troubleshooting
-For common issues specific to using gripper_control with Baxter, check out the [[Troubleshooting page|Examples - Troubleshooting#gripper_control]].
+For common issues specific to using gripper_control with Baxter, check out the [[Troubleshooting page|Contact#gripper_control]].

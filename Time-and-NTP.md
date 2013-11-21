@@ -1,5 +1,4 @@
 # Robot Time and NTP
-> _**New in v0.6.2**_  
 
 The Network Time Protocol ([NTP](http://networktimefoundation.org/projects/ntp-project/)) is run on the robot to keep the robot's system time accurate.
 

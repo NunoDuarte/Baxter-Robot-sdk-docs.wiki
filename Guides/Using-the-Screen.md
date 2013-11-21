@@ -26,7 +26,7 @@ See the [[API Reference Page | API Reference#screen-xdisplay]] for information o
 _Use the ROS API and Packages.  Currently, there is no baxter-specific python interface for the Screen._
 
 ### Examples
-**head_control** (`xdisplay_image.py`)  
+**baxter_examples** (`xdisplay_image.py`)  
 * [[Display Image on Screen Example|Display-Image-Example]]
   
 ### Tools

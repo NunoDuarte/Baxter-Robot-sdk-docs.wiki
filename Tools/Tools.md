@@ -20,7 +20,7 @@ Below are tools useful during maintenance and operation of Baxter, and tools use
   - [[Core Dump Management|Core Dump Manager]]
 - Hardware
   - [[Tare]] - Light arm re-zeroing
-  - [[Calibration]] - Deep arm re-calibration
+  - [[Calibration]] - Full arm re-calibration
   - [[Field Service Menu (FSM)]] - Embedded hardware tests
 
 #### Robot Computer

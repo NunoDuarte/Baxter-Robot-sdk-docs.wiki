@@ -19,7 +19,7 @@ _**Note:** For control of Head Joints, see the [[Head Wobbler Example|Head Movem
 ## Keyboard Control
 Start the example joint_position program using the keyboard to control Baxter:
 ```bash
-$ rosrun joint_position keyboard.py
+$ rosrun baxter_examples joint_position_keyboard.py
 ```
 ```bash
     hit ? for help commands
@@ -35,26 +35,20 @@ First ensure that joy drivers are installed.
 
 If not run:
 
-    $ sudo apt-get install ros-electric-joystick-drivers
+    $ sudo apt-get install ros-groovy-joystick-drivers
 
-_**For Beta Version:**_ To run the example:
+To run the example:
 ```bash
-$ rosrun joint_position joystart <joystick_type>  
+$ roslaunch baxter_examples joint_position_joystick.launch joystick:=<joystick_type>  
 ```
+
 Where `<joystick_type>` is 'xbox', 'logitech', or 'ps3'.  
 _(If using a ps3, make sure you run the node from the ROS ps3joy package in a separate sudo terminal.  See instructions here: [ps3joy](http://www.ros.org/wiki/ps3joy/Tutorials/PairingJoystickAndBluetoothDongle) )_
 
-> _**For Alpha Version:**_ To run the example:
-```bash
-$ roslaunch joint_position joystick.launch joystick:=logitech
-```
-**Note:** This method uses an included ROS launch file to start both joint_position example and joy_node using the roslaunch tool. You can exit the joint_position example by hitting any keyboard key, however you will have to ctrl-c to also cleanup the joy_node.
-
 ### Joystick Button Mappings
-**NOTE: Don't forget to calibrate each gripper before using gripper open/close.**  
+**NOTE:** Don't forget to calibrate each gripper before using gripper open/close. 
 
 
-_(And no, the 'joystick left <-> robot right' mappings are not typos; they assume the user is in front of the robot when using the joystick.)_
 
 [[/media/Joystick.jpg]]
 
@@ -76,39 +70,41 @@ Left Stick Vertical    | right:  increase/decrease `<current joint 2>` (s1)
 Right Stick Horizontal   | left:  increase/decrease `<current joint 1>` (s0)
 Right Stick Vertical   | left:  increase/decrease `<current joint 2>` (s1)
 
+**NOTE:** The 'joystick left <-> robot right' mappings are not typos; they assume the user is in front of the robot when using the joystick.
 Press any keyboard key to quit.  
 
-**Note:**  The left and right bumper buttons will cycle through the joints that are controlled with the left and right stick (`<current joint 1>` and `<current joint 2>`).  The order the joints are cycled through is S0-S1-E0-E1-W0-W1-W2.
+**NOTE:**  The left and right bumper buttons will cycle through the joints that are controlled with the left and right stick (`<current joint 1>` and `<current joint 2>`).  The order the joints are cycled through is S0-S1-E0-E1-W0-W1-W2.
 
 ### Alternative Manual Start
 Alternatively, you can run the joint_position **example** and the **joy_node** (joystick driver) independently in their own shells:
 
 1. Initialize an environment and run the `joy_node`:
 ```bash
-$ cd ~/sdk-examples
-$ ./init <robot_hostname>
-$ export ROS_IP=<xxx.xxx.xxx.xxx>
+$ cd ~/ros_ws
+$ ./baxter.sh
 
 $ rosrun joy joy_node
 ```
 
 2. From *another shell*, repeat the initialization and run the example program:
 ```bash
-# repeat lines 1-3 above
-$ rosrun joint_position joystick.py logitech
+# repeat lines 1-2 above
+$ rosrun baxter_examples joint_position_joystick.py -j xbox
 ```
 
 For the joystick examples to work, the joy_node driver must be running at the same time as the example.  Using any of the other one-line launch commands to start the joystick examples is really just using a short-cut to start two programs at once.
 
 ## Recording Joint Positions
-You can start recording the joint positions at any time using:
+To start recording the joint positions at any time use:
 ```bash
-$ rosrun joint_position recorder.py <filename>
+$ rosrun baxter_examples joint_recorder.py -f <filename>
 ```
+**NOTE:** You can open and close the grippers while recording by using Baxter's cuff buttons:  Oval = Close, Circle = Open
+
 After you have finished recording, stop the joint_position program using \<Ctrl-C\> or hit one of the function 1 or 2 buttons on the game controller.
 
 ## Playback Recordings
-You can now playback the recording using:
+To playback the recording use:
 ```bash
-$ rosrun joint_position file_playback.py <filename>
+$ rosrun baxter_examples joint_position_file_playback.py -f <filename>
 ```

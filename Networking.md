@@ -73,5 +73,4 @@ Configuring Baxter to use a manually assigned IP address is not possible at this
 ## Troubleshooting
 See the [ROS Network Setup Guide](http://www.ros.org/wiki/ROS/NetworkSetup) for common ROS network issues and helpful debugging steps to check your base ROS connectivity.
 
-For common issues related to networking with the RSDK, check out the [[Troubleshooting page|Networking - Troubleshooting]].
 

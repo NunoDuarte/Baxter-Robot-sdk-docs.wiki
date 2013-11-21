@@ -5,11 +5,11 @@
 1. Make sure rviz is installed (and all dependencies)
     ```bash
     $ rospack find rviz
-    /opt/ros/electric/stacks/visualization/rviz
+    /opt/ros/groovy/stacks/visualization/rviz
     ```
     If not, install rviz:
     ```bash
-    $ sudo apt-get install ros-electric-visualization
+    $ sudo apt-get install ros-groovy-visualization
     $ rosdep install rviz
     ```
 2. Make sure you are on a system capable of running rviz.
@@ -77,7 +77,7 @@ Be sure to checkout the main rviz troubleshooting page: [[http://www.ros.org/wik
  - it would work intermittently (maybe not crash 1 out of 6 times)
  - Problem: The problem started with an error (when trying to run rviz) of:
  
-      > [ros - http://ptwo1:11311] rsdkuser@ubuntu:~/dev/sdk-examples/baxter$ [ INFO] [1357935356.117148281]: rviz revision number 1.6.7 
+      > [ros - http://ptwo1:11311] rsdkuser@ubuntu:~/dev/ros_ws$ [ INFO] [1357935356.117148281]: rviz revision number 1.6.7 
       > [ INFO] [1357935356.117316987]: ogre_tools revision number 1.6.3 
       > [ INFO] [1357935356.117330449]: compiled against OGRE version 1.7.3 (Cthugha) 
       > [ INFO] [1357935356.449287289]: Loading general config from [/home/rsdkuser/.rviz/config] 

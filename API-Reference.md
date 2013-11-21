@@ -1,7 +1,5 @@
 # ROS Topic API Reference
-## Overview
 This page serves as a lookup reference for all the hardware and functionality on the Baxter Research SDK robot. The main interface of the Baxter RSDK is via ROS Topics and Services, which you will find listed and described below along with other core information needed to interface with Baxter.
-
 
 ==========
 
@@ -69,7 +67,6 @@ This page serves as a lookup reference for all the hardware and functionality on
 
 ==========
 
-The organization of this page is by general functionality, then by component, and finally, descriptions of individual ROS Topics and Message Types corresponding to each feature or control of a component.
 
 <!-- BELOW COMMENTED SECTION IS FOR EASY LINK CREATION -->
 <!--
@@ -96,8 +93,9 @@ The organization of this page is by general functionality, then by component, an
 * [Cameras](#Cameras)
 * [LCD Screen (xdisplay)](#Screen (xdisplay\))
 -->
+#### Python Code API
+For the `baxter_interface` Python classes (built on top of the ROS API), please see the [Code API Reference](http://api.rethinkrobotics.com) page at: http://api.rethinkrobotics.com
 
-_Tip:_ Try using Ctrl+F (command+F) to find interfaces for specific components.  
 ***
 
 <span id="Enable Robot">&nbsp;</span>
@@ -130,10 +128,10 @@ Use the Core Manager services to remove old core dump files from the robot's har
 See the [[Core Dump Manager]] wiki page for complete information.
 
 _List Cores Service_  **[ _srv_ ]**  
-`/sdk/core_mgr/ls` ([`baxter_msgs/LSCores`][baxter_msgs-LSCores])  
+`/core_mgr/ls` ([`baxter_maintenance_msgs/LSCores`][baxter_maintenance_msgs-LSCores])  
 +   _Call:_  
     ```bash
-    $ rosservice call /sdk/core_mgr/ls
+    $ rosservice call /core_mgr/ls
     ```
     _Returns:_  
     ```bash
@@ -144,10 +142,10 @@ _List Cores Service_  **[ _srv_ ]**
 
 
 _Remove Cores Service_  **[ _srv_ ]**  
-`/sdk/core_mgr/rm` ([`baxter_msgs/RMCores`][baxter_msgs-RMCores])  
+`/core_mgr/rm` ([`baxter_maintenance_msgs/RMCores`][baxter_maintenance_msgs-RMCores])  
 +   _Call:_  
     ```bash
-    $ rosservice call /sdk/core_mgr/rm <core-file-name>
+    $ rosservice call /core_mgr/rm <core-file-name>
     ```
     _Returns:_
     ```bash
@@ -164,10 +162,10 @@ _Remove Cores Service_  **[ _srv_ ]**
 ###### Example:
 ```bash
     # List existing core dumps
-    $ rosservice call /sdk/core_mgr/ls
+    $ rosservice call /core_mgr/ls
     cores: ['core-filename-111', 'core-filename-222']
     # Delete specified core dump
-    $ rosservice call /sdk/core_mgr/rm 'core-filename-111'
+    $ rosservice call /core_mgr/rm 'core-filename-111'
     err: 0
     err_str: ''
 ```
@@ -211,7 +209,7 @@ _Set Joint State Publishing Rate_
 &nbsp;&nbsp;
 
 ### Arm Joint Control
-There are currently two modes for controlling the arms: Position Mode and Velocity Mode.
+There are currently three modes for controlling the arms: Position Mode, Velocity Mode, and Torque Mode.
 
 Alternatively, a joint trajectory action server has been created in support of timestamped joint position trajectories using the ROS standard [joint trajectory action](http://www.ros.org/wiki/joint_trajectory_action).
 
@@ -227,10 +225,14 @@ The first is Position Mode, in which users publish target joint angles for given
 _**Warning:** Advanced Control Mode._  
 In Velocity Control Mode, users publish velocities for given joints and the joints will move at the specified velocity.
 
+#### Torque Mode
+_**Warning:** Advanced Control Mode._  
+In Torque Control Mode, users publish torques for given joints and the joints will move at the specified torque.
+
 _Switching Modes_  
-`/robot/limb/<side>/joint_command_mode` ([`baxter_msgs/JointCommandMode`][baxter_msgs-JointCommandMode])  
-+   Publish a `JointCommandMode` message to the `joint_command_mode` topic for a given arm to set the arm into the desired control mode.
-+   Constants for each mode are defined in the `JointCommandMode` message type.
+`/robot/limb/<side>/joint_command` ([`baxter_core_msgs/JointCommand`][baxter_core_msgs-JointCommand])  
++   Mode is set implicitly by specifying the mode in the command message. Publish a `JointCommand` message to the `joint_command` topic for a given arm to set the arm into the desired control mode.
++   Constants for each mode are defined in the `JointCommand` message type.
 
 #### Joint Trajectory Action
 The Joint Trajectory Action provides an [ROS action interface](http://www.ros.org/wiki/actionlib) for tracking trajectory execution.
@@ -238,18 +240,18 @@ The Joint Trajectory Action provides an [ROS action interface](http://www.ros.or
 The joint trajectory action server provides an action interface for execution of trajectories requested by the client, known as a *Goal* request. The joint trajectory action server then executes the request trajectory communicating the *Result* response. The actionlib (action server/client interface) package differs from ROS services, simple request/response interface, in that actions allow mid-execution cancellation, they can also provide feedback during execution as to the progress of the Goal request.
 
 _Joint Trajectory Action Server_  
-`/sdk/robot/limb/<limb>/follow_joint_trajectory/cancel`
-`/sdk/robot/limb/<limb>/follow_joint_trajectory/feedback`
-`/sdk/robot/limb/<limb>/follow_joint_trajectory/goal`
-`/sdk/robot/limb/<limb>/follow_joint_trajectory/result`
-`/sdk/robot/limb/<limb>/follow_joint_trajectory/status`
+`/robot/limb/<limb>/follow_joint_trajectory/cancel`
+`/robot/limb/<limb>/follow_joint_trajectory/feedback`
+`/robot/limb/<limb>/follow_joint_trajectory/goal`
+`/robot/limb/<limb>/follow_joint_trajectory/result`
+`/robot/limb/<limb>/follow_joint_trajectory/status`
 
 ###### Usage:
 ```bash
     # Verify that the robot is enabled:
-    $ rosrun tools enable_robot.py
+    $ rosrun baxter_tools enable_robot.py
     # Start the joint trajectory action server:  
-    $ rosrun baxter_interface trajectory_controller.py
+    $ rosrun baxter_interface joint_trajectory_action_server.py
 ```
 
 Please see the [simple joint trajectory example](https://github.com/RethinkRobotics/sdk-docs/wiki/Simple-Joint-trajectory-example) or [joint trajectory playback example](https://github.com/RethinkRobotics/sdk-docs/wiki/Joint-trajectory-playback-example) for examples of creating a client of this action server and requesting a joint trajectory.
@@ -291,7 +293,7 @@ _**Warning:** RETHINK ROBOTICS DISCLAIMS COMPLIANCE BY THE PRODUCTS WITH ANSI, I
 In certain situations, collision avoidance (forces applied to the joints to avoid self collision) are undesirable.  
 
 _Torso Collision Avoidance_  
-`/robot/limb/right/CollisionAvoidance/suppress_body_avoidance` ([`std_msgs/Empty`][std_msgs-Empty]) 
+`/robot/limb/right/suppress_body_avoidance` ([`std_msgs/Empty`][std_msgs-Empty]) 
 +   To disable torso self collision avoidance, a std_msgs/Empty message must be published at a rate greater than 5 Hz.
 
 
@@ -307,7 +309,7 @@ The head state topic will give you the current `pan` angle (side-to-side) of the
 `head_nod`, `head_pan` 
 
 _Head State_  
-`/sdk/robot/head/head_state` ([`baxter_msgs/HeadState`][baxter_msgs-HeadState])  
+`/robot/head/head_state` ([`baxter_core_msgs/HeadState`][baxter_core_msgs-HeadState])  
 +   `pan` field gives you the current angle (radians) of the head.  0 is forward, `-pi/2` to Baxter's right, and `+pi/2` to Baxter's left.
 +   `isPanning` and `isNodding` are boolean fields that will switch to True while the robot is executing a command.  _Note: The `isPanning` field is initialized to True upon startup and will update thereafter._
 
@@ -318,7 +320,7 @@ _Head (Joint) State_
 
 #### Head Movement Control
 _Pan Head_  
-`/sdk/robot/head/command_head_pan` ([`baxter_msgs/HeadPanCommand`][baxter_msgs-HeadPanCommand])  
+`/robot/head/command_head_pan` ([`baxter_core_msgs/HeadPanCommand`][baxter_core_msgs-HeadPanCommand])  
 +   `target` sets the target angle.  0.0 is straight ahead.
 +   `speed` is an integer from [0-100], 100 = max speed.
 +   Setting an angle in the command_head_pan topic does not gurantee the head will get to that position.  There is a small deband around the reference angle around the order of +/- 0.12 radians.
@@ -331,9 +333,9 @@ _Nod Head_
 ###### Example:
 ```bash
     # Check head position/state:  
-    $ rostopic echo /sdk/robot/head/head_state
+    $ rostopic echo /robot/head/head_state
     # Move (pan) head side-to-side:  
-    $ rostopic pub /sdk/robot/head/command_head_pan baxter_msgs/HeadPanCommand -- 0.0 100
+    $ rostopic pub /robot/head/command_head_pan baxter_core_msgs/HeadPanCommand -- 0.0 100
     # Make head nod up-down:  
     $ rostopic pub /robot/head/command_head_nod std_msgs/Bool True
 ```
@@ -347,7 +349,7 @@ Published at 100 Hz, the endpoint state topic provides the current Cartesian Pos
 
 #### Endpoint State
 _Endpoint State_  
-`/sdk/robot/limb/<side>/endpoint/state` ([`baxter_msgs/EndpointState`][baxter_msgs-EndpointState]) 
+`/robot/limb/<side>/endpoint_state` ([`baxter_core_msgs/EndpointState`][baxter_core_msgs-EndpointState]) 
 +   The endpoint state message provides the current `position/orientation pose`, `linear/angular velocity`, and `force/torque effort` of the robot end-effector at 100 Hz. Pose is in Meters, Velocity in m/s, Effort in Nm.
 
 - - -
@@ -361,52 +363,33 @@ For more information on using the grippers, see the [[Gripper Example Program|Gr
 
 #### Gripper Configuration
 _Calibrate Gripper_  
-`/robot/limb/<side>/accessory/gripper/command_calibrate` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   Publish an Empty message to calibrate a new gripper. Gripper should open and close once.
+
+`/robot/end_effector/<side>_gripper/command` ([`baxter_core_msgs/EndEffectorCommand`][baxter_core_msgs-EndEffectorCommand])  
++   Publish an End Effector Command message to calibrate a new gripper. Gripper should open and close once.
 +   The `calibrated` field of the gripper state topic will also update to '1' after successful calibration.
-+   Once calibrated, the gripper will not calibrate again unless the command_reset message is sent, or the robot is restarted.
++   Once calibrated, the gripper will not calibrate again unless the command reset message is sent, or the robot is restarted.
 
 _Reset Gripper_  
-`/robot/limb/<side>/accessory/gripper/command_reset` ([`std_msgs/Bool`][std_msgs-Bool])  
-+   Publish a value of True to reset the gripper state.
+`/robot/end_effector/<side>_gripper/command` ([`baxter_core_msgs/EndEffectorCommand`][baxter_core_msgs-EndEffectorCommand])  
++   Publish a End Effector Command message to reset the gripper state.
 +   The `calibrated` field of the gripper state message will reset to '0'.
+
+
 
 #### Gripper State
 _Gripper State_  
-`/sdk/robot/limb/<side>/accessory/gripper/state` ([`baxter_msgs/GripperState`][baxter_msgs-GripperState])  
+`/robot/end_effector/<side>_gripper/state` ([`baxter_core_msgs/EndEffectorState`][baxter_core_msgs-EndEffectorState])  
 +   The `calibrated` field must be true (1) before you can control the gripper.  Use the command_calibrate topic to calibrate the gripper.
 +   The gripper state message will also give you the current `position`, `force`, and if the gripper is current `moving`.  Position is from [0.0-100.0] [close-open].
 
 #### Simple Gripper Control
 _Simple Gripper Close_  
-`/robot/limb/<side>/accessory/gripper/command_grip` ([`std_msgs/Float32`][std_msgs-Float32])  
-+   Publish a target percent to close to that position.  Position is from [0.0-100.0] [close-open].
-+   You must publish on command_release to open the gripper before you can publish a new close position using this topic.
+`/robot/end_effector/<side>_gripper/state` ([`baxter_core_msgs/EndEffectorState`][baxter_core_msgs-EndEffectorState])  
++   Publish a End Effector Command message to grip.
 
 _Simple Gripper Open_  
-`/robot/limb/<side>/accessory/gripper/command_release` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   Publish an Empty message on this topic to open to full 100.0 position.
-
-_Stop Gripper_  
-`/robot/limb/<side>/accessory/gripper/command_stop` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   Publish on this message to halt the gripper (for instance, mid close).  This command sets the gripper velocity to 0%.
-
-#### Direct Gripper Control
-Use this command to control the gripper using velocity or force, or when you want finer control over position.  
-_Direct Gripper Control_  
-`/sdk/robot/limb/<side>/accessory/gripper/command_set` ([`baxter_msgs/GripperCommand`][baxter_msgs-GripperCommand])  
-+   Set a desired gripper position or desired velocity in the GripperCommand message on this topic to command the gripper.
-
-
-_Additional Gripper State_  
-+   `/sdk/robot/limb/<side>/accessory/gripper/identity` ([`baxter_msgs/GripperIdentity`][baxter_msgs-GripperIdentity])  
-+   `/sdk/robot/limb/<side>/accessory/gripper/properties` ([`baxter_msgs/GripperProperties`][baxter_msgs-GripperProperties])  
-
-_Additional Gripper Control_  
-+   `/robot/limb/<side>/accessory/gripper/command_prepare_to_grip` ([`std_msgs/Empty`][std_msgs-Empty])  
-+   `/robot/limb/<side>/accessory/gripper/command_goto` ([`std_msgs/Float32`][std_msgs-Float32])  
-+   `/robot/limb/<side>/accessory/gripper/set_reverse` ([`std_msgs/Bool`][std_msgs-Bool])  
-+   `/robot/limb/<side>/accessory/gripper/set_enabled` ([`std_msgs/Bool`][std_msgs-Bool])  
+`/robot/end_effector/<side>_gripper/state` ([`baxter_core_msgs/EndEffectorState`][baxter_core_msgs-EndEffectorState])  
++   Publish a End Effector Command message to release.
 
 - - -
 - - -
@@ -478,14 +461,14 @@ There are four Navigators on Baxter's body: two on each side of the torso and on
 <span id="Navigator Buttons">&nbsp;</span>
 #### Navigator Input Buttons
 _Read Button States_  
-`/sdk/robot/itb/<component_id>/state` ([`baxter_msgs/ITB`][baxter_msgs-ITB])  
+`/robot/itb/<component_id>/state` ([`baxter_core_msgs/ITBState`][baxter_core_msgs-ITBState])  
 +   The states of the three push buttons are the first three values in the boolean `buttons[]` array.  A value of 'True' indicates the button is currently pushed down. The order is as follows:
     +   OK_BUTTON (`buttons[0]`):  The circular button in the middle of the Navigator.
     +   CANCEL_BUTTON (`buttons[1]`):  The button 'above' the OK_BUTTON, typically with a 'Back' arrow symbol.
     +   SHOW_BUTTON (`buttons[2]`):  The SHOW_BUTTON, or "Rethink Button", is 'below' the OK_BUTTON, and typically is labeled with the Rethink logo.
 
 _Read Wheel Index_  
-`/sdk/robot/itb/<component_id>/state` ([`baxter_msgs/ITB`][baxter_msgs-ITB])  
+`/robot/itb/<component_id>/state` ([`baxter_core_msgs/ITBState`][baxter_core_msgs-ITBState])  
 +   The `wheel` field returns an integer between [0-255].  Each physical 'click' of the wheel corresponds to a +/-1 increment.  The value will loop when it goes above or below the bounds.  
 
 <span id="Navigator Lights">&nbsp;</span>
@@ -497,14 +480,14 @@ Inner Lights: `left_itb_light_inner`, `right_itb_light_inner`, `torso_left_itb_l
 Outer Lights: `left_itb_light_outer`, `right_itb_light_outer`, `torso_left_itb_light_outer`, `torso_right_itb_light_outer`  
 
 _Turn LEDs On/Off_  
-`/sdk/robot/digital_io/command` ([`baxter_msgs/DigitalOutputCommand`][baxter_msgs-DigitalOutputCommand])  
+`/robot/digital_io/command` ([`baxter_core_msgs/DigitalOutputCommand`][baxter_core_msgs-DigitalOutputCommand])  
 +   name: `<navigator_component_id>_light_inner`, `<navigator_component_id>_light_outer`  
 +   value: {True, False}  
     
 +   Publish a DigitalOutputCommand message with the component id of the light as the `name` and a `value` of `True` or `False` to turn the LEDs On or Off, respectively.
 
 _Check State of LEDs_  
-`/sdk/robot/digital_io/<light_component_id>/state` ([`baxter_msgs/DigitalIOState`][baxter_msgs-DigitalIOState])  
+`/robot/digital_io/<light_component_id>/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 +   The `state` field will give you the current setting of the LED, ON(1) or OFF(0).
 
 
@@ -516,7 +499,7 @@ There are two shoulder buttons on the back of the torso, one on each side.  The 
 `left_shoulder_button`, `right_shoulder_button`
 
 _Read Button Pressed_  
-`/sdk/robot/digital_io/<side>_shoulder_button/state` ([`baxter_msgs/DigitalIOState`][baxter_msgs-DigitalIOState])  
+`/robot/digital_io/<side>_shoulder_button/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 +   The integer field `state` will read PRESSED (1) when the button is pressed down, and UNPRESSED (0) otherwise.
 
 
@@ -529,7 +512,7 @@ There are two buttons and one touch sensor in the cuff of each hand.  The state 
 `left_lower_cuff`, `right_lower_cuff`  
 
 _Read Cuff Squeezed_  
-`/sdk/robot/digital_io/<side>_lower_cuff/state` ([`baxter_msgs/DigitalIOState`][baxter_msgs-DigitalIOState])  
+`/robot/digital_io/<side>_lower_cuff/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 +   Integer `state` will read PRESSED (1) when the cuff sensor is squeezed, and UNPRESSED (0) otherwise.
 
 #### Cuff OK Button
@@ -538,7 +521,7 @@ This is the circular button on the cuff.
 `left_lower_button`, `right_lower_button`
 
 _Read OK Button Pressed_  
-`/sdk/robot/digital_io/<side>_lower_button/state` ([`baxter_msgs/DigitalIOState`][baxter_msgs-DigitalIOState])  
+`/robot/digital_io/<side>_lower_button/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 +   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
 
 #### Cuff Grasp Button
@@ -547,7 +530,7 @@ This is the long, thin button on the cuff.
 `left_upper_button`, `right_upper_button`
 
 _Read Grasp Button Pressed_  
-`/sdk/robot/digital_io/<side>_upper_button/state` ([`baxter_msgs/DigitalIOState`][baxter_msgs-DigitalIOState])  
+`/robot/digital_io/<side>_upper_button/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 +   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
 
 
@@ -563,8 +546,8 @@ _Read Grasp Button Pressed_
 The 'Halo' light is the red/green light at the top of Baxter's head.  The Halo is actually two separate lights - one for the red, one for the green - whose intensity levels can be independently controlled and mixed to produce a range of colors.
 
 _Control Light Brightness_  
-`/robot/sonar/set_red_level` ([`std_msgs/Float32`][std_msgs-Float32])  
-`/robot/sonar/set_green_level` ([`std_msgs/Float32`][std_msgs-Float32])  
+`/robot/sonar/lights/set_red_level` ([`std_msgs/Float32`][std_msgs-Float32])  
+`/robot/sonar/lights/set_green_level` ([`std_msgs/Float32`][std_msgs-Float32])  
 +   Set the brightness level of the red or green light using a value between 0.0 (full off) and 100.0 (full on).
 
 _Read Current Light Levels_  
@@ -602,7 +585,7 @@ To set the LEDs, pick one of the 'Mode's and OR it with any of the individual LE
 ```
 
 _Control Lights_  
-`/robot/sonar/set_lights` ([`std_msgs/UInt16`][std_msgs-UInt16])  
+`/robot/sonar/head_sonar/lights/set_lights` ([`std_msgs/UInt16`][std_msgs-UInt16])  
 +   If bit 15 is zero, LEDs are controlled locally by Sonar.
 +   Set bit 15 to enable overrides, bits 0-11 to control individual channel LEDs.
 +   To use these flags, OR the OVERRIDE_ENABLE flag with the desired x_ON flags.
@@ -622,12 +605,12 @@ _(See: [Navigator Lights](#Navigator Lights))_
 ## Digital IO
 ---
 _Read Digital Input State_  
-`/sdk/robot/digital_io/<component_id>/state` ([`baxter_msgs/DigitalIOState`][baxter_msgs-DigitalIOState])  
+`/robot/digital_io/<component_id>/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 +   `state`: field will be 0 (for True, Pressed, On) or 1 (for False, Released, Off).  If the component is an output, then the `state` field will be the current setting of the output.
 +   `isInputOnly`: field tells you if the component is an input (sensor) only, and cannot output (not a light, actuator, nor indicator).
 
 _Control Digital Output_  
-`/sdk/robot/digital_io/command` ([`baxter_msgs/DigitalOutputCommand`][baxter_msgs-DigitalOutputCommand])  
+`/robot/digital_io/command` ([`baxter_core_msgs/DigitalOutputCommand`][baxter_core_msgs-DigitalOutputCommand])  
 +   name: `<component_id>`
 +   value: {True, False}
     
@@ -657,14 +640,14 @@ Baxter is equipped with a pneumatic valve system that can be controlled independ
 _Blow_  
 **Component IDs:**
 `left_blow`, `right_blow`  
-`/sdk/robot/digital_io/<side>_blow/state` ([`baxter_msgs/DigitalIOState`][baxter_msgs-DigitalIOState])  
+`/robot/digital_io/<side>_blow/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 +   Use to switch on/off the suck *valve* -- (does not activate suction).
 +   Use this setting to grip objects in most cases.
 
 _Suck_  
 **Component IDs:**
 `left_suck`, `right_suck`  
-`/sdk/robot/digital_io/<side>_suck/state` ([`baxter_msgs/DigitalIOState`][baxter_msgs-DigitalIOState])  
+`/robot/digital_io/<side>_suck/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 +   Use to switch off the blow *valve* -- (does not activate suction).
 +   Use this setting to release objects in most cases.
 
@@ -672,14 +655,14 @@ _Suck_
 _Turn On/Off Pneumatic Pressure/Airflow_  
 **Component IDs:**
 `left_pneumatic`, `right_pneumatic`  
-`/sdk/robot/digital_io/<side>_pneumatic/state` ([`baxter_msgs/DigitalIOState`][baxter_msgs-DigitalIOState])  
+`/robot/digital_io/<side>_pneumatic/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 +   This is how to use the pneumatic message.
 +   (it seems to turn on the suction)
 
 ### Camera Power
 **Component IDs:**
 `left_hand_camera_power`, `right_hand_camera_power`, `torso_camera_power`  
-`/sdk/robot/digital_io/<location>_camera_power/state` ([`baxter_msgs/DigitalIOState`][baxter_msgs-DigitalIOState])  
+`/robot/digital_io/<location>_camera_power/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 
 - - -
 - - -
@@ -688,11 +671,11 @@ _Turn On/Off Pneumatic Pressure/Airflow_
 ---
 
 _(Analog) Input State_  
-`/sdk/robot/analog_io/<component_id>/state` ([`baxter_msgs/AnalogIOState`][baxter_msgs-AnalogIOState])  
+`/robot/analog_io/<component_id>/state` ([`baxter_core_msgs/AnalogIOState`][baxter_core_msgs-AnalogIOState])  
 + `value`: is an integer often either rounded up from the hundreds decimal place or going from [0-100]  
 
 _(Analog) Output Control_  
-`/sdk/robot/analog_io/command` ([`baxter_msgs/AnalogOutputCommand`][baxter_msgs-AnalogOutputCommand])  
+`/robot/analog_io/command` ([`baxter_core_msgs/AnalogOutputCommand`][baxter_core_msgs-AnalogOutputCommand])  
 +   name: `<component_id>`
 +   value: [0-65535] - (uint16)
     
@@ -713,14 +696,14 @@ Vacuum Sensor: `left_vacuum_sensor_analog`, `right_vacuum_sensor_analog`
 **Component IDs:**
 `torso_fan`  
 _Control Fan Speed_  
-`/sdk/robot/analog_io/command` ([`baxter_msgs/AnalogOutputCommand`][baxter_msgs-AnalogOutputCommand])  
+`/robot/analog_io/command` ([`baxter_core_msgs/AnalogOutputCommand`][baxter_core_msgs-AnalogOutputCommand])  
 +   value: [0-100] power to the fan:
    - (0 = Auto, 1 = Off, 100 = Full-on)
    - Auto: Automatic control by hardware, based on torso board heatsink.
 &nbsp;&nbsp;  
 
 _Fan State_  
-`/sdk/robot/analog_io/torso_fan/state` ([`baxter_msgs/AnalogIOState`][baxter_msgs-AnalogIOState])  
+`/robot/analog_io/torso_fan/state` ([`baxter_core_msgs/AnalogIOState`][baxter_core_msgs-AnalogIOState])  
 + `value`: Current fan setting [0.0-100.0]
 &nbsp;&nbsp;
 
@@ -732,7 +715,7 @@ Values are shifted by 3 decimal points (essentially in mm).
 _Standard Integer Value_  
 `/robot/analog_io/<side>_hand_range/value_uint32` ([`std_msgs/UInt32`][std_msgs-UInt32])  
 _Analog Stamped State_  
-`/sdk/robot/analog_io/<side>_hand_range/state` ([`baxter_msgs/AnalogIOState`][baxter_msgs-AnalogIOState])  
+`/robot/analog_io/<side>_hand_range/state` ([`baxter_core_msgs/AnalogIOState`][baxter_core_msgs-AnalogIOState])  
 
 #### Vacuum Sensor
 **Component IDs:**
@@ -740,7 +723,7 @@ _Analog Stamped State_
 _Standard Integer Value_  
 `/robot/analog_io/<side>_vacuum_sensor_analog/value_uint32` ([`std_msgs/UInt32`][std_msgs-UInt32])  
 _Analog Stamped State_  
-`/sdk/robot/analog_io/<side>_vacuum_sensor_analog/state` ([`baxter_msgs/AnalogIOState`][baxter_msgs-AnalogIOState])  
+`/robot/analog_io/<side>_vacuum_sensor_analog/state` ([`baxter_core_msgs/AnalogIOState`][baxter_core_msgs-AnalogIOState])  
 &nbsp;&nbsp;
 
 
@@ -767,7 +750,7 @@ _Standardized Camera Intrinsics_
 
 #### Camera Control Services
 _List Cameras Service_  **[ _srv_ ]**  
-`/cameras/list` ([`baxter_msgs/ListCameras`][baxter_msgs-ListCameras])  
+`/cameras/list` ([`baxter_core_msgs/ListCameras`][baxter_core_msgs-ListCameras])  
 +   _Call:_  
     ```bash
     $ rosservice call /cameras/list
@@ -779,7 +762,7 @@ _List Cameras Service_  **[ _srv_ ]**
 +   Returns list of camera names.
 
 _Close Camera_  **[ _srv_ ]**  
-`/cameras/close` ([`baxter_msgs/CloseCamera`][baxter_msgs-CloseCamera])  
+`/cameras/close` ([`baxter_core_msgs/CloseCamera`][baxter_core_msgs-CloseCamera])  
 +   _Call:_  
     ```bash
     $ rosservice call /cameras/close <camera_name>
@@ -795,7 +778,7 @@ _Close Camera_  **[ _srv_ ]**
 +   From the command line, the camera name string can be given as an argument with or without quotes.
 
 _Open Camera_  **[ _srv_ ]**  
-`/cameras/open` ([`baxter_msgs/OpenCamera`][baxter_msgs-OpenCamera])  
+`/cameras/open` ([`baxter_core_msgs/OpenCamera`][baxter_core_msgs-OpenCamera])  
 +   _Call:_  
     ```bash
     $ rosservice call /cameras/open '{name: <camera_name>, settings: {<optional settings>}}''
@@ -842,7 +825,7 @@ _Open Camera_  **[ _srv_ ]**
 Images can be displayed on Baxter's LCD screen by publishing the image data as a ROS `sensor_msgs/Image`.  
 
 _Display Image_  
-`/sdk/xdisplay` ([`sensor_msgs/Image`][sensor_msgs-Image])  
+`/robot/xdisplay` ([`sensor_msgs/Image`][sensor_msgs-Image])  
 +   Publish image data as a [ROS Image message](http://ros.org/wiki/sensor_msgs) to update the display.
 +   The screen resolution is 1024 x 600.  Images smaller than this will appear in the top-left corner.  
 +   There are dedicated ROS packages for working with and sending ROS Image messages, including [image_transport](http://ros.org/wiki/image_transport) and [image_pipeline](http://ros.org/wiki/image_pipeline).  
@@ -857,37 +840,31 @@ For more information on displaying images to Baxter's LCD screen, see the [[Disp
 ***
 
 <span id="Links">&nbsp;</span>
-[baxter_msgs-AnalogIOState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AnalogIOState.msg>
-[baxter_msgs-AnalogIOStates]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AnalogIOStates.msg>
-[baxter_msgs-AnalogOutputCommand]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AnalogOutputCommand.msg>
-[baxter_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AssemblyState.msg>
-[baxter_msgs-CalibrateArmEnable]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/CalibrateArmEnable.msg>
-[baxter_msgs-DigitalIOState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/DigitalIOState.msg>
-[baxter_msgs-DigitalIOStates]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/DigitalIOStates.msg>
-[baxter_msgs-DigitalOutputCommand]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/DigitalOutputCommand.msg>
-[baxter_msgs-GripperCommand]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/GripperCommand.msg>
-[baxter_msgs-GripperIdentity]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/GripperIdentity.msg>
-[baxter_msgs-GripperProperties]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/GripperProperties.msg>
-[baxter_msgs-GripperState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/GripperState.msg>
-[baxter_msgs-HeadPanCommand]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/HeadPanCommand.msg>
-[baxter_msgs-HeadState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/HeadState.msg>
-[baxter_msgs-ITB]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/ITB.msg>
-[baxter_msgs-ITBStates]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/ITBStates.msg>
-[baxter_msgs-JointCommandMode0]: </RethinkRobotics/sdk-docs/wiki/api/doc/baxter_msgs/html/classbaxter__msgs_1_1JointCommandMode.html>
-[baxter_msgs-JointCommandMode1]: </RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointCommandMode.msg>
-[baxter_msgs-JointCommandMode]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointCommandMode.msg>
-[baxter_msgs-JointPositions]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointPositions.msg>
-[baxter_msgs-JointTorques]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointTorques.msg>
-[baxter_msgs-JointVelocities]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/JointVelocities.msg>
-[baxter_msgs-LSCores]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_msgs/srv/LSCores.srv>
-[baxter_msgs-RMCores]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_msgs/srv/RMCores.srv>
-[baxter_msgs-RobustControllerStatus]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/RobustControllerStatus.msg>
-[baxter_msgs-TareData]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/TareData.msg>
-[baxter_msgs-TareEnable]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/TareEnable.msg>
-[baxter_msgs-EndpointState]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_msgs/msg/EndpointState.msg>
-[baxter_msgs-ListCameras]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/srv/ListCameras.srv>
-[baxter_msgs-CloseCamera]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/srv/CloseCamera.srv>
-[baxter_msgs-OpenCamera]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/srv/OpenCamera.srv>
+[baxter_core_msgs-AnalogIOState]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/AnalogIOState.msg>
+[baxter_core_msgs-AnalogIOStates]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/AnalogIOStates.msg>
+[baxter_core_msgs-AnalogOutputCommand]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/AnalogOutputCommand.msg>
+[baxter_core_msgs-AssemblyState]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/AssemblyState.msg>
+[baxter_maintenance_msgs-CalibrateArmEnable]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_maintenance_msgs/msg/CalibrateArmEnable.msg>
+[baxter_core_msgs-DigitalIOState]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/DigitalIOState.msg>
+[baxter_core_msgs-DigitalIOStates]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/DigitalIOStates.msg>
+[baxter_core_msgs-DigitalOutputCommand]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/DigitalOutputCommand.msg>
+[baxter_core_msgs-EndEffectorCommand]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/EndEffectorCommand.msg>
+[baxter_core_msgs-EndEffectorProperties]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/EndEffectorProperties.msg>
+[baxter_core_msgs-EndEffectorState]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/EndEffectorState.msg>
+[baxter_core_msgs-HeadPanCommand]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/HeadPanCommand.msg>
+[baxter_core_msgs-HeadState]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/HeadState.msg>
+[baxter_core_msgs-ITB]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/ITB.msg>
+[baxter_core_msgs-ITBStates]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/ITBStates.msg>
+[baxter_core_msgs-JointCommand]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/JointCommand.msg>
+[baxter_maintenance_msgs-LSCores]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_maintenance_msgs/srv/LSCores.srv>
+[baxter_maintenance_msgs-RMCores]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_maintenance_msgs/srv/RMCores.srv>
+[baxter_core_msgs-RobustControllerStatus]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/RobustControllerStatus.msg>
+[baxter_maintenance_msgs-TareData]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_maintenance_msgs/msg/TareData.msg>
+[baxter_maintenance_msgs-TareEnable]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_maintenance_msgs/msg/TareEnable.msg>
+[baxter_core_msgs-EndpointState]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/EndpointState.msg>
+[baxter_core_msgs-ListCameras]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/srv/ListCameras.srv>
+[baxter_core_msgs-CloseCamera]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/srv/CloseCamera.srv>
+[baxter_core_msgs-OpenCamera]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/srv/OpenCamera.srv>
 
 [sensor_msgs-JointState]: http://www.ros.org/doc/api/sensor_msgs/html/msg/JointState.html
 [sensor_msgs-Imu]: http://www.ros.org/doc/api/sensor_msgs/html/msg/Imu.html

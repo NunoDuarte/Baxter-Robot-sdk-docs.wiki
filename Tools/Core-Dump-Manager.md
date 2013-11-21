@@ -15,12 +15,12 @@ During normal operation, there should be no need to worry about these files.  Ho
 ## Quickstart
 List existing core dumps:
 ```bash
-$ rosservice call /sdk/core_mgr/ls 
+$ rosservice call /core_mgr/ls 
 cores: ['core-filename-111', 'core-filename-222']
 ```
 Delete specified core dump:
 ```bash
-$ rosservice call /sdk/core_mgr/rm 'core-filename-111'
+$ rosservice call /core_mgr/rm 'core-filename-111'
 err: 0
 err_str: ''
 ```
@@ -40,11 +40,11 @@ _**Tip:** You can also easily identify core dumps using the [[Baxter FTP Server|
 ### List Cores Service
 Call this service to return a list of core dump files currently on Baxter.  There are no arguments and the file names are returned as an array of strings.
 
-* **ROS Service Name:**  `/sdk/core_mgr/ls`  
-* **ROS Service Type:**  [`baxter_msgs/LSCores`][baxter_msgs-LSCores]  
+* **ROS Service Name:**  `/core_mgr/ls`  
+* **ROS Service Type:**  [`baxter_maintenance_msgs/LSCores`][baxter_maintenance_msgs-LSCores]  
     
     ```bash
-    $ rosservice call /sdk/core_mgr/ls 
+    $ rosservice call /core_mgr/ls 
     ```
     _Returns:_
     ```bash
@@ -56,11 +56,11 @@ The List Cores service will return an empty array if there are no core dumps cur
 ### Remove Cores Service
 Call this service with the name of the core dump file you wish to remove and it will delete the file off Baxter's harddrive.  From the command line, the file name string can be given as an argument with or without quotes.
 
-* **ROS Service Name:**  `/sdk/core_mgr/rm`  
-* **ROS Service Type:**  [`baxter_msgs/RMCores`][baxter_msgs-RMCores]  
+* **ROS Service Name:**  `/core_mgr/rm`  
+* **ROS Service Type:**  [`baxter_maintenance_msgs/RMCores`][baxter_maintenance_msgs-RMCores]  
     
     ```bash
-    $ rosservice call /sdk/core_mgr/rm <core-file-name>
+    $ rosservice call /core_mgr/rm <core-file-name>
     ```
     _Returns:_
     ```bash
@@ -78,20 +78,20 @@ Upon a successful delete, the **Remove Cores** service will return with 0 in the
 ### Examples
 List and remove a single core dump:
 ```bash
-$ rosservice call /sdk/core_mgr/ls 
+$ rosservice call /core_mgr/ls 
 cores: ['core-cameras_publisher-5699-1366048394', 'core-cameras_publisher-445-1366045831']
-$ rosservice call /sdk/core_mgr/rm core-cameras_publisher-5699-1366048394
+$ rosservice call /core_mgr/rm core-cameras_publisher-5699-1366048394
 err: 0
 err_str: ''
-$ rosservice call /sdk/core_mgr/ls
+$ rosservice call /core_mgr/ls
 cores: ['core-cameras_publisher-445-1366045831']
 ```
 
 Attempt to remove a non-existant core dump and fail:
 ```bash
-$ rosservice call /sdk/core_mgr/ls
+$ rosservice call /core_mgr/ls
 cores: ['core-cameras_publisher-445-1366045831']
-$ rosservice call /sdk/core_mgr/rm core-cameras_publisher-5699-1366048394
+$ rosservice call /core_mgr/rm core-cameras_publisher-5699-1366048394
 err: 2
 err_str: [Errno 2] No such file or directory: '/var/log/cores/core-cameras_publisher-5699-1366048394'
 ```
@@ -103,9 +103,9 @@ By looking on Baxter's FTP server, you can navigate to the 'sys-logs' >> 'cores'
 [[/media/core_mgr-ftp-scrshot.png|align=center]]
 
 ## Troubleshooting
-For common issues related to core dumps or files on Baxter, check out the [[Troubleshooting page|Robot Filesystem - Troubleshooting]].
+For common issues related to core dumps or files on Baxter, check out the [[Troubleshooting page|Contact]].
 
 
 <span id="refLinks">&nbsp;</span>
-[baxter_msgs-LSCores]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_msgs/srv/LSCores.srv>
-[baxter_msgs-RMCores]: <http://github.com/RethinkRobotics/sdk-examples/blob/development/baxter/baxter_msgs/srv/RMCores.srv>
+[baxter_maintenance_msgs-LSCores]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_maintenance_msgs/srv/LSCores.srv>
+[baxter_maintenance_msgs-RMCores]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_maintenance_msgs/srv/RMCores.srv>

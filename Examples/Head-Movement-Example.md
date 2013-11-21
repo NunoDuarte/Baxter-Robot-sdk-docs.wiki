@@ -9,9 +9,9 @@ The Head "Wobbler" Example randomly moves the head to demonstrate using the head
 * [[Troubleshooting|Head Movement Example#troubleshooting]]
 
 ## Quickstart
-From an [[RSDK shell]], run the **wobbler.py** demo from the head_control package:  
+From an [[RSDK shell]], run the **head_wobbler.py** demo from the baxter_examples package:  
     ```bash
-    $ rosrun head_control wobbler.py  
+    $ rosrun baxter_examples head_wobbler.py  
     ```
 Baxter's head will nod and begin panning left and right to random angles.
 
@@ -25,8 +25,8 @@ For more information on Baxter's head, see [[Using the Head]].
 ## Interfaces
 ### ROS APIs
 _See the [[API Reference|API Reference#head-joints]] page for details._  
-* Nod Head: `/sdk/robot/head/command_head_nod`  
-* Pan Head: `/sdk/robot/head/command_head_pan`  
+* Nod Head: `/robot/head/command_head_nod`  
+* Pan Head: `/robot/head/command_head_pan`  
 
 ### baxter_interface APIs
 * Head class: `head.py`
@@ -34,4 +34,4 @@ _See the [[API Reference|API Reference#head-joints]] page for details._
   - `set_pan( <angle> )`
 
 ## Troubleshooting
-For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
+For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting|Contact]] page.

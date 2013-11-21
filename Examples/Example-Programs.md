@@ -3,13 +3,15 @@ The following Baxter Example programs can be run from the development workstatio
 [[Enable Robot Example]]  _(Start Here)_ -  Fundamental tool for Enabling Baxter before use and checking state.
 
 #### Movement
-[[Joint Position Example]] - Joystick and Keyboard joint position control of Baxter's arms.
+[Joint Position Examples](Joint Position Example) - Joystick, keyboard and file record/playback examples using joint position control of Baxter's arms.
 
-[[Wobbler Example]] (Velocity Control) - Simple demo that moves the arm with sinusoidal joint velocities.
+[Joint Torque Springs Examples](Joint Springs Example) - Joint torque control example applying virtual spring torques.
 
-[[Puppet Example]] - (Velocity Control) - Simple demo which mirrors moves of one arm on the other in 0 G.
+[Joint Velocity Wobbler Example](Wobbler Example) - Simple demo that moves the arm with sinusoidal joint velocities.
 
-[[IK Service Example]] - Basic use of Inverse Kinematics solver service.
+[Joint Velocity Puppet Example](Puppet Example) - Simple demo which mirrors moves of one arm on the other in Zero-G.
+
+[Inverse Kinematics Service Example](IK Service Example) - Basic use of Inverse Kinematics solver service.
 
 [[Simple Joint Trajectory Example]] - Simple demo using the joint trajectory interface.
 
@@ -27,5 +29,4 @@ The following Baxter Example programs can be run from the development workstatio
 [[Screen Display|Display Image Example]] - Example tool for displaying image files (png, jpeg) on the Head Screen.
 
 [[I/O Example|Input Output Example]] - Flash the lights on the digital outputs.
-
 

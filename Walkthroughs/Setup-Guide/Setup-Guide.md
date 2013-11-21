@@ -2,17 +2,17 @@ Follow these steps to unpack your Baxter Research Robot, setup your Development 
 
 1. Setup Development Workstation  
     _[[System requirements]]_  
-  * [[Setting up your development workstation|Development Workstation Setup Instructions]]
+  * [[Installing Ubuntu and ROS|Development Workstation Setup Instructions]]
   * [[Setting up Github]]
   * [[Installing the Research SDK]]  
     
 2. Setup Baxter
-  * [[Installing the Baxter Research Robot and its accessories|Baxter Research Robot Hardware Installation Guide]]  
+  * [[Installing the Baxter Research Robot Hardware|Baxter Research Robot Hardware Installation Guide]]  
     
 3. Connect to your Baxter
-  * [[Connecting and testing the Development Workstation]]  
+  * [[Connecting the Development Workstation to Baxter|Connecting and testing the Development Workstation]]  
     
-> [[Running Example Research SDK Programs]]
+> _Next:_ [[Running Example Research SDK Programs]]
 
 You may also be interested in checking out the [[Video Tutorials]], which parallel the wiki instructions.
 

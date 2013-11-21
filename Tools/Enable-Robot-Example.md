@@ -10,11 +10,11 @@ The enable robot example program will allow you to enable/disable/reset/stop the
 ## Basic Usage
 To **Enable** the robot:
     
-    $ rosrun tools enable_robot.py -e
+    $ rosrun baxter_tools enable_robot.py -e
 
 To **Disable** the robot:
 
-    $ rosrun tools enable_robot.py -d
+    $ rosrun baxter_tools enable_robot.py -d
 
 
 ## Overview
@@ -25,15 +25,14 @@ In order to control Baxter's arms, the robot must be put in the 'Enabled' state.
 ## Functions
 To get help on enable_robot use the `-h` argument:
     
-    $ rosrun tools enable_robot.py -h
+    $ rosrun baxter_tools enable_robot.py -h
 
 Help screen:
 
     enable_robot.py [ARGUMENTS]
 
-    -h, --help      This screen
+    -h, --help      show this help message and edit
     -s, --state     Print current robot state
-
     -e, --enable    Enable the robot
     -d, --disable   Disable the robot
     -r, --reset     Reset the robot
@@ -42,7 +41,7 @@ Help screen:
 #### Robot State
 To get the current robot state use `-s`:
 
-    $ rosrun tools enable_robot.py -s
+    $ rosrun baxter_tools enable_robot.py -s
 
     enabled: False
     stopped: False
@@ -55,28 +54,28 @@ The state output above indicates a normal (all-clear) status, as you would see a
 #### Enable Robot
 Use `-e` to enable the robot.
 
-    $ rosrun tools enable_robot.py -e
+    $ rosrun baxter_tools enable_robot.py -e
 
 The robot state `enabled` field should then switch to True.
 
 #### Disable Robot
 Use `-d` to disable the robot.
 
-    $ rosrun tools enable_robot.py -d
+    $ rosrun baxter_tools enable_robot.py -d
 
 The robot state `enabled` field should then switch to False.
 
 #### Reset
 Use `-r` to reset the robot after an error (if the robot state gives `error: True`).
 
-    $ rosrun tools enable_robot.py -r
+    $ rosrun baxter_tools enable_robot.py -r
 
 This should clear the `error` field, setting it back to `error: False`.
 
 #### Stop
 Use `-S` (capital S) to stop the robot.  This is similar to a "software" E-Stop.
 
-    $ rosrun tools enable_robot.py -S
+    $ rosrun baxter_tools enable_robot.py -S
 
 This will disable the robot and also cause the `stopped` field and the `error` field to go True.  You will need to reset the robot before enabling it again.
 
@@ -87,21 +86,20 @@ For more information about the E-Stop states and the robot state message, see: [
 #### Robot fails to enable or reset
 If your robot "fails to reset" when you run robot enable, the first thing to check is if the E-Stop is engaged:
 ```bash
-$ rosrun tools enable_robot -s
+$ rosrun baxter_tools enable_robot -s
 enabled: False
 stopped: True
 error: True
 estop_button: 1
 estop_source: 1  
 ```
-If the `estop_button:` field says '`1`', it means the E-Stop is engaged (from [`baxter_msgs/AssemblyState`][baxter_msgs-AssemblyState] message: `uint8 ESTOP_BUTTON_PRESSED=1`).  
+If the `estop_button:` field says '`1`', it means the E-Stop is engaged (from [`baxter_core_msgs/AssemblyState`][baxter_core_msgs-AssemblyState] message: `uint8 ESTOP_BUTTON_PRESSED=1`).  
 Disengage the E-Stop by twisting the red top until it 'pops'-up, then try resetting the robot.
 ```bash
-$ rosrun tools enable_robot -r
-$ rosrun tools enable_robot -e  
+$ rosrun baxter_tools enable_robot -r
+$ rosrun baxter_tools enable_robot -e  
 ```
 
 
-
 <span id="rr_Links">&nbsp;</span>
-[baxter_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AssemblyState.msg>
+[baxter_core_msgs-AssemblyState]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/AssemblyState.msg>

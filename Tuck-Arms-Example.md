@@ -8,11 +8,11 @@ The tuck arms example program will allow you to tuck/untuck Baxter's arms to/fro
 ## Basic Usage
 To **Untuck** the robot's arms:
     
-    $ rosrun tools tuck_arms.py -u
+    $ rosrun baxter_tools tuck_arms.py -u
 
 To **Tuck** the robot's arms:
 
-    $ rosrun tools tuck_arms.py -t
+    $ rosrun baxter_tools tuck_arms.py -t
 
 
 ## Overview
@@ -25,7 +25,7 @@ The pose that Baxter is shipping in is referred to as 'shipping pose'. This tool
 ## Functions
 To get help on tuck_arms use the `-h` argument:
     
-    $ rosrun tools tuck_arms.py -h
+    $ rosrun baxter_tools tuck_arms.py -h
 
 Help screen:
 
@@ -38,14 +38,14 @@ Help screen:
 #### Tuck Arms
 Use `-t` to tuck Baxter's arms.
 
-    $ rosrun tools tuck_arms.py -t
+    $ rosrun baxter_tools tuck_arms.py -t
 
 If not already in 'tucked' position, the robot will come to a neutral pose, disable collision avoidance and tuck the arms into the 'tucked' position, disabling on completion.
 
 #### Untuck Arms
 Use `-u` to untuck Baxter's arms.
 
-    $ rosrun tools tuck_arms.py -u
+    $ rosrun baxter_tools tuck_arms.py -u
 
 If Baxter is in the 'tucked' position, collision avoidance will be disabled, and the arms will move into the 'untucked' pose where the robot will remain enabled. If Baxter is not tucked at program start, collision avoidance will remain enabled, and Baxter will move to the 'untucked' position.
 
@@ -61,18 +61,18 @@ http://www.ros.org/wiki/ROS/NetworkSetup#Name_resolution
 #### Robot reports failure to reset error on untuck or tuck command.
 If your robot "fails to reset" when you running untuck/tuck arms example, the first thing to check is if the E-Stop is engaged:
 ```bash
-$ rosrun tools enable_robot -s
+$ rosrun baxter_tools enable_robot -s
 enabled: False
 stopped: True
 error: True
 estop_button: 1
 estop_source: 1  
 ```
-If the `estop_button:` field says '`1`', it means the E-Stop is engaged (from [`baxter_msgs/AssemblyState`][baxter_msgs-AssemblyState] message: `uint8 ESTOP_BUTTON_PRESSED=1`).  
+If the `estop_button:` field says '`1`', it means the E-Stop is engaged (from [`baxter_core_msgs/AssemblyState`][baxter_core_msgs-AssemblyState] message: `uint8 ESTOP_BUTTON_PRESSED=1`).  
 Disengage the E-Stop by twisting the red top until it 'pops'-up, then try resetting the robot.
 ```bash
-$ rosrun tools enable_robot -r
+$ rosrun baxter_tools enable_robot -r
 ```
 
 <span id="rr_Links">&nbsp;</span>
-[baxter_msgs-AssemblyState]: <http://github.com/RethinkRobotics/sdk-examples/blob/master/baxter/baxter_msgs/msg/AssemblyState.msg>
+[baxter_core_msgs-AssemblyState]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/AssemblyState.msg>

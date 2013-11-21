@@ -11,15 +11,15 @@ Enable the robot joint trajectory interface and send a simple joint trajectory f
 ## Quickstart
 Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], ex:
 ```bash
-    $ rosrun tools enable_robot.py -e
+    $ rosrun baxter_tools enable_robot.py -e
 ```
 Start the joint trajectory controller, ex:
 ```bash
-    $ rosrun baxter_interface trajectory_controller.py
+    $ rosrun baxter_interface joint_trajectory_action_server.py
 ```
 In another [[RSDK terminal session|RSDK shell]], Run the joint trajectory example program, specifying `left` or `right` arm to send the joint trajectory to, ex:
 ```bash
-    $ rosrun joint_trajectory trajectory_test.py -l right
+    $ rosrun baxter_examples joint_trajectory_client.py -l right
 ```
 The arm (right in this case) will then be commanded along a joint trajectory created between the robots current joint positions and three timestamped goal positions.
 
@@ -31,28 +31,28 @@ For more information on Baxter's arms, see [[Using the Arms]].
 ## Usage
 _See the trajectory controller's usage on the command line by passing trajectory_controller.py the `-h`, help argument:_
 ```bash
-    $ rosrun baxter_interface trajectory_controller.py -h
+    $ rosrun baxter_interface joint_trajectory_action_server.py -h
 ```
 
 **Usage:**
 ```bash
-trajectory_controller.py [-h] [-l LIMB]
+joint_trajectory_action_server.py [-h] [-l <limb>] [-r <rate>]
 ```
 
 _Optional Arguments_  
 `-h, --help `   - show this help message and exit  
-`-l LIMB, --limb LIMB`   - trajectory controller limb [both | left | right] (default: both)
-`-r RATE, --rate RATE`   - trajectory control rate (Hz) (default: 100.0)
+`-l, --limb `   - trajectory controller limb [both | left | right] (default: both)  
+`-r, --rate `   - trajectory control rate (Hz) (default: 100.0)
 
 ***
-_See the trajectory test example's usage on the command line by passing trajectory_test.py the '-h', help argument:_
+_See the trajectory test example's usage on the command line by passing joint_trajectory_client.py the '-h', help argument:_
 ```bash
-    $ rosrun joint_trajectory trajectory_test.py -h
+    $ rosrun baxter_examples joint_trajectory_client.py -h
 ```
 
 **Usage:**
 ```bash
-trajectory_test.py [-h] -l LIMB
+joint_trajectory_client.py [-h] -l LIMB
 ```
 
 _Required Arguments_  
@@ -64,8 +64,8 @@ _Optional Arguments_
 ## Interfaces
 ### ROS APIs
 _See the [[API Reference|API Reference#arm-joints]] page for details._  
-* Joint Trajectory Action Server - /sdk/robot/limb/right/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
-* Joint Trajectory Action Server - /sdk/robot/limb/left/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
+* Joint Trajectory Action Server - /robot/limb/right/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
+* Joint Trajectory Action Server - /robot/limb/left/follow_joint_trajectory [control_msgs/FollowJointTrajectoryAction]
 
 ### baxter_interface APIs
 * JointTrajectoryActionServer class: `joint_trajectory_action_server.py`
@@ -74,8 +74,8 @@ _See the [[API Reference|API Reference#arm-joints]] page for details._
 ###The arm is not executing the trajectory
 Verify that the robot is enabled:
 
-`rosrun tools enable_robot.py -e`
+`rosrun baxter_tools enable_robot.py -e`
 
 Verify that the trajectory controller has been started:
 
-`rosrun baxter_interface trajectory_controller.py`
+`rosrun baxter_interface joint_trajectory_action_server.py`

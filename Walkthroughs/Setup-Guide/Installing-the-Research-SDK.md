@@ -9,51 +9,50 @@
 * You have installed the Rethink RSDK on the Development Workstation.
 
 ## Installing the Research SDK
-### 1. Install Dependencies
-* Open a Terminal and install the following 3rd-party dependencies
-    ```bash
-    $ sudo apt-get install ros-electric-control ros-electric-joystick-drivers ros-electric-geometry
-    $ sudo apt-get install python-argparse
-    ```
 
-### 2. Checkout RSDK Code
-* In your Terminal window, create a directory for git in a location of your choice, then cd to that directory.
-    ```bash
-    $ mkdir git
-    $ cd git
-    ```
-* Clone the new repo:
-    ```bash
-    $ git clone git@github.com:RethinkRobotics/sdk-examples.git
-    ```
-* Go to the sdk-examples subdirectory created by the clone
-    ```bash
-    $ cd sdk-examples
-    ```
-* Make sure you have the proper tag which is currently **v0.6.1**
-    ```bash
-    $ git tag -l
-    
-    $ git checkout v0.6.1
-    ```
+### 1.  Download and Install the dependencies
+    $ sudo apt-get install python-wstool python-rosdep
 
-### 3. Initialize the RSDK Environment & Build
-* Run the `init.sh` script and provide the robot's hostname <Baxter Hostname> as an argument. Optionally, provide the ROS distribution you wish to use (defaults to latest deb installed version).
-    ```bash
-    $ ./init.sh <Baxter Hostname> [ROS Distro]
-    ```
-* Go to the baxter subdirectory
-    ```bash
-    $ cd baxter
-    ```
-* Build the examples
-    ```bash
-    $ rosmake baxter --pre-clean
-    ```
-* **Note: if the development workstation hostname is not resolvable to an IP address from the robot, then you will have to set the ROS_IP environment variable. Our example uses 192.168.1.100 but please substitute your IP address for your development workstation. Use 'ifconfig' to get this [IP address](http://www.howtogeek.com/howto/17012/how-to-find-your-ip-address-in-ubuntu/).**
-    ```bash
-    $ export ROS_IP=192.168.1.100
-    ```
+### 2.  Create a new catkin workspace.
+    $ mkdir -p ~/ros_ws/src
+    $ cd ~/ros_ws/src
+
+### 3.  Download and Copy the rosinstall file to this root of your catkin ws using wstool.
+    $ wstool init .
+    $ wstool merge https://raw.github.com/RethinkRobotics/baxter/master/baxter_sdk.rosinstall
+    $ wstool update
+    $ cd ..
+
+This pulls down the development branches from all of our repositories into your source directory.
+
+### 4.  Source ros setup if you haven't yet
+    $ source /opt/ros/groovy/setup.bash
+
+### 5. Build and Install
+    $ catkin_make
+    $ catkin_make install
+
+### 6. Use the baxter.sh script for proper environment setup
+    $ cp src/baxter/baxter.sh .
+
+### 7. Open the baxter.sh script in an editor, and edit 'baxter_hostname' and 'your_ip' OR 'your_hostname' variables:
+
+````
+# Specify Baxter's hostname
+**baxter_hostname="baxter_hostname.local"**
+
+# Set *Either* your computers ip address or hostname. Please note if using
+# your_hostname that this must be resolvable to Baxter.
+**your_ip="192.168.XXX.XXX"**
+#your_hostname="my_computer.local"
+````
+
+Where 'baxter_hostname' is the hostname of your robot and 'your_ip' is the ip address of your development workstation. You may alternatively choose to use the hostname of your development machine but only if baxter can resolve the development machine hostname. Using both ip and hostname is not allowed so pick one method or the other and comment out the other line in the script using the '#' as leading character.
+
+### 8. Init your sdk environment
+    $ ./baxter.sh
+
+
 
 ## Next Steps  
 [[Baxter Research Robot Hardware Installation Guide]]

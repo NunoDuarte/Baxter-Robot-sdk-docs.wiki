@@ -1,6 +1,6 @@
 ### Prerequisites
 
-* The Development Workstation has been set up with Ubuntu 10.04 LTS and ROS Electric - [[instructions here|Development Workstation Setup Instructions]].
+* The Development Workstation has been set up with Ubuntu 12.04 LTS and ROS Groovy - [[instructions here|Development Workstation Setup Instructions]].
 * The RSDK software has been installed on to your Development Workstation - [[instructions here|Installing the Research SDK]].
 * The Baxter Research Robot has been set up in its workspace and any purchased accessories have been installed - [[instructions here|Baxter Research Robot Hardware Installation Guide]].  
 * _**Additional Hardware Required:**_ 
@@ -29,7 +29,7 @@
 
 * Set up the ROS environment
 
-   `$ source /opt/ros/electric/setup.sh`
+   `$ source /opt/ros/groovy/setup.sh`
 
 * Find the IP address of the robot. See the [[Networking]] page for details.  
     Possible Options:

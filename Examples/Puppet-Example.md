@@ -12,7 +12,7 @@ Use puppet as an example of controlling Baxter using joint velocity control.
 ## Quickstart
 Start the puppet example from an [[RSDK terminal session|RSDK shell]], specifying the `left` or `right` arm as the "puppet", ex:  
 ```bash
-    $ rosrun joint_velocity puppet.py right
+    $ rosrun baxter_examples joint_velocity_puppet.py -l right
 ```
 Grab the other arm (e.g. the left in this case) at the cuff and move it around using '0 G' mode to puppet the arm specified on the command line.
 
@@ -24,12 +24,12 @@ For more information on Baxter's arms, see [[Using the Arms]].
 ## Usage
 _See the usage on the command line by passing puppet.py the `-h`, help argument:_
 ```bash
-    $ rosrun joint_velocity puppet.py -h
+    $ rosrun baxter_examples joint_velocity_puppet.py -h
 ```
 
 **Usage:**
 ```bash
-puppet.py [-h] [-a AMPLIFICATION] limb
+joint_velocity_puppet.py [-h] [-a <amplification>] -l <limb>
 ```
 
 _Positional Arguments_  
@@ -37,31 +37,26 @@ _Positional Arguments_
 
 _Optional Arguments_  
 `-h, --help `   - Show this help message and exit  
-`-a AMPLIFICATION, --amplification AMPLIFICATION`   - Amplification to apply to the puppeted arm  
+`-a, --amplification`   - Amplification to apply to the puppeted arm (ex: - setting to 0.5 will move the puppeted arm at 1/2X the velocity, setting to 2.0 will move the puppeted arm at 2X the velocity)
 
 
 ## Interfaces
 ### ROS APIs
 _See the [[API Reference|API Reference#arm-joints]] page for details._  
-* Control Joint Velocity: `/robot/limb/<limb>/command_joint_velocities`  
+* Control Joint Velocity: `/robot/limb/<limb>/joint_command`  
 
 Publications: 
- * /robot/limb/right/command_joint_angles [baxter_msgs/JointPositions]
- * /robot/limb/right/joint_command_mode [baxter_msgs/JointCommandMode]
- * /robot/limb/left/joint_command_mode [baxter_msgs/JointCommandMode]
+ * /robot/limb/right/joint_command [baxter_core_msgs/JointCommand]
  * /rosout [rosgraph_msgs/Log]
- * /robot/limb/left/command_joint_angles [baxter_msgs/JointPositions]
- * /robot/limb/left/command_joint_velocities [baxter_msgs/JointVelocities]
  * /robot/set_super_enable [std_msgs/Bool]
- * /robot/limb/right/command_joint_velocities [baxter_msgs/JointVelocities]
+ * /robot/limb/left/joint_command [baxter_core_msgs/JointCommand]
 
 Subscriptions: 
- * /robot/limb/right/joint_states [sensor_msgs/JointState]
- * /robot/limb/left/joint_states [sensor_msgs/JointState]
- * /sdk/robot/state [baxter_msgs/AssemblyState]
+ * /robot/joint_states [sensor_msgs/JointState]
+ * /robot/state [baxter_core_msgs/AssemblyState]
 
 ### baxter_interface APIs
 * Limb class: `limb.py`
 
 ## Troubleshooting
-For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting|Examples - Troubleshooting]] page.
+For common issues specific to using wobbler with Baxter, check out the [[Troubleshooting|Contact]] page.

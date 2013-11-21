@@ -14,12 +14,12 @@ This use case covers using the visualization tool **rviz** to view a 3D model of
 ### Setup rviz
 1. Make sure rviz is installed (and all dependencies):
     ```bash
-    $ sudo apt-get install ros-electric-visualization
+    $ sudo apt-get install ros-groovy-visualization
     ```
 2. Initialize your environment:
     ```bash
-    $ cd ~/baxter/sdk-examples/
-    $ ./init.sh robot_hostname
+    $ cd ~/ros_ws
+    $ ./baxter.sh <baxter_hostname>
     ```
 3. Run rviz:
     ```bash

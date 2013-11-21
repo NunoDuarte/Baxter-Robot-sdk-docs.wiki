@@ -1,8 +1,6 @@
-User Guides
-
 **[[Using the Robot]]**
 
-#### Movement
+### Movement
 [[Using the Arms]]
 
 [[Using the Head]]  
@@ -17,7 +15,12 @@ User Guides
 
 [[Using the Inputs and Outputs]]
 
-## Learning More
+### Other Tools
+[[Using Gazebo and Baxter]]
+
+[[Using MoveIt|MoveIt-Tutorial]]
+
+### Learning More
 [[Networking]]
 
 
