@@ -17,7 +17,7 @@ Start the puppet example from an [[RSDK terminal session|RSDK shell]], specifyin
 Grab the other arm (e.g. the left in this case) at the cuff and move it around using '0 G' mode to puppet the arm specified on the command line.
 
 ## Overview
-There are two modes of control for Baxter's arms, joint position and joint velocity control. This example will mirror any movement (joint velocities) on one arm to the other in 0 G mode.
+There are three modes of control for Baxter's arms, joint position, joint velocity, and joint torque control. This example will mirror any relative movement (joint velocities) on one arm to the other in 0 G mode.
 
 For more information on Baxter's arms, see [[Using the Arms]].
 
