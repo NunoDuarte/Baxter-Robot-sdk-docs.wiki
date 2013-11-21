@@ -1,4 +1,5 @@
-Welcome to the Rethink Robotics Baxter Research Robot wiki!
+Welcome to the Rethink Robotics Baxter Research Robot wiki!  
+Use with SDK v0.7.0
 
 * **[[Overview|Baxter Overview]]**
 * **[[Getting Started|Setup Guide]]**
