@@ -1,4 +1,8 @@
 # 0.7.0
+
+* [[Software Update - v0.7.0]]
+* [[New Feature Documenation for 0.7.0]]
+
 ### Major Updates
 * Joint torque control
 * Joint position accuracy improvements (factor of 10)
