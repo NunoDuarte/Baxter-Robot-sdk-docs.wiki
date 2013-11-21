@@ -1,4 +1,3 @@
-
 Welcome to the Rethink Robotics Baxter Research Robot wiki!
 
 * **[[Overview|Baxter Overview]]**
@@ -15,6 +14,7 @@ Welcome to the Rethink Robotics Baxter Research Robot wiki!
 * **[[User Guides]]**
    * [[Using the Robot]], [[Using the Arms]], [[Using the Cameras]], _and [[More ...|User Guides]]_
 * **[[Tools]]**
+   * [[Software Updates|Software Update]]
 * **[[API Reference|API-Reference]]**
 * **[[Support]]**
    * [[How To's|HowTo - Main]]
