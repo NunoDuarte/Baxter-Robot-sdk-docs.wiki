@@ -10,7 +10,7 @@ See the README.md at the [[baxter_simulator|https://github.com/RethinkRobotics/b
 
 To access the Baxter/Gazebo User Guide, go to the FTP site assigned to your institute and find the Baxter Simulator folder.
 
-You will need your ssh keys setup by following the instructions [[here|Setting-up-github]] and have permission from Rethink Robotics to clone the repo.
+Once your request to gain access to this repository has been accepted, you will need to set up your ssh keys by following the instructions [[here|Setting-up-github]].
 
 
 [[/media/baxter_gazebo_gas.png]]
