@@ -1,3 +1,5 @@
+This page is a quick overview of some of the new features in the RSDK v0.7.0 release.  Documentation for these features will be incorporated in the main wiki as we smoothly transition from previous version documentation.
+
 ## Joint Position Movement Speed
 Baxter has a parameter that allows the user to control the movement speed of joint position commands on a given arm.  This parameter is set as a ratio from 0-1.0, with a default of 0.3.  The command for changing this ratio on a given limb is as follows:
     ```bash
