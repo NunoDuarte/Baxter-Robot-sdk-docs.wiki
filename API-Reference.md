@@ -93,7 +93,7 @@ This page serves as a lookup reference for all the hardware and functionality on
 * [Cameras](#Cameras)
 * [LCD Screen (xdisplay)](#Screen (xdisplay\))
 -->
-#### Python Code API
+### Python Code API
 For the `baxter_interface` Python classes (built on top of the ROS API), please see the [Code API Reference](http://api.rethinkrobotics.com) page at: http://api.rethinkrobotics.com
 
 ***
