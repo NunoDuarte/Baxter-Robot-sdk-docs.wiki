@@ -5,7 +5,7 @@ The following Baxter Example programs can be run from the development workstatio
 #### Movement
 [Joint Position Examples](Joint Position Example) - Joystick, keyboard and file record/playback examples using joint position control of Baxter's arms.
 
-[Joint Torque Springs Examples](Joint Springs Example) - Joint torque control example applying virtual spring torques.
+[Joint Torque Springs Examples](Joint Torque Springs Example) - Joint torque control example applying virtual spring torques.
 
 [Joint Velocity Wobbler Example](Wobbler Example) - Simple demo that moves the arm with sinusoidal joint velocities.
 
