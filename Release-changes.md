@@ -1,4 +1,3 @@
-Format and link me :)
 
 # 0.7.0
 ### Major Updates
