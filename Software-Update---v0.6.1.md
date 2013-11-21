@@ -134,5 +134,17 @@ Along with updating the software on the robot to version rsdk_0.6.1, you will wa
 ## FTP Access
 Use the login credentials provided to your organization's Point-Of-Contact (POC). Updates to the Robot Software are distributed via the Rethink FTP Service - [Hosted~FTP~](http://hostedftp.com).  Your organization's Point-Of-Contact (POC) will receive an email, notifying them of the new update folder, and allowing them to sign-in using their email address. _Note: When a new release occurs, POC's will be granted access to the Hosted~FTP~  via their email address.  Credentials are created upon first sign-in._
 
+
+### ** Important Note for rsdk-0.6.0 -> 0.6.x updates:
+**IMPORTANT:** If you are updating _from_ the rsdk-0.6.0 (Beta1) release to any other release, such as the rsdk-0.6.1 (Beta1-Patch1) release, you will need to first run the **0.6.0_p1** Update Primer.  The instructions are the same as doing a normal update, except you will update first to the '0.6.0_p1' primer version, and then do a second update to the actual new version (e.g. 0.6.1):
+
+1.  Download both the `0.6.0_p1` update files and the `0.6.x` update files from your Rethink FTP account, onto a USB stick.
+2.  Follow the normal update instructions above, selecting the UUID for the '0.6.0_p1' version in Steps 4 & 5.
+3.  Allow the update to complete and let the robot automatically reboot itself.  This will prime the robot to be updated to a new version.
+3.  Remove the USB stick from Baxter; wait a second; then reinsert the drive to refresh Baxter's USB device listings.
+4.  Again, follow the normal update instructions above, this time choosing the UUID for the new 0.6.x version in Steps 4 & 5.
+
+You will only have to do this when updating from version 0.6.0.  From 0.6.1 onward, the robot can be directly updated to any other version.  However, if you later "revert" backwards to 0.6.0, you will need to use the primer again on your next update.
+
 ## Troubleshooting
 For common issues specific to using software update with Baxter, check out the [[Troubleshooting page|Software Update - Troubleshooting]].
