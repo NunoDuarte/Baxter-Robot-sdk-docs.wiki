@@ -3,12 +3,12 @@
 This example shows joint torque control usage. After moving to neutral, the robot will enter torque control mode, applying torques representing virtual springs holding the joints to their start position.
 
 
-* [[Quickstart|Joint Springs Example#quickstart]]
-* [[Overview|Joint Springs Example#overview]]
-* [[Interfaces|Joint Springs Example#interfaces]]
-  - [[ROS APIs|Joint Springs Example#ros-apis]]
-  - [[baxter_interface APIs|Joint Springs Example#baxter_interface-APIs]]
-* [[Troubleshooting|Joint Springs Example#troubleshooting]]
+* [[Quickstart|Joint Torque Springs Example#quickstart]]
+* [[Overview|Joint Torque Springs Example#overview]]
+* [[Interfaces|Joint Torque Springs Example#interfaces]]
+  - [[ROS APIs|Joint Torque Springs Example#ros-apis]]
+  - [[baxter_interface APIs|Joint Torque Springs Example#baxter_interface-APIs]]
+* [[Troubleshooting|Joint Torque Springs Example#troubleshooting]]
 
 ## Overview
 There are three modes of control for Baxter's arms, joint position, joint velocity, and joint torque control. This example calculates and applies torques linearly relative to offset from the start position creating the illusion that springs of configurable stiffness are attached to each joint. The example demonstrates setting of the command timeout, commanding joint torques at 1000Hz, and exiting torque control mode cleanly.
