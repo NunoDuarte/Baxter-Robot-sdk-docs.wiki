@@ -34,13 +34,13 @@ a list of pairs, update version and update UUID.
 *  -u,--update [UUID]:  Kick off the updater to update to the specified update.
 
 ## Documentation
-### Instructions for Updating
+### Instructions for Updating the Robot Software
 1.  Allow robot to fully boot.
 2.  In the USB port **on Baxter's torso**, plug in a FAT32 formatted drive with the update files in the root of the
 drive (i.e. not a sub directory).
 3.  Wait ~30 seconds for the system to recognize the drive.
-4.  Use -l to get the update UUID
-5.  Use -u [UUID] to start the update.
+4.  Use **rosrun baxter_tools update_robot.py -l** to get the update UUID
+5.  Use **rosrun baxter_tools update_robot.py -u [UUID]** to start the update.
 
 This starts the verification and unpacking of the update payload.  Status
 will be printed out as it goes through the required steps.
