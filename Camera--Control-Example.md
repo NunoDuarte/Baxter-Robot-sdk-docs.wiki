@@ -2,13 +2,13 @@
 ## Summary
 Open, display and close each of the three available cameras [left_hand_camera, right_hand_camera, head_camera] with various settings.
 
-* [[Quickstart|Camera control example#quickstart]]
-* [[Overview|Camera control example#overview]]
-* [[Interfaces|Camera control example#interfaces]]
-  - [[ROS APIs|Camera control example#ros-apis]]
-  - [[baxter_interface APIs|Camera control example#baxter_interface-APIs]]
-* [[Detailed Walkthrough|Camera control example#detailed-walkthrough]]
-* [[Troubleshooting|Camera control example#troubleshooting]]
+* [[Quickstart|Camera Control Example#quickstart]]
+* [[Overview|Camera Control Example#overview]]
+* [[Interfaces|Camera Control Example#interfaces]]
+  - [[ROS APIs|Camera Control Example#ros-apis]]
+  - [[baxter_interface APIs|Camera Control Example#baxter_interface-APIs]]
+* [[Detailed Walkthrough|Camera Control Example#detailed-walkthrough]]
+* [[Troubleshooting|Camera Control Example#troubleshooting]]
 
 ## Quickstart
 Close all currently open cameras from an [[RSDK terminal session|RSDK shell]], ex:
