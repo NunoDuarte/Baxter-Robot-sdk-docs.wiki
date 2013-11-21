@@ -2,7 +2,7 @@
 
 ## Summary
 
-Basic simulation of Baxter is possible using Gazebo.
+Basic simulation of Baxter is possible using Gazebo.  Gazebo support is currently only available to Baxter Research Robot customers.  For access to this repository, email your request to rsdk.support@rethinkrobotics.com.
 
 ## General Info / Guide
 
