@@ -39,8 +39,8 @@ a list of pairs, update version and update UUID.
 2.  In the USB port **on Baxter's torso**, plug in a FAT32 formatted drive with the update files in the root of the
 drive (i.e. not a sub directory).
 3.  Wait ~30 seconds for the system to recognize the drive.
-4.  Use **$ rosrun baxter_tools update_robot.py -l** to get the update UUID
-5.  Use **$ rosrun baxter_tools update_robot.py -u [UUID]** to start the update.
+4.  Use `$ rosrun baxter_tools update_robot.py -l` to get the update UUID
+5.  Use `$ rosrun baxter_tools update_robot.py -u [UUID]` to start the update.
 
 This starts the verification and unpacking of the update payload.  Status
 will be printed out as it goes through the required steps.
