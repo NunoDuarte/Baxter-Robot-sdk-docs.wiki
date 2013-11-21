@@ -52,23 +52,7 @@ Where 'baxter_hostname' is the hostname of your robot and 'your_ip' is the ip ad
 ### 8. Init your sdk environment
     $ ./baxter.sh
 
-#REWRITE, NEED A CHECK ON ALL REPO TAGS?? SCRIPT? MANUAL?
-#Things to check or verify
 
-* Make sure you have the proper tag which is currently **v0.7.0**
-    ```bash
-    $ git tag -l
-    
-    $ git checkout v0.7.0
-    ```
-
-* **Note: if the development workstation hostname is not resolvable to an IP address from the robot, then you will have to ensure the ROS_IP environment variable is set. Use the 'env' command to see what environment variables were set as a result of the running the baxter.sh script above and ensure that ROS_IP and/or ROS_HOSTNAME are set properly.
-
-    ```bash
-    $ env
-    ```
-
- Use 'ifconfig' to get your development workstation's [IP address](http://www.howtogeek.com/howto/17012/how-to-find-your-ip-address-in-ubuntu/).**
 
 ## Next Steps  
 [[Baxter Research Robot Hardware Installation Guide]]
