@@ -8,7 +8,7 @@ Use the software update tool to update robot side SDK software when patches or u
    * [[Instructions for Updating|Software Update#instructions-for-updating]]
 * [[Troubleshooting|Software Update#troubleshooting]]
 
-## [[To Update to the Latest Version: Click Here|Software Update - v0.7.0]]
+## Latest Version
 Follow the [[Software Update - v0.7.0]] instructions to update to the latest version.
 
 ---
