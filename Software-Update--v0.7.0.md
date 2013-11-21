@@ -2,7 +2,7 @@ Update Instructions for Baxter Research Robot: rsdk_0.7.0
 =========================================================
 This document provides instructions on updating the software on your Baxter Research Robot to 'rsdk_0.7.0'.
 
-+A list of release changes can be found [[here|Release-Changes]]
+A list of release changes can be found [[here|Release-Changes]]
 
 **Note:** These instructions are for updating from 0.6.2.  If updating _from_ version 0.6.1, you should follow the instructions at: [[Software Update - v0.6.2]].
 
