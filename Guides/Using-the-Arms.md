@@ -73,4 +73,4 @@ _“Methods”_
 
 <Related Pages/Topics>
 ## See Also
-- [[Using the Head]], [[Joysticks]]
+- [[Using the Head]], [[Using Joysticks]]
