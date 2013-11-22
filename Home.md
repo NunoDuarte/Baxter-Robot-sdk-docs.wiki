@@ -1,7 +1,5 @@
 Welcome to the Rethink Robotics Baxter Research Robot wiki!  
 
-Documentation for SDK v0.7.0
-
 * **[[Overview|Baxter Overview]]**
 * **[[Getting Started|Setup Guide]]**
    * [[Set Up the Development Workstation|Development-Workstation-Setup-Instructions]]
@@ -16,3 +14,9 @@ Documentation for SDK v0.7.0
 * **[[Support]]**
    * [[Log Files|FTP Log Files]]
    * [[FAQ]]
+
+&nbsp;
+&nbsp;  
+
+Documentation for Baxter SDK v0.7.0  
+_For v0.6 documentation, please see the [Wiki Archives](https://github.com/RethinkRobotics/sdk_docs_archive/wiki)_
