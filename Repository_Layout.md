@@ -1,7 +1,7 @@
 # Rethink Robotics Repository Layout
 
-* [[Layout|Repository Layout#layout]]
-* [[Repository Descriptions|Repository Layout#repository-descriptions]]
+* [[Layout|Repository_Layout#layout]]
+* [[Repository Descriptions|Repository_Layout#repository-descriptions]]
 
 ## Layout
 
