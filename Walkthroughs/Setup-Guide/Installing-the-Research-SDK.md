@@ -35,7 +35,7 @@ This pulls down the development branches from all of our repositories into your 
 ### 6. Use the baxter.sh script for proper environment setup
     $ cp src/baxter/baxter.sh .
 
-### 7. Open the baxter.sh script in an editor, and edit 'baxter_hostname' and 'your_ip' OR 'your_hostname' variables:
+### 7. Edit the baxter.sh script, modifying the 'baxter_hostname' and 'your_ip' OR 'your_hostname' variables:
 
 ````
 # Specify Baxter's hostname
@@ -49,9 +49,8 @@ This pulls down the development branches from all of our repositories into your 
 
 Where 'baxter_hostname' is the hostname of your robot and 'your_ip' is the ip address of your development workstation. You may alternatively choose to use the hostname of your development machine but only if baxter can resolve the development machine hostname. Using both ip and hostname is not allowed so pick one method or the other and comment out the other line in the script using the '#' as leading character.
 
-### 8. Init your sdk environment
+### 8. Initialize your sdk environment
     $ ./baxter.sh
-
 
 
 ## Next Steps  
