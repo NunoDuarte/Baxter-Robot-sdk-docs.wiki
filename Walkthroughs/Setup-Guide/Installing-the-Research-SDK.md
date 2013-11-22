@@ -10,7 +10,7 @@
 
 ## Installing the Research SDK
 
-### 1.  Download and Install the dependencies
+### 1.  Download and Install the SDK dependencies
     $ sudo apt-get install python-wstool python-rosdep
 
 ### 2.  Create a new catkin workspace.
