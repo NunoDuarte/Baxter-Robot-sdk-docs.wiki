@@ -17,7 +17,7 @@
     $ mkdir -p ~/ros_ws/src
     $ cd ~/ros_ws/src
 
-### 3.  Download and Copy the rosinstall file to this root of your catkin ws using wstool.
+### 3.  Download and copy the rosinstall file to the root of your Catkin workspace using wstool.
     $ wstool init .
     $ wstool merge https://raw.github.com/RethinkRobotics/baxter/master/baxter_sdk.rosinstall
     $ wstool update
