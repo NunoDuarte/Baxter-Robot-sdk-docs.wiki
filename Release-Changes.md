@@ -2,6 +2,7 @@
 
 * [[Software Update - v0.7.0]]
 * [[New Feature Documentation for 0.7.0]]
+* [[Topic Changes: Old-to-New Table|Interface Changes v0.6.x to v0.7.0]]
 
 ### Major Updates
 * Joint torque control
