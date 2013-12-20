@@ -14,20 +14,19 @@
         
    `$ sudo apt-get install git-core`
 
-* Now make a new dir called "git" somewhere on your system outside of any other pre-existing respository directories.  Make sure you are not in any init shell for any systems. 
-
 * Set up your git credentials on the Development Workstation as follows.
 
    `$ git config --global user.email <user@company.com>`
 
-   `$ git config --global user.name <firstName lastName>`
+   `$ git config --global user.name "<FirstName LastName>"`
 
-###This section only applies if you need access to a Rethink Robotics private repo.
-* Github will need your ssh public key. 
-   * Navigate to your ~/.ssh directory and copy the full contents of the id_dsa.pub file to the clipboard.    
-      * If there is no id_dsa.pub file in this folder, run `$ ssh-keygen -t dsa` to create one.  Simply hit enter when prompted without typing anything to create the files in the correct location.
-   * Now go to Github and log in with your Rethink provided Github account. 
-   * Go to Account settings (second icon from your account name on the top navigation bar of Github).
+###Setup Git SSH Keys
+* Github will need your SSH *public* (*.pub) key. 
+   * Navigate to your `~/.ssh` directory and copy the _full_ contents of the `id_dsa.pub` file to the clipboard.
+      * If there is no id_dsa.pub file in this folder, run: `$ ssh-keygen -t dsa` to create one.
+      * Simply hit enter when prompted without typing anything to create the files in the correct location.
+   * Now go to Github.com and log in with the Github account you will use with Rethink Software.
+   * Go to Account settings (2nd icon right of your account name, on the top navigation bar of Github.com).
    * Navigate to the left panel, and click "SSH Keys". 
    * Now click the "Add SSH key" button in the upper right of the SSH Keys page.
    * Enter a name for the key and paste the contents of your clipboard into the "Key" section, then save the key.
