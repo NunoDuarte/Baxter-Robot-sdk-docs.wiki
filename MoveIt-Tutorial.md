@@ -16,6 +16,7 @@ This tutorial describes how to use the Baxter Research Robot with MoveIt! the st
 
 Check out the Baxter MoveIt configuration package into your [ROS workspace](http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment) (follow Catkin or rosbuild tab instructions accordingly)]
 ```bash
+    $ cd ~/ros_ws/src
     $ git clone https://github.com/ros-planning/moveit_robots.git
 ```
 
@@ -25,6 +26,12 @@ The follow debian packages are required for using MoveIt! with Baxter
     $ sudo apt-get update
     # Install MoveIt!
     $ sudo apt-get install ros-groovy-moveit-full
+```
+
+Run `catkin_make` to make the new additions to your ROS workspace
+```bash
+    $ cd ~/ros_ws/
+    $ catkin_make
 ```
 
 ## Overview
