@@ -78,7 +78,7 @@ Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], e
 ```
 Start the joint trajectory controller, ex:
 ```bash
- $ rosrun baxter_interface trajectory_controller.py
+ $ rosrun baxter_interface joint_trajectory_action_server.py
 ```
 
 In another [[RSDK terminal session|RSDK shell]], Launch the [rviz MoveIt! plugin](http://moveit.ros.org/wiki/PR2/Rviz_Plugin/Quick_Start), ex:
