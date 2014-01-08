@@ -31,6 +31,7 @@ The follow debian packages are required for using MoveIt! with Baxter
 Run `catkin_make` to make the new additions to your ROS workspace
 ```bash
     $ cd ~/ros_ws/
+    $ ./baxter.sh
     $ catkin_make
 ```
 
