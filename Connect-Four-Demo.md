@@ -5,7 +5,6 @@ This demonstration allows Baxter to play Connect 4!
 * [[Installation/Prerequisites|Connect Four Demo#installationprerequisites]]
 * [[Overview|Connect Four Demo#overview]]
 * [[Tutorial|Connect Four Demo#tutorial]]
-* [[IKFast|Connect Four Demo#ikfast]]
 * [[Interfaces|Connect Four Demo#interfaces]]
 * [[Related Examples/Tutorials|Connect Four Demo#related-examplestutorials]]
 * [[Troubleshooting|Connect Four Demo#troubleshooting]]
@@ -20,17 +19,8 @@ This demonstration allows Baxter to play Connect 4!
 Check out the baxter_sandbox software (where Connect 4 demo is hosted) into your ROS workspace
 ```bash
     $ cd ~/ros_ws/src
-    $ git clone https://github.com/ros-planning/moveit_robots.git
+    $ git clone https://github.com/RethinkRobotics/baxter_sandbox.git
 ```
-
-The follow debian packages are required for using MoveIt! with Baxter
-```bash
-    # Make sure to update your sources
-    $ sudo apt-get update
-    # Install MoveIt!
-    $ sudo apt-get install ros-groovy-moveit-full
-```
-
 Run `catkin_make` to make the new additions to your ROS workspace
 ```bash
     $ cd ~/ros_ws/
@@ -39,4 +29,29 @@ Run `catkin_make` to make the new additions to your ROS workspace
 ```
 
 ## Overview
-MoveIt! motion planning framework provides capabilities including Kinematics (IK, FK, Jacobian), Motion Planning (OMPL, SBPL, CHOMP) integrated as MoveIt! plugins, Environment Representation (robot representation, environment representation, collision checking, contraint evaluation), execution using move_groups, benchmarking, warehouse database for storage (scenes, robot states, motion plans), a C++/Python API and more!
+Placeholder
+
+
+## Interfaces
+### ROS APIs
+_See the [[API Reference|API Reference#arm-joints]] page for details._  
+* Joint Position Commands - /robot/limb/<left|right>/joint_command
+[baxter_core_msgs/JointCommand]  
+
+_See the [[API Reference|API Reference#cameras]] page for details._  
+* Baxter Hand Cameras - /cameras/<left|right>_hand_camera/image
+
+## Related Examples/Tutorials
+* [Joint Position File Playback Example](https://github.com/RethinkRobotics/sdk-docs/wiki/Joint-Position-Example)
+* [Inverse Kinematics Example](https://github.com/RethinkRobotics/sdk-docs/wiki/IK-Service-Example)
+## Troubleshooting
+### The arm is moving oddly/colliding with the board/table  
+It is possible that the IK solutions found may have resulted in an 'elbow down' configuration causing the motion between positions to be large causing the collision.
+
+Restart the demo recording new goal points. Make sure that the arm is capable of reaching 5cm above the board across all positions while grabbing the robot in zero-g mode.
+
+### Baxter is not seeing the user moves  
+The vision portion of the program is not configured correctly.
+
+Please verify that the ROI of the board (dragging the blue circles overlaid on the image to the corners of the game board), that the board slots line up with the projected image grid, and that the gain is set (sliding the gain slider) so that the pieces are identified on the red and yellow masks accurately (lighting dependent).
+
