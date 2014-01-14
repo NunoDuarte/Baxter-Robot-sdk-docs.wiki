@@ -43,7 +43,8 @@ _See the [[API Reference|API Reference#cameras]] page for details._
 
 ## Related Examples/Tutorials
 * [Joint Position File Playback Example](https://github.com/RethinkRobotics/sdk-docs/wiki/Joint-Position-Example)
-* [Inverse Kinematics Example](https://github.com/RethinkRobotics/sdk-docs/wiki/IK-Service-Example)
+* [Inverse Kinematics Example](https://github.com/RethinkRobotics/sdk-docs/wiki/IK-Service-Example)  
+
 ## Troubleshooting
 ### The arm is moving oddly/colliding with the board/table  
 It is possible that the IK solutions found may have resulted in an 'elbow down' configuration causing the motion between positions to be large causing the collision.
