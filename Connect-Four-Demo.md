@@ -1,5 +1,5 @@
-![ConnectFour Logo](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_logo.png)    
-**[Please visit the MoveIt! homepage for more information](http://moveit.ros.org/wiki/MoveIt!)**
+![**[Connect 4](http://www.hasbrotoyshop.com/connect-4-game-A5640)**](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_logo.png)   
+**[Connect 4](http://www.hasbrotoyshop.com/connect-4-game-A5640)**
 ## Summary
 This tutorial describes how to setup and run the Baxter Research Robot Connect Four Demo.
 
