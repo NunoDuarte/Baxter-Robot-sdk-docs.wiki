@@ -39,7 +39,7 @@ Placeholder
 _See the [[API Reference|API Reference]] page for details._  
 * Joint Position Commands - /robot/limb/\<left/right\>/joint_command
 [baxter_core_msgs/JointCommand]  
-* Baxter Hand Cameras - /cameras/\<left/right\>_hand_camera/image
+* Baxter Hand Cameras - /cameras/\<left/right\>\_hand_camera/image
 
 ## Related Examples/Tutorials
 * [Joint Position File Playback Example](https://github.com/RethinkRobotics/sdk-docs/wiki/Joint-Position-Example)
