@@ -1,7 +1,6 @@
-![**[Connect 4](http://www.hasbrotoyshop.com/connect-4-game-A5640)**](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_logo.png)   
-**[Connect 4](http://www.hasbrotoyshop.com/connect-4-game-A5640)**
+[![Connect 4](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_logo.png)](http://www.hasbro.com/games/en_US/shop/details.cfm?R=80FB5BCA-5056-9047-F5F4-5EB5DF88DAF4:en_US&catType=all%20games)
 ## Summary
-This tutorial describes how to setup and run the Baxter Research Robot Connect Four Demo.
+This demonstration allows Baxter to play Connect 4!
 
 * [[Installation/Prerequisites|Connect Four Demo#installationprerequisites]]
 * [[Overview|Connect Four Demo#overview]]
@@ -12,9 +11,13 @@ This tutorial describes how to setup and run the Baxter Research Robot Connect F
 * [[Troubleshooting|Connect Four Demo#troubleshooting]]
 
 ## Installation/Prerequisites
-**This tutorial requires a ROS distribution >= Groovy**
+**Required:**
+* A Baxter Robot with a SDK software version >= 0.7.0
+* A development PC setup with >= 0.7.0 software (development branch latest)
+* A Connect 4 game board and pieces
+* At least one Baxter Electric Gripper
 
-Check out the Baxter MoveIt configuration package into your [ROS workspace](http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment) (follow Catkin or rosbuild tab instructions accordingly)]
+Check out the baxter_sandbox software (where Connect 4 demo is hosted) into your ROS workspace
 ```bash
     $ cd ~/ros_ws/src
     $ git clone https://github.com/ros-planning/moveit_robots.git
