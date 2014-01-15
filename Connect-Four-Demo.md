@@ -19,7 +19,7 @@ This demonstration allows Baxter to play Connect 4!
 * A development PC setup with >= 0.7.0 software (development branch latest)
 * A Connect 4 game board and pieces
 * At least one Baxter Electric Gripper
-* A game piece feeder (instructions for building below)
+* A game piece feeder ([[instructions for building below|Connect Four Demo#creating-the-piece-feeder]])
 
 Check out the baxter_sandbox software (where Connect 4 demo is hosted) into your ROS workspace
 ```bash
