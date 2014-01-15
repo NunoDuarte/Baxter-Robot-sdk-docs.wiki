@@ -52,8 +52,14 @@ Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], e
 The shape (particularly the lips around the edges) of the Connect 4 game pieces required some modification of the gripper fingertips allowing Baxter to grasp the pieces solidly.
 
 To do this, simply file down plastic fingertips allowing the parallel gripper to close solidly on the center of the piece.
-![Gripper Filed 1](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_gripper_1.png)
+![Gripper Filed 1](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_gripper_1.png)  
+
 ![Gripper Filed 2](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_gripper_2.png)
+
+Test the fit of the gripper, making sure that the piece has a solid grasp using the gripper_cuff_control example:
+```bash
+    $ rosrun baxter_examples gripper_cuff_control.py
+```
 
 ## Interfaces
 ### ROS APIs
