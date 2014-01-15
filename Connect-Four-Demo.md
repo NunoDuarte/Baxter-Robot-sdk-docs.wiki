@@ -39,7 +39,7 @@ Run `catkin_make` to build the new additions in your ROS workspace
 ```
 
 ## Overview
-Connect Four is a two player turn based game where the objective is for a player to align four game pieces either horizontally, vertically or diagonally in the 7x6 game board. This demonstration was inspired by [Victor Allis' Masters Thesis - A Knowledge-based Approach of Connect-Four](http://www.informatik.uni-trier.de/~fernau/DSL0607/Masterthesis-Viergewinnt.pdf) (although Baxter is currently not nearly this good!), during a one week hackathon.  
+Connect Four is a two player, turn based game, where each player tries to align four game pieces either horizontally, vertically or diagonally in the 7x6 game board. This demonstration was inspired by [Victor Allis' Masters Thesis - A Knowledge-based Approach of Connect-Four](http://www.informatik.uni-trier.de/~fernau/DSL0607/Masterthesis-Viergewinnt.pdf) (although Baxter is currently not nearly this good!), during a one week hackathon.  
 
 This demonstration exemplifies Baxter's SDK 0.7 software advances, including manipulation/accuracy improvements, as well as OpenCV usage for perception of the board state, and a minimax strategy implementation.
 
@@ -85,6 +85,13 @@ It is advised to use double sided tape to prevent the game board/feeder from mov
 ![Game Board Tape](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_board_1.png)
 ![Piece Feeder Tape](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_3.png)
 
+### Software Setup
+
+#### Starting/Configuring the Perception
+Start the vision from an [[RSDK terminal session|RSDK shell]], making sure to define which hand camera we will use, ex:
+```bash
+    $ rosrun connect_four connect_vision.py -l right
+```
 
 ## Interfaces
 ### ROS APIs
