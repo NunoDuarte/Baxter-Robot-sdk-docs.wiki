@@ -56,10 +56,11 @@ To do this, simply file down plastic fingertips allowing the parallel gripper to
 
 ![Gripper Filed 2](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_gripper_2.png)
 
-Test the fit of the gripper, making sure that the piece has a solid grasp using the gripper_cuff_control example:
+During modification, test that the gripper has a solid grasp on the piece using the gripper_cuff_control example:
 ```bash
     $ rosrun baxter_examples gripper_cuff_control.py
 ```
+### Creating the piece feeder
 
 ## Interfaces
 ### ROS APIs
