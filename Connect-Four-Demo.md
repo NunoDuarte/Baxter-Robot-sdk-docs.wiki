@@ -93,6 +93,12 @@ Start the vision from an [[RSDK terminal session|RSDK shell]], making sure to de
     $ rosrun connect_four connect_vision.py -l right
 ```
 
+Resulting in the connect four vision gui being launched
+
+![Vision 1](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_1.png)
+
+
+
 ## Interfaces
 ### ROS APIs
 _See the [[API Reference|API Reference]] page for details._  
