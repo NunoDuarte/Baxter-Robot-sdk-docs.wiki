@@ -11,7 +11,7 @@ This demonstration allows Baxter to play Connect 4!
 
 ## Installation/Prerequisites
 **Required:**
-* A Baxter Robot with a SDK software version >= 0.7.0
+* [A Baxter Robot with a SDK software version >= 0.7.0](https://github.com/RethinkRobotics/sdk-docs/wiki/Installing-the-Research-SDK)
 * A development PC setup with >= 0.7.0 software (development branch latest)
 * A Connect 4 game board and pieces
 * At least one Baxter Electric Gripper
