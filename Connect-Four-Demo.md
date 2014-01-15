@@ -66,9 +66,14 @@ It will be necessary to create a feeder which will provide Baxter with pieces fo
 
 ![Piece Feeder 1](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_1.png)
 ![Piece Feeder 2](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_2.png)
-![Piece Feeder 3](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_3.png)
 ![Piece Feeder 4](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_4.png)
 
+The end of the extruded portion was bent, to stop the pieces from further rolling
+
+![Piece Feeder 5](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_5.png)
+
+Adding the rubber finger tip over this allowed for a gentle stop
+![Piece Feeder 6](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_6.png)
 
 ## Interfaces
 ### ROS APIs
