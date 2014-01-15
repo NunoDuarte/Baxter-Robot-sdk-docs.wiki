@@ -62,7 +62,8 @@ During modification, test that the gripper has a solid grasp on the piece using 
 ### Creating the piece feeder
 It will be necessary to create a feeder which will provide Baxter with pieces for grasping in a static location.
 
-80x20 was used to create a feeder which will backfill the  pieces some static location:
+80x20 was used to create a feeder which will backfill the  pieces some static location -  
+
 ![Piece Feeder 1](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_1.png)
 ![Piece Feeder 2](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_2.png)
 ![Piece Feeder 3](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_3.png)
