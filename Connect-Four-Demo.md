@@ -39,7 +39,8 @@ Run `catkin_make` to build the new additions in your ROS workspace
 ```
 
 ## Overview
-Connect Four is a two player turn based game where the objective is for a player to align four game pieces either horizontally, vertically or diagonally in the 7x6 game board. This demonstration was inspired by [Victor Allis' Masters Thesis - A Knowledge-based Approach of Connect-Four](http://www.informatik.uni-trier.de/~fernau/DSL0607/Masterthesis-Viergewinnt.pdf) (although Baxter is currently not nearly this good!).  
+Connect Four is a two player turn based game where the objective is for a player to align four game pieces either horizontally, vertically or diagonally in the 7x6 game board. This demonstration was inspired by [Victor Allis' Masters Thesis - A Knowledge-based Approach of Connect-Four](http://www.informatik.uni-trier.de/~fernau/DSL0607/Masterthesis-Viergewinnt.pdf) (although Baxter is currently not nearly this good!), during a one week hackathon.  
+
 This demonstration exemplifies Baxter's SDK 0.7 software advances, including manipulation/accuracy improvements, as well as OpenCV usage for perception of the board state, and a minimax strategy implementation.
 
 ## Tutorial
