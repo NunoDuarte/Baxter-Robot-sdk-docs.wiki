@@ -3,11 +3,15 @@
 This demonstration allows Baxter to play Connect 4!
 
 * [[Installation/Prerequisites|Connect Four Demo#installationprerequisites]]
+* [[Video|Connect Four Demo#video]]
 * [[Overview|Connect Four Demo#overview]]
 * [[Tutorial|Connect Four Demo#tutorial]]
 * [[Interfaces|Connect Four Demo#interfaces]]
 * [[Related Examples/Tutorials|Connect Four Demo#related-examplestutorials]]
 * [[Troubleshooting|Connect Four Demo#troubleshooting]]
+
+## Video
+[![ScreenShot](http://img.youtube.com/vi/<G2-4WFr9-X0>/0.jpg)](http://youtu.be/G2-4WFr9-X0)
 
 ## Installation/Prerequisites
 **Required:**
@@ -34,7 +38,10 @@ Run `catkin_make` to build the new additions in your ROS workspace
 ```
 
 ## Overview
-Placeholder
+Connect Four is a two player turn based game where the objective is for a player to align four game pieces either horizontally, vertically or diagonally in the 7x6 game board. This demonstration was inspired by [Victor Allis' Masters Thesis - A Knowledge-based Approach of Connect-Four](http://www.informatik.uni-trier.de/~fernau/DSL0607/Masterthesis-Viergewinnt.pdf) (although currently not nearly as good!).  
+This demonstration exemplifies Baxter's SDK 0.7 software advances, including manipulation/accuracy improvements, as well as OpenCV usage for perception of the board state, and a minimax strategy implementation.
+
+## Video
 
 ## Tutorial
 Placeholder
