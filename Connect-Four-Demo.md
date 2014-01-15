@@ -19,9 +19,14 @@ This demonstration allows Baxter to play Connect 4!
 Check out the baxter_sandbox software (where Connect 4 demo is hosted) into your ROS workspace
 ```bash
     $ cd ~/ros_ws/src
-    $ git clone https://github.com/RethinkRobotics/baxter_sandbox.git
+    $ git clone https://github.com/RethinkRobotics/baxter_sandbox.git  
 ```
-Run `catkin_make` to make the new additions to your ROS workspace
+This demo requires the ability to specify the precision of joint position moves. This is availble in the development of the baxter_interface repository.
+```bash
+    $ cd ~/ros_ws/src/baxter_interface
+    $ git checkout development
+```
+Run `catkin_make` to build the new additions in your ROS workspace
 ```bash
     $ cd ~/ros_ws/
     $ ./baxter.sh
@@ -56,4 +61,3 @@ Restart the demo recording new goal points. Make sure that the arm is capable of
 The vision portion of the program is not configured correctly.
 
 Please verify that the ROI of the board (dragging the blue circles overlaid on the image to the corners of the game board), that the board slots line up with the projected image grid, and that the gain is set (sliding the gain slider) so that the pieces are identified on the red and yellow masks accurately (lighting dependent).
-
