@@ -19,6 +19,7 @@ This demonstration allows Baxter to play Connect 4!
 * A development PC setup with >= 0.7.0 software (development branch latest)
 * A Connect 4 game board and pieces
 * At least one Baxter Electric Gripper
+* A game piece feeder (instructions for building below)
 
 Check out the baxter_sandbox software (where Connect 4 demo is hosted) into your ROS workspace
 ```bash
@@ -38,13 +39,21 @@ Run `catkin_make` to build the new additions in your ROS workspace
 ```
 
 ## Overview
-Connect Four is a two player turn based game where the objective is for a player to align four game pieces either horizontally, vertically or diagonally in the 7x6 game board. This demonstration was inspired by [Victor Allis' Masters Thesis - A Knowledge-based Approach of Connect-Four](http://www.informatik.uni-trier.de/~fernau/DSL0607/Masterthesis-Viergewinnt.pdf) (although currently not nearly as good!).  
+Connect Four is a two player turn based game where the objective is for a player to align four game pieces either horizontally, vertically or diagonally in the 7x6 game board. This demonstration was inspired by [Victor Allis' Masters Thesis - A Knowledge-based Approach of Connect-Four](http://www.informatik.uni-trier.de/~fernau/DSL0607/Masterthesis-Viergewinnt.pdf) (although Baxter is currently not nearly this good!).  
 This demonstration exemplifies Baxter's SDK 0.7 software advances, including manipulation/accuracy improvements, as well as OpenCV usage for perception of the board state, and a minimax strategy implementation.
 
-## Video
-
 ## Tutorial
-Placeholder
+Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], ex:
+```bash
+    $ rosrun baxter_tools enable_robot.py -e
+```
+
+### Modifying Baxter's Fingertips
+The shape (particularly the lips around the edges) of the Connect 4 game pieces required some modification of the gripper fingertips allowing Baxter to grasp the pieces solidly.
+
+To do this, simply file down plastic fingertips allowing the parallel gripper to close solidly on the center of the piece.
+[![Gripper Filed 1](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_gripper_1.png)]
+[![Gripper Filed 2](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_gripper_2.png)]
 
 ## Interfaces
 ### ROS APIs
