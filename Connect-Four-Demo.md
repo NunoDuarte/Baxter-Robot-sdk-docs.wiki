@@ -39,7 +39,8 @@ Run `catkin_make` to build the new additions in your ROS workspace
 ```
 
 ## Overview
-Connect Four is a two player turn based game where the objective is for a player to align four game pieces either horizontally, vertically or diagonally in the 7x6 game board. This demonstration was inspired by [Victor Allis' Masters Thesis - A Knowledge-based Approach of Connect-Four](http://www.informatik.uni-trier.de/~fernau/DSL0607/Masterthesis-Viergewinnt.pdf) (although Baxter is currently not nearly this good!).  
+Connect Four is a two player, turn based game, where each player tries to align four game pieces either horizontally, vertically or diagonally in the 7x6 game board. This demonstration was inspired by [Victor Allis' Masters Thesis - A Knowledge-based Approach of Connect-Four](http://www.informatik.uni-trier.de/~fernau/DSL0607/Masterthesis-Viergewinnt.pdf) (although Baxter is currently not nearly this good!), during a one week hackathon.  
+
 This demonstration exemplifies Baxter's SDK 0.7 software advances, including manipulation/accuracy improvements, as well as OpenCV usage for perception of the board state, and a minimax strategy implementation.
 
 ## Tutorial
@@ -47,8 +48,9 @@ Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], e
 ```bash
     $ rosrun baxter_tools enable_robot.py -e
 ```
+### Hardware Setup
 
-### Modifying Baxter's Fingertips
+#### Modifying Baxter's Fingertips
 The shape (particularly the lips around the edges) of the Connect 4 game pieces required some modification of the gripper fingertips allowing Baxter to grasp the pieces solidly.
 
 To do this, simply file down plastic fingertips allowing the parallel gripper to close solidly on the center of the piece.
@@ -59,7 +61,7 @@ During modification, test that the gripper has a solid grasp on the piece using 
 ```bash
     $ rosrun baxter_examples gripper_cuff_control.py
 ```
-### Creating the game piece feeder
+#### Creating the game piece feeder
 It will be necessary to create a feeder which will provide Baxter with pieces for grasping in a static location.
 
 80x20 was used to create a feeder which will backfill the  pieces some static location -  
@@ -73,16 +75,23 @@ The end of the extruded portion was bent, to stop the pieces from further rollin
 ![Piece Feeder 5](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_5.png)
 ![Piece Feeder 6](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_6.png)
 
-### Board and Feeder Placement
+#### Board and Feeder Placement
 Choosing an appropriate location for the game board and feeder is important due to Baxter's manipulation space.
 
-Place the game board and feeder in a location where Baxter will be able to manipulate pieces into each of the board slots (Adding 10cm for approach/retreats in the Z-axis), and pick game pieces appropriately.
+Place the game board and feeder in a location where Baxter will be able to manipulate pieces into each of the board slots (Adding 10cm for approach/retreats in the Z-axis), and pick game pieces appropriately. Grasping the limb and entering it into zero-g mode should allow you to verify these locations.
 
 It is advised to use double sided tape to prevent the game board/feeder from moving during play.  
 
 ![Game Board Tape](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_board_1.png)
 ![Piece Feeder Tape](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_3.png)
 
+### Software Setup
+
+#### Starting/Configuring the Perception
+Start the vision from an [[RSDK terminal session|RSDK shell]], making sure to define which hand camera we will use, ex:
+```bash
+    $ rosrun connect_four connect_vision.py -l right
+```
 
 ## Interfaces
 ### ROS APIs
