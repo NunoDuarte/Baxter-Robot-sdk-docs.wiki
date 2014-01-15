@@ -19,7 +19,7 @@ This demonstration allows Baxter to play Connect 4!
 * A development PC setup with >= 0.7.0 software (development branch latest)
 * A Connect 4 game board and pieces
 * At least one Baxter Electric Gripper
-* A game piece feeder ([[instructions for building below|Connect Four Demo#creating-the-piece-feeder]])
+* A game piece feeder ([[instructions for building below|Connect Four Demo#creating-the-game-piece-feeder]])
 
 Check out the baxter_sandbox software (where Connect 4 demo is hosted) into your ROS workspace
 ```bash
@@ -59,7 +59,7 @@ During modification, test that the gripper has a solid grasp on the piece using 
 ```bash
     $ rosrun baxter_examples gripper_cuff_control.py
 ```
-### Creating the piece feeder
+### Creating the game piece feeder
 It will be necessary to create a feeder which will provide Baxter with pieces for grasping in a static location.
 
 80x20 was used to create a feeder which will backfill the  pieces some static location -  
@@ -72,6 +72,17 @@ The end of the extruded portion was bent, to stop the pieces from further rollin
 
 ![Piece Feeder 5](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_5.png)
 ![Piece Feeder 6](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_6.png)
+
+### Board and Feeder Placement
+Choosing an appropriate location for the game board and feeder is important due to Baxter's manipulation space.
+
+Place the game board and feeder in a location where Baxter will be able to manipulate pieces into each of the board slots (Adding 10cm for approach/retreats in the Z-axis), and pick game pieces appropriately.
+
+It is advised to use double sided tape to prevent the game board/feeder from moving during play.  
+
+![Game Board Tape](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_board_1.png)
+![Piece Feeder Tape](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_3.png)
+
 
 ## Interfaces
 ### ROS APIs
