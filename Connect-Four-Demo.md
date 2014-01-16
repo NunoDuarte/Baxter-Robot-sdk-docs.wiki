@@ -108,19 +108,19 @@ Click and drag all four corners corners of the ROI (Region Of Interest) selector
 
 Resulting in  
 
-![Vision 3](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_3.png)
+![Vision 4](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_4.png)
 
 The 'Yellow' subwindow describes the perceived yellow game pieces. This is done in HSV space, identifying yellow pixels based on a chosen hue range.
-![Vision 4](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_4.png)
+![Vision yellow](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_yellow.png)
 
 Likewise, the 'Red' subwindow describes observed red game pieces.
-![Vision 4](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_4.png)
+![Vision red](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_red.png)
 
 Because we have a known grid size, 7x6, and a user selected ROI describing the whole of the game board, the perception is done by counting the observed yellow/red pixels in each grid location. We then threshold (configurable with the slider on the main window) on the total count of pixels per grid location.
 
 The result is overlaid on the following image
 
-![Vision 4](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_4.png)
+![Vision Board](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_board_state.png)
 
 
 
