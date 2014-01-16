@@ -136,27 +136,32 @@ After starting the vision as shown above, from another [[RSDK terminal session|R
     # We will use the right arm, where Baxter is playing with the red pieces
     $ rosrun connect_four connect_game.py -l right -c red
 ```
+
 There are four limb configurations the player will need to specify, the camera location (where the game board can be observed through the hand camera), the game piece pick location (from the feeder), the left most board location (from Baxter's perspective), and the right most board location.
 
 These locations will be saved to a file for convenience for future games.
 
 You will be prompted to use these previously specified locations:
- ```bash
-Would you like to use the previously found pick and place locations (y/n)?
+
+```bash
+    Would you like to use the previously found pick and place locations (y/n)?
 ```
 
 Specifying 'y' will jump you to the start of the game.
 
 Specifying 'n' will allow you to record the required locations for your setup.
- ```bash
-Move right arm into a location allowing the camera to see the board - press Circle button to confirm
+
+```bash
+    Move right arm into a location allowing the camera to see the board - press Circle button to confirm
 ```
+
 The circle button here, refers to the circle button on the cuff on the chosen limb.
 
 Likewise, you will specify the game piece pick location with the circle button. The gripper will grasp your game piece.
 
-You will then be prompted to
- ```bash
+You will then be prompted to:
+
+```bash
 Move Gripper into left most drop slot - press Dash button to record
 ```
 Move the limb so that the held game piece is just inside the left most (from Baxter's perspective) drop slot, where if released would result in a successful placement. Press the dash button.
@@ -182,7 +187,6 @@ _See the [[API Reference|API Reference]] page for details._
 [baxter_core_msgs/JointCommand]
 * Baxter Hand Cameras - /cameras/\<left/right\>\_hand_camera/image  
 [sensor_msgs/Image]
-* 
 
 ## Related Examples/Tutorials
 * [Joint Position File Playback Example](https://github.com/RethinkRobotics/sdk-docs/wiki/Joint-Position-Example)
