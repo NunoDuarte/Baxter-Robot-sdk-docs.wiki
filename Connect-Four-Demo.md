@@ -99,7 +99,7 @@ Resulting in the connect four vision gui being launched
 
 ![Vision 1](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_1.png)
 
-Grasp the cuff, placing Baxter's hand camera in a location where he will be able to see all placements locations on the board (such as above).
+Grasp the cuff, placing Baxter's hand camera in a location where he will be able to see all placements locations on the board (such as above). Be sure that the fingers or a grasped game piece will not occlude the board.
 
 Click and drag all four corners corners of the ROI (Region Of Interest) selector (green quadrilateral) to locations at the edge of the game board.
 
@@ -118,11 +118,15 @@ Likewise, the 'Red' subwindow describes observed red game pieces.
 
 Because we have a known grid size, 7x6, and a user selected ROI describing the whole of the game board, the perception is done by counting the observed yellow/red pixels in each grid location. We then threshold (configurable with the slider on the main window) on the total count of pixels per grid location.
 
-The result is overlaid on the following image
+The result is overlaid on the following image. The numbers 1 and 2 denote that Baxter has seen the placed pieces.
 
 ![Vision Board](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_board_state.png)
 
+This exact structure 7x6 matrix, is published on the topic ```/vision/connect_four_state``` as a string, where 0's denote unoccupied, 1 denoting red, 2 denoting yellow.
 
+**Important Note: ** You may need to adjust the gain for the camera based on the lighting. This has been provided through a slider at the top of the main window. Adjust this to a level where the yellow and red subwindows look to be observing the game pieces regularly.
+
+**Important Note: ** You will need to adjust the ROI so that in the 'Board State' window's grid is filled accurately with the actual game board locations. Making sure that the locations do not cross into multiple grid locations as this will cause false positives.
 
 ## Interfaces
 ### ROS APIs
