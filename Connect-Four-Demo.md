@@ -126,9 +126,9 @@ The result is overlaid on the following image. The numbers 1 and 2 denote that B
 
 This exact structure 7x6 matrix, is published on the topic ```/vision/connect_four_state``` as a string, where 0's denote unoccupied, 1 denoting red, 2 denoting yellow.
 
-**Important Note: ** You may need to adjust the gain for the camera based on the lighting. This has been provided through a slider at the top of the main window. Adjust this to a level where the yellow and red subwindows look to be observing the game pieces regularly.
+**Important Note:**  You may need to adjust the gain for the camera based on the lighting. This has been provided through a slider at the top of the main window. Adjust this to a level where the yellow and red subwindows look to be observing the game pieces regularly.
 
-**Important Note: ** You will need to adjust the ROI so that in the 'Board State' window's grid is filled accurately with the actual game board locations. Making sure that the locations do not cross into multiple grid locations as this will cause false positives.
+**Important Note:** You will need to adjust the ROI so that in the 'Board State' window's grid is filled accurately with the actual game board locations. Making sure that the locations do not cross into multiple grid locations as this will cause false positives.
 
 ## Interfaces
 ### ROS APIs
