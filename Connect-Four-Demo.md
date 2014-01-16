@@ -187,6 +187,10 @@ _See the [[API Reference|API Reference]] page for details._
 [baxter_core_msgs/JointCommand]
 * Baxter Hand Cameras - /cameras/\<left/right\>\_hand_camera/image  
 [sensor_msgs/Image]
+* IK Solver Service: `/ExternalTools/<limb>/PositionKinematicsNode/IKService`
+
+### baxter_interface APIs
+* Limb class: `limb.py`
 
 ## Related Examples/Tutorials
 * [Joint Position File Playback Example](https://github.com/RethinkRobotics/sdk-docs/wiki/Joint-Position-Example)
@@ -196,9 +200,9 @@ _See the [[API Reference|API Reference]] page for details._
 ### The arm is moving oddly/colliding with the board/table  
 It is possible that the IK solutions found may have resulted in an 'elbow down' configuration causing the motion between positions to be large causing the collision.
 
-Restart the demo recording new goal points. Make sure that the arm is capable of reaching 5cm above the board across all positions while grabbing the robot in zero-g mode.
+Restart the demo recording new joint configurations. Make sure that the arm is capable of reaching 5cm above the board across all positions while holding the limb in zero-g mode.
 
-### Baxter is not seeing the user moves  
+### Baxter is not seeing the user moves or seeing moves that didn't happen.  
 The vision portion of the program is not configured correctly.
 
-Please verify that the ROI of the board (dragging the blue circles overlaid on the image to the corners of the game board), that the board slots line up with the projected image grid, and that the gain is set (sliding the gain slider) so that the pieces are identified on the red and yellow masks accurately (lighting dependent).
+Please verify that the ROI (dragging the blue circles overlaid on the image to the corners of the game board) of the board slots line up with the projected image grid ('Board State' subwindow), and that the gain is set (sliding the gain slider) so that the pieces are identified in the red and yellow subwindows accurately (lighting dependent).
