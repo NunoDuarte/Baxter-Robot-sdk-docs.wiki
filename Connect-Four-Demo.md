@@ -130,13 +130,59 @@ This exact structure 7x6 matrix, is published on the topic ```/vision/connect_fo
 
 **Important Note:** You will need to adjust the ROI so that in the 'Board State' window's grid is filled accurately with the actual game board locations. Making sure that the locations do not cross into multiple grid locations as this will cause false positives.
 
+#### Running a New Game
+After starting the vision as shown above, from another [[RSDK terminal session|RSDK shell]], start a new Connect Four game, defining which limb you will be using, as well as the color of Baxter's game pieces, ex:
+```bash
+    # We will use the right arm, where Baxter is playing with the red pieces
+    $ rosrun connect_four connect_game.py -l right -c red
+```
+There are four limb configurations the player will need to specify, the camera location (where the game board can be observed through the hand camera), the game piece pick location (from the feeder), the left most board location (from Baxter's perspective), and the right most board location.
+
+These locations will be saved to a file for convenience for future games.
+
+You will be prompted to use these previously specified locations:
+ ```bash
+Would you like to use the previously found pick and place locations (y/n)?
+```
+
+Specifying 'y' will jump you to the start of the game.
+
+Specifying 'n' will allow you to record the required locations for your setup.
+ ```bash
+Move right arm into a location allowing the camera to see the board - press Circle button to confirm
+```
+The circle button here, refers to the circle button on the cuff on the chosen limb.
+
+Likewise, you will specify the game piece pick location with the circle button. The gripper will grasp your game piece.
+
+You will then be prompted to
+ ```bash
+Move Gripper into left most drop slot - press Dash button to record
+```
+Move the limb so that the held game piece is just inside the left most (from Baxter's perspective) drop slot, where if released would result in a successful placement. Press the dash button.
+
+Do the same for the right most drop slot.
+
+The manipulation portion will then be able to create/segment a vector across the top of the game board identifying the other place locations. It will also use the IK solver service to find an appropriate approach for the piece pick location, and each of the place locations 5cm above in the z-axis.
+
+The hand camera will then go back to the camera observation location, prompting you to validate the ROI. This simply allows you to make any final adjustments so that the 'Board State' window is appropriately populated.
+
+You will then enter your name and a difficulty level (1-4). This difficulty level describes the depth of recursion in which Baxter will explore the search tree in the minimax implementation. 1 being the easiest, 4 being the hardest. Please feel free to make this demo better by submitting pulls with improvements in Baxter's gameplay!!
+
+Lastly, you will choose who will go first.
+
+That's it! Game on!
+
+If you come across any issues please see the below troubleshooting section, or post to the forum!
+
 ## Interfaces
 ### ROS APIs
 _See the [[API Reference|API Reference]] page for details._  
 * Joint Position Commands - /robot/limb/\<left/right\>/joint_command  
-[baxter_core_msgs/JointCommand]  
+[baxter_core_msgs/JointCommand]
 * Baxter Hand Cameras - /cameras/\<left/right\>\_hand_camera/image  
 [sensor_msgs/Image]
+* 
 
 ## Related Examples/Tutorials
 * [Joint Position File Playback Example](https://github.com/RethinkRobotics/sdk-docs/wiki/Joint-Position-Example)
