@@ -99,6 +99,29 @@ Resulting in the connect four vision gui being launched
 
 ![Vision 1](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_1.png)
 
+Grasp the cuff, placing Baxter's hand camera in a location where he will be able to see all placements locations on the board (such as above).
+
+Click and drag all four corners corners of the ROI (Region Of Interest) selector (green quadrilateral) to locations at the edge of the game board.
+
+![Vision 2](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_2.png)
+![Vision 3](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_3.png)
+
+Resulting in  
+
+![Vision 3](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_3.png)
+
+The 'Yellow' subwindow describes the perceived yellow game pieces. This is done in HSV space, identifying yellow pixels based on a chosen hue range.
+![Vision 4](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_4.png)
+
+Likewise, the 'Red' subwindow describes observed red game pieces.
+![Vision 4](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_4.png)
+
+Because we have a known grid size, 7x6, and a user selected ROI describing the whole of the game board, the perception is done by counting the observed yellow/red pixels in each grid location. We then threshold (configurable with the slider on the main window) on the total count of pixels per grid location.
+
+The result is overlaid on the following image
+
+![Vision 4](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_vision_4.png)
+
 
 
 ## Interfaces
