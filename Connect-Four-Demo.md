@@ -5,6 +5,7 @@ This demonstration allows Baxter to play Connect 4!
 * [[Installation/Prerequisites|Connect Four Demo#installationprerequisites]]
 * [[Video|Connect Four Demo#video]]
 * [[Overview|Connect Four Demo#overview]]
+* [[Hardware Setup|Connect Four Demo#hardware-setup]]
 * [[Tutorial|Connect Four Demo#tutorial]]
 * [[Interfaces|Connect Four Demo#interfaces]]
 * [[Related Examples/Tutorials|Connect Four Demo#related-examplestutorials]]
@@ -43,11 +44,7 @@ Connect Four is a two player, turn based game, where each player tries to align 
 
 This demonstration exemplifies Baxter's SDK 0.7 software advances, including manipulation/accuracy improvements, as well as OpenCV usage for perception of the board state, and a minimax strategy implementation.
 
-## Tutorial
-Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], ex:
-```bash
-    $ rosrun baxter_tools enable_robot.py -e
-```
+
 ### Hardware Setup
 
 #### Modifying Baxter's Fingertips
@@ -85,7 +82,12 @@ It is advised to use double sided tape to prevent the game board/feeder from mov
 ![Game Board Tape](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_board_1.png)
 ![Piece Feeder Tape](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_feeder_3.png)
 
-### Software Setup
+## Tutorial
+### Running the Demo
+Verify that the robot is enabled from an [[RSDK terminal session|RSDK shell]], ex:
+```bash
+    $ rosrun baxter_tools enable_robot.py -e
+```
 
 #### Starting/Configuring the Perception
 Start the vision from an [[RSDK terminal session|RSDK shell]], making sure to define which hand camera we will use, ex:
