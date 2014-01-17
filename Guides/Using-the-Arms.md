@@ -8,7 +8,7 @@ _Include, various types of control/sensing. Joint Control modes._
   * [[API Reference | API Reference#arm-joints]]
   * [[Examples | Using the Arms#examples]]
   * [[Tools | Using the Arms#tools]]
-  * ( [[Demos | Using the Arms#demos]] )
+  * [[Demos | Using the Arms#demos]]
 * [[Tutorials/Walkthroughs | Using the Arms#tutorialswalkthroughs]]
 * [[Articles | Using the Arms#articles]]
 * [[Hardware Info / Specs | Using the Arms#hardware-info]]
@@ -58,7 +58,8 @@ Joint trajectory action interface class (`joint_trajectory_action_server.py`)
   - [[Tare]] - Light arm re-zeroing _(Can run approx. weekly, at constant daily use)_
   - [[Calibration]] - Arm sensor re-calibration _(Can run approx. monthly, with daily use)_
 
-### (Demos)
+### Demos
+* [[Connect Four Demo|Connect-Four-Demo]] - Play Connect Four with Baxter!
 
 ## Learning More
 ### Tutorials/Walkthroughs

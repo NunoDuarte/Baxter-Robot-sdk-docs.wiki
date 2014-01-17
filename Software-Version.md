@@ -25,7 +25,7 @@ There are two ways to check this:
 2. Look for the "closest" tag in your git checkout:
     ```bash
     $ cd ~/ros_ws/src
-    $ cd 'baxter' OR 'baxter_common' OR 'baxter_examples' OR 'baxter_inteface' OR 'baxter_tools'
+    $ cd 'baxter' # OR 'baxter_common' OR 'baxter_examples' OR 'baxter_inteface' OR 'baxter_tools'
     $ git describe
     v0.7.0-g01afa20
     ```
