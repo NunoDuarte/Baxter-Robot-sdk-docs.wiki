@@ -12,7 +12,7 @@ This demonstration allows Baxter to play Connect 4!
 * [[Troubleshooting|Connect Four Demo#troubleshooting]]
 
 ## Video
-[![ScreenShot](http://img.youtube.com/vi/<G2-4WFr9-X0>/0.jpg)](http://youtu.be/G2-4WFr9-X0)
+[![Youtube Screenshot](https://github.com/RethinkRobotics/sdk-docs/wiki/media/connect_four_youtube.png)](http://youtu.be/65HvMaUKnf4)
 
 ## Installation/Prerequisites
 **Required:**
