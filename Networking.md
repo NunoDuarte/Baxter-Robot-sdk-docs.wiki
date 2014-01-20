@@ -51,7 +51,8 @@ If you do not have a DHCP server or other networking infrastructure, or would ju
     Callout BIND, address 169.254.8.16 on interface eth0
     Successfully claimed IP address 169.254.8.16
     ```
-
+* Keep this Terminal running in the background.
+* Open a _New Terminal_ to continue.
 * Find the local hostname of the robot by running avahi-browse:
     ```bash
     $ avahi-browse -a -r  
