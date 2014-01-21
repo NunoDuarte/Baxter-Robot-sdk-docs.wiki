@@ -31,6 +31,7 @@ This demo requires the ability to specify the precision of joint position moves.
 ```bash
     $ cd ~/ros_ws/src/baxter_interface
     $ git checkout development
+    $ git pull
 ```
 Run `catkin_make` to build the new additions in your ROS workspace
 ```bash
