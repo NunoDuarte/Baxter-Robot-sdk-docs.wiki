@@ -657,7 +657,6 @@ _Turn On/Off Pneumatic Pressure/Airflow_
 `left_pneumatic`, `right_pneumatic`  
 `/robot/digital_io/<side>_pneumatic/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 +   This is how to use the pneumatic message.
-+   (it seems to turn on the suction)
 
 ### Camera Power
 **Component IDs:**
