@@ -148,8 +148,8 @@ Copy in the following scene describing a pillar
  0 0 0 1
  0 0 0 0
  .
- # Save and exit.
 ```
+Save and exit.
 
 You can now import this scene from the **Scene Geometry** field selecting _Import From Text_
 
