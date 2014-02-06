@@ -137,8 +137,8 @@ We will now create a scene object in a text file to be imported into our environ
  $ gedit baxter_scenes/baxter_pillar.scene
 ```
 
+Copy in the following scene describing a pillar
 ```bash
- # Copy in the following scene describing a pillar
  pillar
  * pillar
  1
