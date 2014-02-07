@@ -14,28 +14,28 @@
 * Initialize your environment:  
 
 Navigate to the proper directory:
-    ```bash
+```bash
     $ cd ~/ros_ws
-    ```
+```
 
 For each new [Terminal](http://www.distrogeeks.com/using-terminal-ubuntu/),  Make sure you have edited your baxter.sh script, and then run:  
-    ```bash
+```bash
     $ ./baxter.sh
-    ```
+```
 
 For more details see [[Init your sdk environment|Installing-the-Research-SDK#Init-your-sdk-environment]]
 
 * Build and Install all the example code (only need to do this once):  
-    ```bash
+```bash
     $ catkin_make
     $ catkin_make install
-    ```
+```
 
 ### Run a program!
 Pick from any of the examples on the [[Example Programs]] page.
     
 * To run an example, use:
-    ```bash
+```bash
     $ rosrun <example_package> <example_program> [optional arguments]
-    ```
-    _**Tip:** Package names for most of the examples can be found under the 'ros_ws/src/baxter_examples' folder.  Use \<Tab\> to Auto-Complete names._
+```
+   _**Tip:**_ Package names for most of the examples can be found under the 'ros_ws/src/baxter_examples' folder.  Use \<Tab\> to Auto-Complete names.
