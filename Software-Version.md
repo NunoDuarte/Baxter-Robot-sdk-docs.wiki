@@ -73,3 +73,6 @@ You can also check the version of your grippers from the command line on your wo
 
    If this number does not match your Robot Software version (higher or lower), it is very important you update the Gripper Firmware in the [[Field Service Menu (FSM)]] right away.  Mismatched firmware can cause gripper jamming and errors.
 
+
+## Other Versions
+There are a couple other versions of mention for your [[Development Workstation Setup|Development Workstation Setup Instructions]].  You will want to make sure that these system or software versions meet the [[Recommended System Requirements|System requirements]].
