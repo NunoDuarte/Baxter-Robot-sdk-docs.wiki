@@ -23,6 +23,7 @@ If you do not have a DHCP server or other networking infrastructure, or would ju
 [[/media/RSDK_Network1.png|width=600px|height=600px]]
 
 ##### Avahi Configuration Steps:
+These steps assume your ethernet connection to the robot is on `eth0`.
 * Shutdown Baxter and disconnect ethernet cable.
 * Connect the laptop/workstation to Baxter using a Category-5 ethernet cable.
 * Power up Baxter.
@@ -30,18 +31,22 @@ If you do not have a DHCP server or other networking infrastructure, or would ju
     ```bash
     $ sudo ufw disable  
     ```
+
+* Turn off the Ubuntu Network-Manager to prevent interference:
+    - Go to the Networking Icon drop-down menu in the top-right of the Desktop.
+    - Make sure 'Enable Networking' is **unchecked** (if checked, select the option in the menu to disable)
+
 * Check status of eth0:
     ```bash
     $ ifconfig eth0  
     ```
-* Shutdown the ethernet connection on eth0:
-    ```bash
-    $ sudo ifconfig eth0 down  
-    ```
+    You should not see any IP addresses under 'inet'.
+
 * Use Avahi to designate an IP address to eth0 (do not close the terminal after running avahi-autoipd):
     ```bash
     $ sudo avahi-autoipd eth0  
     ```
+
 * Make sure an IP address is successfully claimed. eg:
     ```bash
     Found user 'avahi-autoipd' (UID 104) and group 'avahi-autoipd' (GID 111).
@@ -51,9 +56,11 @@ If you do not have a DHCP server or other networking infrastructure, or would ju
     Callout BIND, address 169.254.8.16 on interface eth0
     Successfully claimed IP address 169.254.8.16
     ```
-   _Keep this Terminal running in the background._
-* Open a _New Terminal_ to continue.
+    _Keep this Terminal running in the background._
+
+* Open a **New Terminal** to continue.
 * Find the local hostname of the robot by running avahi-browse:
+
     ```bash
     $ avahi-browse -a -r  
     ```
