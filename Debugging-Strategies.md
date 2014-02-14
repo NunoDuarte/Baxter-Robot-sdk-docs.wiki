@@ -20,7 +20,7 @@ What to do when something is just not right?  Here are some starter steps you ca
     - [rxbag (rosbag)](http://ros.org/wiki/rxbag) - Record, view, and playback ROS topics ([Command-line reference](http://ros.org/wiki/rxbag/Commandline))
     - [rxplot](http://ros.org/wiki/rxplot) - Plot ROS topics data on a simple graph (Numerical and boolean data)
 
----
+----
 <span id="Understanding the Problem">&nbsp;</span>
 ### Understanding the Problem
 As a Research SDK user you are in a more free-form environment than standard Baxter customers, and often will be dealing with hardware, software, and environment configurations all at the same time.  The first step in figuring out your problem is determing what type of problem it could be.
