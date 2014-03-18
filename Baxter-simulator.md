@@ -28,6 +28,10 @@ You have already downloaded and installed the Rethink Robotics SDK into a catkin
 ```
     $ cd ~/ros_ws/src
     $ git clone git@github.com:RethinkRobotics/baxter_simulator.git
+    # IMPORTANT EARLY-DEV-RELEASE STEPS:
+    $ cd baxter_simulator
+    $ git checkout early_interface_dev
+    $ cd ..
     $ wstool merge baxter_simulator/baxter_simulator.rosinstall
     $ wstool update
 ```
