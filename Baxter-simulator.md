@@ -1,4 +1,3 @@
-
 RSDK Wiki: http://github.com/RethinkRobotics/sdk-docs/wiki
 
 ## Repository Description
@@ -121,7 +120,7 @@ You should build xacro from source using the hydro branch:
 
    ```
    For additional information on the interfaces that are implemented with this release,
-   visit the [Instructions]() page.
+   visit the [Simulator - API](https://github.com/RethinkRobotics/sdk-docs/wiki/Baxter-simulator-API) page.
 
 ## Start MoveIt
 
