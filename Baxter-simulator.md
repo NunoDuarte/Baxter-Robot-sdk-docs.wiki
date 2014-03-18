@@ -1,5 +1,4 @@
-baxter_simulator
-=============
+
 RSDK Wiki: http://github.com/RethinkRobotics/sdk-docs/wiki
 
 ## Repository Description
