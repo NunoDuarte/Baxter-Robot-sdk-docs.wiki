@@ -1,4 +1,4 @@
-# ROS Topic API Reference
+
 This page serves as a lookup reference for all the hardware and functionality on the Baxter Research SDK robot's simulator. The main interface of the Baxter RSDK is via ROS Topics and Services, which you will find listed and described below along with other core information needed to interface with Baxter.
 
 ==========
