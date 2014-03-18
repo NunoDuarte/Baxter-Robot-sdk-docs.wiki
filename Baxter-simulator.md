@@ -35,7 +35,7 @@ You have already downloaded and installed the Rethink Robotics SDK into a catkin
     $ wstool merge baxter_simulator/baxter_simulator.rosinstall
     $ wstool update
 ```
-
+**IMPORTANT:** Make sure all simulator repositories update to their proper branch.
 
 * Known Issues
 
