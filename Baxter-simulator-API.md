@@ -1,4 +1,3 @@
-
 This page serves as a lookup reference for all the hardware and functionality on the Baxter Research SDK robot's simulator. The main interface of the Baxter RSDK is via ROS Topics and Services, which you will find listed and described below along with other core information needed to interface with Baxter.
 
 ==========
@@ -65,39 +64,39 @@ This page serves as a lookup reference for all the hardware and functionality on
 
 <!-- BELOW COMMENTED SECTION IS FOR EASY LINK CREATION -->
 <!--
-* [Enabling the Robot] (#Enable Robot)
-* [Tuck/Untuck Arms] (#Tuck/Untuck Arms)
-* [Joints](#Joints)
-    * [Arm Joints](#Arm Joints)
-    * [Head Joints](#Head Joints)
-* [Cartesian (Endpoint State)](#Cartesian)
-* [Sensors](#Sensors)
-    * [IR Range](#IR Range)
-    * [Sonar](#Sonar)
-* [Inputs and Outputs](#Inputs and Outputs)
-    * [Navigators](#Navigators)
-    * [Cuff Buttons](#Cuff Buttons)
-    * [LED Lights](#Lights)
-    * [Digital IO](#Digital IO)
-* [Cameras](#Cameras)
-* [LCD Screen (xdisplay)](#Screen (xdisplay\))
+* [Enabling the Robot] (#sEnable Robot)
+* [Tuck/Untuck Arms] (#sTuck/Untuck Arms)
+* [Joints](s#Joints)
+    * [Arm Joints](#sArm Joints)
+    * [Head Joints](#sHead Joints)
+* [Cartesian (Endpoint State)](#sCartesian)
+* [Sensors](#sSensors)
+    * [IR Range](#sIR Range)
+    * [Sonar](#sSonar)
+* [Inputs and Outputs](#sInputs and Outputs)
+    * [Navigators](#sNavigators)
+    * [Cuff Buttons](#sCuff Buttons)
+    * [LED Lights](#sLights)
+    * [Digital IO](#sDigital IO)
+* [Cameras](#sCameras)
+* [LCD Screen (xdisplay)](#sScreen (xdisplay\))
 -->
 ### Python Code API
 For the `baxter_interface` Python classes (built on top of the ROS API), please see the [Code API Reference](http://api.rethinkrobotics.com) page at: http://api.rethinkrobotics.com
 
 ***
 
-<span id="Enable Robot">&nbsp;</span>
+<span id="sEnable Robot">&nbsp;</span>
 ## Enable Robot
 Be sure that you 'Enable' the robot before attempting to control any of the joints.  The easiest method for controlling the robot is to use the `enable_robot.py` ROS executable found in the following example.
 *   [[Enable Robot Example]]
 
-<span id="Tuck/Untuck Arms">&nbsp;</span>
+<span id="sTuck/Untuck Arms">&nbsp;</span>
 ## Tuck/Untuck Arms
 A useful configuration for Baxter is the 'shipping pose' (the pose of Baxter's arms upon arrival). This configuration describes Baxter's arms tucked into a compact form for ease of movement through doorways etc. The easiest method for tucking/untucking the arms to/from the shipping pose is the example program 'tuck_arms.py' ROS executable:
 *   [[Tuck Arms Example]]
 
-<span id="Joints">&nbsp;</span>
+<span id="sJoints">&nbsp;</span>
 - - -
 - - -
 # Joints
@@ -109,10 +108,10 @@ Baxter has 7 joints (DoF) in each of its two arms and two more joints in its hea
 where the units for the position of a joint are in (rad), the units of velocity are in (rad/s) and the units of effort in each joint is in (Nm).
 
 The following sections cover the individual joint sensing and control in more detail:
-* [Arm Joints](#Arm Joints)
-* [Head Joints](#Head Joints)  
+* [Arm Joints](#sArm Joints)
+* [Head Joints](#sHead Joints)  
 
-<span id="Arm Joints">&nbsp;</span>
+<span id="sArm Joints">&nbsp;</span>
 ## Arm Joints  
 
 **Component IDs:**
@@ -213,7 +212,7 @@ Expand the joint trajectory controller's parameters by choosing `rethink_rsdk_jo
 
 Alternatively, these parameters can be set  [via a YAML file, command line, or programmatically (rospy, roscpp)](http://www.ros.org/wiki/rosparam#YAML_Format).
 
-<span id="Head Joints">&nbsp;</span>
+<span id="sHead Joints">&nbsp;</span>
 ## Head Joints
 #### Head Position and State
 The head state topic will give you the current `pan` angle (side-to-side) of the head and report boolean status flags if the robot is currently moving its head or nodding.  _Note: Flags may not report 'true' values until after the first respective movement command is sent. Even though the head nodding cannot be visualized in gazebo, the head state topic would indicate if the command is passed_  
@@ -256,7 +255,7 @@ _Nod Head_
 
 - - -
 - - -
-<span id="Cartesian">&nbsp;</span>
+<span id="sCartesian">&nbsp;</span>
 ## Cartesian (Endpoint State)
 ---
 Published at 100 Hz, the endpoint state topic provides the current Cartesian Position, Velocity and Effort at the endpoint for either limb.
@@ -269,11 +268,11 @@ _Note: The wrench and the twist values would be 0 for the simulated baxter since
 
 - - -
 - - -
-<span id="Sensors">&nbsp;</span>
+<span id="sSensors">&nbsp;</span>
 # Sensors
 ---
 
-<span id="IR Range">&nbsp;</span>
+<span id="sIR Range">&nbsp;</span>
 ## IR Range
 There are two IR Range sensors on each hand.  The sensor data is published on the tf frame `<side>_hand_range`, and points down the +x axis, as is convention for [rviz](http://ros.org/wiki/rviz/DisplayTypes/Range).
 
@@ -286,7 +285,7 @@ _Read Range Sensor Measurements_
 +   When the sensor goes beyond its max range, the invalid value of 65.5350036621(m) is published instead.  Users should check for valid measurements using the `min_range` and `max_range` fields.
 
 
-<span id="Sonar">&nbsp;</span>
+<span id="sSonar">&nbsp;</span>
 ## Sonar
 Mounted in a ring around the head are 12 sonar distance sensors.
 
@@ -310,18 +309,18 @@ _Read Sonar Point Cloud_
 
 - - -
 - - -
-<span id="Inputs and Outputs">&nbsp;</span>
+<span id="sInputs and Outputs">&nbsp;</span>
 # Inputs and Outputs
 ---
 
-<span id="Navigators">&nbsp;</span>
+<span id="sNavigators">&nbsp;</span>
 ## Navigators
 There are four Navigators on that are simulated as a QT plugin in the simulated baxter: two for each side of the torso and one for each arm.  Each Navigator is comprised of three push buttons, and an indexing scroll wheel.
 
 **Component IDs:**
 `left_itb`, `right_itb`, `torso_left_itb`, `torso_right_itb`
 
-<span id="Navigator Buttons">&nbsp;</span>
+<span id="sNavigator Buttons">&nbsp;</span>
 #### Navigator Input Buttons
 _Read Button States_  
 `/robot/itb/<component_id>/state` ([`baxter_core_msgs/ITBState`][baxter_core_msgs-ITBState])  
@@ -334,7 +333,7 @@ _Read Wheel Index_
 `/robot/itb/<component_id>/state` ([`baxter_core_msgs/ITBState`][baxter_core_msgs-ITBState])  
 +   The `wheel` field returns an integer between [0-255].  Each physical 'click' of the wheel corresponds to a +/-1 increment.  The value will loop when it goes above or below the bounds.  
 
-<span id="Navigator Lights">&nbsp;</span>
+<span id="sNavigator Lights">&nbsp;</span>
 #### Control Navigator Lights
 There are two sets of lights on each Navigator: the 'inner' light ring around the circular OK Button, and the 'outer' oval light ring around the entire Navigator.  Each light is identified by the 'Component ID' of its Navigator followed by `_light_inner` or `_light_outer`.
 
@@ -354,7 +353,7 @@ _Check State of LEDs_
 +   The `state` field will give you the current setting of the LED, ON(1) or OFF(0).
 _Note: The Navigator LED are not simulated in gazebo and hence viewing the lights go on and off is not possible. However, the topics mentioned above indicate the appropriate states of these lights.
 
-<span id="Shoulder Buttons">&nbsp;</span>
+<span id="sShoulder Buttons">&nbsp;</span>
 ## Shoulder Buttons
 There are two shoulder buttons on the back of the torso, one on each side.  The state of each button is published in a DigitalIOState message under its own topic (DigitalIOState constants: PRESSED==1, UNPRESSED==0).
 
@@ -366,7 +365,7 @@ _Read Button Pressed_
 +   The integer field `state` will read PRESSED (1) when the button is pressed down, and UNPRESSED (0) otherwise.
 
 
-<span id="Cuff Buttons">&nbsp;</span>
+<span id="sCuff Buttons">&nbsp;</span>
 ## Cuff Buttons
 The two buttons and one touch sensor in the cuff of each hand are simulated as QT push back buttons in gazebo.  The state of each button is published in a DigitalIOState message under its own topic (DigitalIOState constants: PRESSED==1, UNPRESSED==0).
 
@@ -396,7 +395,7 @@ _Read Grasp Button Pressed_
 `/robot/digital_io/<side>_upper_button/state` ([`baxter_core_msgs/DigitalIOState`][baxter_core_msgs-DigitalIOState])  
 +   Integer `state` will read PRESSED (1) when the button is pressed, and UNPRESSED (0) otherwise.
 
-<span id="Digital IO">&nbsp;</span>
+<span id="sDigital IO">&nbsp;</span>
 ## Digital IO
 ---
 _Read Digital Input State_  
@@ -424,7 +423,7 @@ Cuff Grasp Button: `left_upper_button`, `right_upper_button`
 _Note: The /robot/digital_io_states is not yet simulated to publish compiled states of the digital_io and the individual state topic of each of the navigator would furnish those information_
 - - -
 - - -
-<span id="Cameras">&nbsp;</span>
+<span id="sCameras">&nbsp;</span>
 ## Cameras
 ---
 You can access Baxter's two hand cameras and the head camera using the standard ROS image types and image_transport mechanism listed below. These cameras would show rendered images of the gazebo environment. Useful tools for using cameras in ROS include [[rviz]] and the [[image_view]] program.  
@@ -451,7 +450,7 @@ _Camera Intrinsics_
 
 - - -
 - - -
-<span id="Screen (xdisplay)">&nbsp;</span>
+<span id="sScreen (xdisplay)">&nbsp;</span>
 ## Screen (xdisplay)
 ---
 Images can be displayed on Baxter's LCD screen by publishing the image data as a ROS `sensor_msgs/Image`.  
@@ -471,7 +470,7 @@ For more information on the working of each example with the simulator refer [he
 
 ***
 
-<span id="Troubleshoot">&nbsp;</span>
+<span id="sTroubleshoot">&nbsp;</span>
 ## Troubleshoot
 ---
 1. Launching the gazebo simulator, fails with error messages.
@@ -487,7 +486,7 @@ For more information on the working of each example with the simulator refer [he
    * Please let us know
 
 
-<span id="Links">&nbsp;</span>
+<span id="sLinks">&nbsp;</span>
 [baxter_core_msgs-AnalogIOState]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/AnalogIOState.msg>
 [baxter_core_msgs-AnalogIOStates]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/AnalogIOStates.msg>
 [baxter_core_msgs-AnalogOutputCommand]: <http://github.com/RethinkRobotics/baxter_common/blob/release-0.7.0/baxter_core_msgs/msg/AnalogOutputCommand.msg>
