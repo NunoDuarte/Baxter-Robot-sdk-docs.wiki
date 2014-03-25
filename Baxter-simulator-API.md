@@ -26,7 +26,6 @@ This page serves as a lookup reference for all the hardware and functionality on
     </ul>
     </li>
     <li><a href="#wiki-Cartesian">Cartesian (Endpoint State)</a></li>
-    <li><a href="#wiki-Grippers%20(End-Effectors)">Grippers (End-Effectors)</a></li>
   </ul>
 </td>
 <td valign="top">
