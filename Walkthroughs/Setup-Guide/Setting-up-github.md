@@ -25,6 +25,7 @@
    * Navigate to your `~/.ssh` directory and copy the _full_ contents of the `id_dsa.pub` file to the clipboard.
       * If there is no id_dsa.pub file in this folder, run: `$ ssh-keygen -t dsa` to create one.
       * Simply hit enter when prompted without typing anything to create the files in the correct location.
+      * Once this is finished add the new ssh key to the ssh-agent with: `$ ssh-add ~/.ssh/id_dsa`
    * Now go to Github.com and log in with the Github account you will use with Rethink Software.
    * Go to Account settings (2nd icon right of your account name, on the top navigation bar of Github.com).
    * Navigate to the left panel, and click "SSH Keys". 
