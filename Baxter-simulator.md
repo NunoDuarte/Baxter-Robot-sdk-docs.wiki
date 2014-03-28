@@ -124,7 +124,7 @@ You should build xacro from source using the hydro branch:
 
    ```
    For additional information on the interfaces that are implemented with this release,
-   visit the [Simulator - API](https://github.com/RethinkRobotics/sdk-docs/wiki/Baxter-simulator-API) page.
+   visit the [Simulator - API](https://github.com/RethinkRobotics/sdk-docs/wiki/Baxter-simulator-API) page, and the view the list of [examples] (https://docs.google.com/a/rethinkrobotics.com/spreadsheet/ccc?key=0AuwgVjo4IL7VdHJudVFRQUVqQ1JKS3VKYldYd19heXc&usp=sharing#gid=0) working
 
 ## Start MoveIt
 
