@@ -2,7 +2,6 @@
 
 * A developer workstation meeting the [[minimum system requirements|System requirements]] is available for use.
 * The developer workstation OS software has been set up successfully - [[instructions here|Development Workstation Setup Instructions]].
-* You have submitted your Github credentials to Rethink Robotics and access has been granted to your account. This is available once you receive the [[Baxter Pre-Delivery Guide|/resources/BaxterPreDeliveryGuide.pdf]] prior to when the Baxter Research Robot is delivered.
 
 ### Outcome of this step
 
