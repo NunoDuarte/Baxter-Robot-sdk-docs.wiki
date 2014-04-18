@@ -9,9 +9,10 @@ Around the head is a ring of 12 sonar sensors for detecting movements within Bax
 
 ## Basic Usage
 To **Turn Off** the sonar sensors:
-    ```bash
-    $ rostopic pub /robot/sonar/head_sonar/set_sonars_enabled std_msgs/UInt16 0
-    ```
+
+```bash
+$ rostopic pub /robot/sonar/head_sonar/set_sonars_enabled std_msgs/UInt16 0
+```
 
 ## Sonar Behaviors
 The sonars and the sonar lights display a few different behaviors.  
@@ -27,14 +28,14 @@ data: 4095
 ---
 
 #   Turn off enable flags for all sonar channels
-$ rostopic pub /robot/sonar/set_sonars_enabled std_msgs/UInt16 0
+$ rostopic pub /robot/sonar/head_sonar/set_sonars_enabled std_msgs/UInt16 0
 #   Listen for peaceful silence; confirm enable flags state is 0
 $ rostopic echo -n1 /robot/sonar/head_sonar/sonars_enabled 
 data: 0
 ---
 
 #   Turn back on enable flags for all sonar channels
-$ rostopic pub /robot/sonar/set_sonars_enabled std_msgs/UInt16 4095
+$ rostopic pub /robot/sonar/head_sonar/set_sonars_enabled std_msgs/UInt16 4095
 #   Listen, wave hand to activate sonar, confirm enable state
 $ rostopic echo -n1 /robot/sonar/head_sonar/sonars_enabled 
 data: 4095
