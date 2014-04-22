@@ -32,31 +32,15 @@ You have already downloaded and installed the Rethink Robotics SDK into a catkin
     $ cd baxter_simulator
     $ git checkout early_interface_dev
     $ cd ..
+    $ wstool init # need to do this only if this is a new workspace where this command was not executed before.
     $ wstool merge baxter_simulator/baxter_simulator.rosinstall
     $ wstool update
-```
-**IMPORTANT:** Make sure all simulator repositories update to their proper branch.
 
-* Known Issues
+* Install other dependent packages
 
-If you get the following error when doing the catkin_make step below:
-```
-   CMake Error at /opt/ros/groovy/share/catkin/cmake/catkinConfig.cmake:72 (find_package):
-   Could not find a configuration file for package xacro.
-
-   Set xacro_DIR to the directory containing a CMake configuration file for
-   xacro.  The file will have one of the following names:
-
-    xacroConfig.cmake
-    xacro-config.cmake
-```
-
-You should build xacro from source using the hydro branch:
-
-```
     $ cd ~/ros_ws/src
     $ git clone https://github.com/ros/xacro.git -b hydro-devel
-```
+    $ git clone https://github.com/ros/roslint.git
 
 * Build:
 
