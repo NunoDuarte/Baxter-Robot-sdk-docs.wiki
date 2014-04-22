@@ -35,16 +35,18 @@ You have already downloaded and installed the Rethink Robotics SDK into a catkin
     $ wstool init # need to do this only if this is a new workspace where this command was not executed before.
     $ wstool merge baxter_simulator/baxter_simulator.rosinstall
     $ wstool update
+```
 
-* Install other dependent packages
+* Install other dependent packages:
 
+```bash
     $ cd ~/ros_ws/src
     $ git clone https://github.com/ros/xacro.git -b hydro-devel
     $ git clone https://github.com/ros/roslint.git
+```
 
 * Build:
-
-```
+```bash
     $ source /opt/ros/groovy/setup.bash
     $ cd ~/ros_ws
     $ catkin_make
