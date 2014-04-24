@@ -227,7 +227,7 @@ In Velocity Control Mode, users publish velocities for given joints and the join
 
 #### Torque Mode
 _**Warning:** Advanced Control Mode._  
-**USE WITH EXTREME CAUTION: THIS CONTROL MODE BYPASSES COLLISION AVOIDANCE AND CAN RESULT IN POTENTIALLY HARMFUL MOTIONS**
+**USE WITH EXTREME CAUTION: THIS CONTROL MODE BYPASSES COLLISION AVOIDANCE AND CAN RESULT IN POTENTIALLY HARMFUL MOTIONS**  
 In Torque Control Mode, users publish torques for given joints and the joints will move at the specified torque.
 
 _Switching Modes_  
