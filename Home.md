@@ -1,4 +1,9 @@
-Welcome to the Rethink Robotics Baxter Research Robot wiki!  
+# The Baxter SDK Documentation has moved. Please visit the new [Baxter SDK Wiki](http://sdk.rethinkrobotics.com/wiki).
+
+&nbsp;
+&nbsp;  
+
+This site remains as documentation for Baxter SDK v0.7.0  
 
 * **[[Overview|Baxter Overview]]**
 * **[[Getting Started|Setup Guide]]**
